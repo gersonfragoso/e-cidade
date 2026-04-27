@@ -34,6 +34,8 @@ RUN apt update && \
   php5.6-curl php5.6-gd php5.6-interbase php5.6-json php5.6-mbstring \
   php5.6-pgsql php5.6-soap php5.6-sqlite3 php5.6-xml php5.6-xmlrpc php5.6-zip php5.6-intl
 
+RUN echo 'ServerName localhost' >> /etc/apache2/apache2.conf
+
 RUN echo '<VirtualHost *:80>\n\
         ServerAdmin equipe.infraestrutura@dbseller.com.br\n\
         DocumentRoot /var/www/html\n\
