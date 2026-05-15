@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal
  *  Copyright (C) 2014  DBselller Servicos de Informatica
@@ -49,7 +49,7 @@ $escola = db_getsession("DB_coddepto");
 </table>
 <form name="form1" method="post" action="">
 <center>
-<?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+<?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
 <br>
 <fieldset style="width:95%"><legend><b>Ata de Progressão de Aluno</b></legend>
 <table border="0" align="left">
@@ -61,7 +61,7 @@ $escola = db_getsession("DB_coddepto");
       <b>Selecione o Calendário:</b><br>
       <select name="calendario"  style="font-size:9px;width:200px;height:18px;">
        <option></option>
-       <?
+       <?php
        $sql = "SELECT ed52_i_codigo,ed52_c_descr
                FROM calendario
                 inner join calendarioescola on ed38_i_calendario = ed52_i_codigo
@@ -74,7 +74,7 @@ $escola = db_getsession("DB_coddepto");
         $descricao=$row["ed52_c_descr"];
         ?>
         <option value="<?=$codigo?>" <?=$codigo==@$calendario?"selected":""?>><?=$descricao;?></option>
-        <?
+        <?php
        }
        ?>
       </select>
@@ -94,10 +94,10 @@ $escola = db_getsession("DB_coddepto");
    </table>
   </td>
  </tr>
- <?if(isset($tipo)){?>
+ <?phpif(isset($tipo)){?>
  <tr>
   <td valign="top">
-   <?
+   <?php
    $sql = "SELECT DISTINCT
             ed47_i_codigo,
             ed47_v_nome,
@@ -130,7 +130,7 @@ $escola = db_getsession("DB_coddepto");
    ?>
    <b>Alunos:</b><br>
    <select name="alunosdiario" id="alunosdiario" size="10" onclick="js_desabinc()" style="font-size:9px;width:400px;height:120px" multiple>
-    <?
+    <?php
     for($i=0;$i<$linhas;$i++) {
      db_fieldsmemory($result,$i);
      echo "<option value='$ed47_i_codigo'>$ed47_v_nome - $descrorig -> $descrdest</option>\n";
@@ -187,12 +187,12 @@ $escola = db_getsession("DB_coddepto");
    </fieldset>
   </td>
  </tr>
- <?}?>
+ <?php}?>
 </table>
 </fieldset>
 </center>
 </form>
-<?db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
+<?phpdb_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
 </body>
 </html>
 <script>
@@ -305,7 +305,7 @@ function js_pesquisa(calendario,tipo){
  jan = window.open('edu2_trocaserie002.php?l&alunos='+alunos+'&tipo='+tipo+'&calendario='+calendario,'','width='+(screen.availWidth-5)+',height='+(screen.availHeight-40)+',scrollbars=1,location=0 ');
  jan.moveTo(0,0);
 }
-<?if(!isset($tipo) && pg_num_rows($sql_result)>0){?>
+<?phpif(!isset($tipo) && pg_num_rows($sql_result)>0){?>
  document.form1.calendario.options[1].selected = true;
-<?}?>
+<?php}?>
 </script>

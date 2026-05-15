@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -59,7 +59,7 @@ $oFile      = db_utils::postMemory($_FILES);
       <td height="100%" align="left" valign="top" bgcolor="#CCCCCC">
        <fieldset style="width:95%">
        <legend><b>Importação Codigo INEP - Docente/ Aluno</b></legend>
-        <?
+        <?php
          $sSqlEscola       = $oDaoEscola->sql_query("","ed18_c_codigoinep","","ed18_i_codigo = $iEscola");
          $rsEscola         = $oDaoEscola->sql_record($sSqlEscola);
          $iCodigoInepBanco = db_utils::fieldsMemory($rsEscola,0)->ed18_c_codigoinep;
@@ -81,7 +81,7 @@ $oFile      = db_utils::postMemory($_FILES);
              <b>Arquivo para Importação:</b>
            </td>
            <td>
-             <?
+             <?php
                $aTipoArquivo = array(0 => "Selecione",
                                      1 => "Aluno", 
                                      2 => "Docente"
@@ -95,7 +95,7 @@ $oFile      = db_utils::postMemory($_FILES);
             <b>Arquivo de importação:</b>
            </td>
            <td>
-            <?db_input('arquivo', 25,@$Iarquivo,true,'file',3,"");?>
+            <?phpdb_input('arquivo', 25,@$Iarquivo,true,'file',3,"");?>
              <input id='nomearquivo' type='hidden'>
            </td> 
           </tr>
@@ -112,7 +112,7 @@ $oFile      = db_utils::postMemory($_FILES);
     </table>
    </form>
   </center>
-  <?
+  <?php
    db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),
    db_getsession("DB_anousu"),db_getsession("DB_instit"));
   ?>

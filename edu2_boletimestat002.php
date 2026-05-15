@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2013  DBselller Servicos de Informatica             
@@ -84,7 +84,7 @@ if ($oDaoEduParametros->numrows > 0) {
       </td>
      </tr>
     </table>
-   <?
+   <?php
    exit;
    
  }
@@ -111,7 +111,7 @@ if ($oDaoEduParametros->numrows > 0) {
      </td>
     </tr>
    </table>
-   <?
+   <?php
    exit;
  }
  
@@ -154,7 +154,7 @@ if ($iLinhasQtdTurmas == 0) {?>
     </td>
    </tr>
   </table>
-  <?
+  <?php
   exit;
   
 }

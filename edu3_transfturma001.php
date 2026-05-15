@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Público para Gestão Municipal                
  *  Copyright (C) 2014  DBseller Serviços de Informática             
@@ -73,11 +73,11 @@ $escola = db_getsession("DB_coddepto");
 <table width="100%" border="0" cellspacing="0" cellpadding="0">
  <tr>
   <td height="430" align="center" valign="top" bgcolor="#CCCCCC">
-   <?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+   <?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
    <br>
    <form name="form1" method="post" action="">
    <fieldset style="width:95%"><legend><b><?=$nomeescola?> - Trocas de Turmas</b></legend>
-    <?
+    <?php
     $result = $clcalendario->sql_record($clcalendario->sql_query_calturma("","ed52_i_codigo,ed52_c_descr,ed52_i_ano","ed52_i_ano desc"," ed38_i_escola = $escola AND ed52_c_passivo = 'N'"));?>
     <table width="100%" border="0" cellspacing="0" cellpadding="0">
      <tr>
@@ -85,7 +85,7 @@ $escola = db_getsession("DB_coddepto");
        <b>Selecione o Calendário:</b>
        <select name="calendario" style="font-size:9px;width:200px;height:18px;" onchange="js_botao(this.value)">
         <option value=""></option>
-        <?
+        <?php
         for($i=0;$i<$clcalendario->numrows;$i++) {
          db_fieldsmemory($result,$i);
          $selected = isset( $calendario ) && $ed52_i_codigo == $calendario ? "selected" : "";
@@ -96,7 +96,7 @@ $escola = db_getsession("DB_coddepto");
       </td>
      </tr>
     </table>
-    <?if(isset($calendario)){?>
+    <?phpif(isset($calendario)){?>
      <br>
      <table border="0" cellspacing="2px" width="100%" height="100%" cellpadding="1px" bgcolor="#cccccc">
      <tr>
@@ -116,7 +116,7 @@ $escola = db_getsession("DB_coddepto");
          <td align='center'><b>Calendario</b></td>
          <td align='center'><b>Data da Troca de Turma</b></td>
         </tr>
-        <?
+        <?php
         $campos1 = "ed60_i_codigo,
                     ed60_matricula,
                     ed47_i_codigo,
@@ -162,7 +162,7 @@ $escola = db_getsession("DB_coddepto");
            <td class='aluno' align='center'><?=$caldescrdestino?></td>
            <td class='aluno' align='center'><?=db_formatar($ed69_d_datatransf,'d')?></td>
           </tr>
-          <?
+          <?php
          }
         }else{
          ?>
@@ -171,20 +171,20 @@ $escola = db_getsession("DB_coddepto");
            <td class='aluno'>NENHUMA TRANSFERÊNCIA NESTE CALENDÁRIO.</td>
           </tr>
          </table>
-         <?
+         <?php
         }
         ?>
        </table>
       </td>
      </tr>
      </table>
-    <?}?>
+    <?php}?>
    </fieldset>
    </form>
   </td>
  </tr>
 </table>
-<?db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
+<?phpdb_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
 </body>
 </html>
 <script>
@@ -193,8 +193,8 @@ function js_botao(calendario){
   location.href = "edu3_transfturma001.php?calendario="+calendario;
  }
 }
-<?if(!isset($calendario) && pg_num_rows($result)>0){?>
+<?phpif(!isset($calendario) && pg_num_rows($result)>0){?>
  document.form1.calendario.options[1].selected = true;
  js_botao(document.form1.calendario.options[1].value);
-<?}?>
+<?php}?>
 </script>

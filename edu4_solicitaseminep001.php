@@ -88,7 +88,7 @@ $ed52_d_fim_ano = $aDataFim[2];
     <title>DBSeller Inform&aacute;tica Ltda - P&aacute;gina Inicial</title>
     <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
     <meta http-equiv="Expires" CONTENT="0">
-    <?
+    <?php
       db_app::load("scripts.js, strings.js, datagrid.widget.js, prototype.js, arrays.js");
       db_app::load("estilos.css, grid.style.css");
     ?>
@@ -105,7 +105,7 @@ $ed52_d_fim_ano = $aDataFim[2];
     </style>
   </head>
   <body bgcolor="#CCCCCC" style='margin-top: 25px'>
-    <?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+    <?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
     <form name="form1" method="post" action="" align = "center">
     <center>
     <div style="display: table;text-align: center" class='formulario'>
@@ -121,7 +121,7 @@ $ed52_d_fim_ano = $aDataFim[2];
                       <b>Data do Censo:</b>
                     </td>
                     <td>
-                      <?db_inputdata('data_censo',@$data_censo_dia,@$data_censo_mes,@$data_censo_ano,true,'text',1,
+                      <?phpdb_inputdata('data_censo',@$data_censo_dia,@$data_censo_mes,@$data_censo_ano,true,'text',1,
                                      "onchange=\"js_ano();\"","","","parent.js_ano();")?>
                     </td>
                   </tr>
@@ -130,7 +130,7 @@ $ed52_d_fim_ano = $aDataFim[2];
                       <b>Ano do Censo:</b>
                     </td>
                     <td>
-                      <?
+                      <?php
                          if (!isset($ed52_i_ano)) {
 
                            $ed52_i_ano = date("Y")-1;
@@ -174,14 +174,14 @@ $ed52_d_fim_ano = $aDataFim[2];
                           </td>
                           <td nowrap="nowrap">
 
-                           <? db_inputdata('ed52_d_inicio',@$ed52_d_inicio_dia,@$ed52_d_inicio_mes,
+                           <?php db_inputdata('ed52_d_inicio',@$ed52_d_inicio_dia,@$ed52_d_inicio_mes,
                                           @$ed52_d_inicio_ano,true,'text',$db_opcao,"");?>
                           </td>
                           <td nowrap="nowrap">
                             <?=$Led52_d_fim?>
                           </td >
                           <td nowrap="nowrap">
-                            <? db_inputdata('ed52_d_fim',@$ed52_d_fim_dia,@$ed52_d_fim_mes,
+                            <?php db_inputdata('ed52_d_fim',@$ed52_d_fim_dia,@$ed52_d_fim_mes,
                                        @$ed52_d_fim_ano,true,'text',$db_opcao,"");?>
                           </td>
                         </tr>
@@ -199,7 +199,7 @@ $ed52_d_fim_ano = $aDataFim[2];
                              <b>Tipo de Arquivos:</b>
                           </td>
                           <td>
-                            <?
+                            <?php
                             $aOptions=array("1"=>"Todos","2"=>"Docentes", "3"=>"Alunos");
                             db_select("tipoarquivo",$aOptions,"",1);
                             ?>
@@ -208,7 +208,7 @@ $ed52_d_fim_ano = $aDataFim[2];
                             <b>Formato de Arquivo:</b>
                           </td>
                           <td  style="text-align: right">
-                          <?
+                          <?php
                           $aOptions=array("1"=>"TXT","2"=>"PDF");
                           db_select("formatoarquivo",$aOptions,"",1);
                           ?>
@@ -233,13 +233,13 @@ $ed52_d_fim_ano = $aDataFim[2];
   </center>
   </body>
 </html>
-  <?db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),
+  <?phpdb_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),
     db_getsession("DB_anousu"),db_getsession("DB_instit"));
 ?>
 <script>
 function js_completaData() {
 
-<?
+<?php
 completaData();
 ?>
 
@@ -255,7 +255,7 @@ function validaFormulario() {
   }
 }
 </script>
-<?
+<?php
   function completaData() {
 
 

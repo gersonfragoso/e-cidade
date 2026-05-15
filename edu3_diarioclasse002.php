@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Público para Gestão Municipal                
  *  Copyright (C) 2014  DBseller Serviços de Informática             
@@ -135,7 +135,7 @@ if ( $clturma->numrows > 0 ) {
    <table width="100%" border="0" cellspacing="0" cellpadding="0">
     <tr>
      <td class="titulo">
-      <?
+      <?php
 
       /**
        * Verifica se a turma é do tipo Integral e Infantil, alterando a forma como é apresentada a descrição do
@@ -169,7 +169,7 @@ if ( $clturma->numrows > 0 ) {
     </tr>
     <tr>
      <td>
-      <?GradeAproveitamentoHTML( $aluno, "S", $ed52_i_ano )?>
+      <?phpGradeAproveitamentoHTML( $aluno, "S", $ed52_i_ano )?>
      </td>
     </tr>
    </table>
@@ -186,4 +186,4 @@ function js_oculta(nomepar){
  document.getElementById(nomepar).style.visibility = "hidden";
 }
 </script>
-<?}?>
+<?php}?>

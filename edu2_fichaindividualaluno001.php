@@ -87,7 +87,7 @@ if (isset($incluirobs)) {
 </head>
 <SCRIPT>
  team = new Array(
- <?
+ <?php
  # Seleciona todos os calendários
   $sql        = " SELECT ed52_i_codigo,ed52_c_descr ";
   $sql       .= "       FROM calendario ";
@@ -182,7 +182,7 @@ function fillSelectFromArray(selectCtrl, itemArray, goodPrompt, badPrompt, defau
     document.form1.subgrupo.disabled = false;
   }
   document.form1.procurar.disabled = true;
- <?if (isset($turma)) {?>
+ <?phpif (isset($turma)) {?>
      qtd = document.form1.alunosdiario.length;
      for (i = 0; i < qtd; i++) {
        document.form1.alunosdiario.options[0] = null;
@@ -191,7 +191,7 @@ function fillSelectFromArray(selectCtrl, itemArray, goodPrompt, badPrompt, defau
      for (i = 0; i < qtd; i++) {
        document.form1.alunos.options[0] = null;
      }
- <?}?>
+ <?php}?>
 }
 function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defaultItem) {
   var i, j;
@@ -215,19 +215,19 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
       if (itemArray[i][1] != null) {
         selectCtrl.options[j].value = itemArray[i][1];
       }
-    <?if (isset($turma)) {?>
+    <?phpif (isset($turma)) {?>
         if (<?=trim($turma)?> == itemArray[i][1]) {
           indice = i;
         }
-    <?}?>
+    <?php}?>
       j++;
   }
-  <?if (isset($turma)) {?>
+  <?phpif (isset($turma)) {?>
       selectCtrl.options[indice].selected = true;
       document.form1.procurar.disabled    = false;
-  <?} else {?>
+  <?php} else {?>
       selectCtrl.options[0].selected = true;
-  <?}?>
+  <?php}?>
     document.form1.subgrupo.disabled = false;
   }
 }
@@ -235,7 +235,7 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
 </script>
 <body bgcolor="#CCCCCC" onLoad="a=1;" >
 <form name="form1" method="post" action="" class="container">
-<?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+<?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
 <br>
 <fieldset><legend><b>Relatório Ficha Individual do Aluno</b></legend>
 
@@ -249,7 +249,7 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
             onChange="fillSelectFromArray(this.form.subgrupo, ((this.selectedIndex == -1) ? null : team[this.selectedIndex-1]));"
             style="font-size:9px;width:200px;height:18px;">
      <option></option>
-     <?
+     <?php
      #Seleciona todos os grupos para setar os valores no combo
      $sql        = " SELECT ed52_i_codigo,ed52_c_descr ";
      $sql       .= "       FROM calendario ";
@@ -263,7 +263,7 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
        $desc_curso = $row["ed52_c_descr"];
        ?>
         <option value="<?=$cod_curso;?>" <?=$cod_curso==@$calendario?"selected":""?>><?=$desc_curso;?></option>
-       <?
+       <?php
      }
      #Popula o segundo combo de acordo com a escolha no primeiro
      ?>
@@ -284,7 +284,7 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
 
 
  </tr>
- <?if (isset($turma)) {
+ <?phpif (isset($turma)) {
   ?>
   <script>fillSelectFromArray2(document.form1.subgrupo, ((document.form1.grupo.selectedIndex == -1) ? null : team[document.form1.grupo.selectedIndex-1]));</script>
   <tr>
@@ -293,7 +293,7 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
   <table class="subtable">
     <tr>
       <td>
-         <?
+         <?php
          $result_proced = $clturma->sql_record($clturma->sql_query_turmaserie("",
                                                                               "ed220_i_procedimento as procedimento",
                                                                               "",
@@ -322,7 +322,7 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
          <b>Alunos:</b><br>
          <select name="alunosdiario" id="alunosdiario" size="10" onclick="js_desabinc()"
                  style="font-size:9px;width:340px;height:120px" multiple>
-          <?
+          <?php
           for ($i = 0; $i < $linhas; $i++) {
 
             db_fieldsmemory($result,$i);
@@ -374,7 +374,7 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
     </td>
   </tr>
 
- <?
+ <?php
  $sCampos     = "ed37_c_tipo,ed37_i_menorvalor,ed37_i_maiorvalor,ed37_c_minimoaprov";
  $result_proc = $clprocresultado->sql_record($clprocresultado->sql_query("",
                                                                          $sCampos,
@@ -397,13 +397,13 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
 
  }
  ?>
- <?
+ <?php
  if (trim($ed37_c_tipo) == "PARECER") {
   ?>
   <tr>
    <td>
     <b>Disciplinas:</b>
-    <?
+    <?php
     $sql2     = " SELECT ed59_i_codigo,ed232_c_descr ";
     $sql2    .= "           FROM regencia ";
     $sql2    .= "        inner join disciplina on disciplina.ed12_i_codigo = regencia.ed59_i_disciplina ";
@@ -422,7 +422,7 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
     </td>
     <td colspan="3">
     <select name="disciplinas" id="disciplinas" style="width:605px;">
-     <?
+     <?php
      if ($clregencia->numrows > 1) {
 
        echo "<option value='PU'>PARECER ÚNICO</option>";
@@ -440,18 +440,18 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
     </select>
    </td>
   </tr>
-  <?
+  <?php
  }
  ?>
 
  <tr>
   <td>
-    <?
+    <?php
       db_ancora("<b>Assinatura Adicional: </b>", "js_pesquisaRecHumano(true);", 1);
     ?>
   </td>
   <td colspan="3">
-    <?
+    <?php
       db_input("ed20_i_codigo", 6, $Ied20_i_codigo, true, "text", 1, "onChange='js_pesquisaRecHumano(false);'");
       db_input("z01_numcgm", 10, $Iz01_numcgm, true, "hidden", 3);
       db_input("z01_nome", 73, $Iz01_nome, true, "text", 3);
@@ -465,7 +465,7 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
 
  <tr>
   <td colspan="4">
-   <?
+   <?php
 
    $resultobs = $clObsFichaIndAluno->sql_record($clObsFichaIndAluno->sql_query("","ed286_t_obs",""," ed286_i_escola = $iEscola"));
    if ($clObsFichaIndAluno->numrows > 0) {
@@ -477,24 +477,24 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
    ?>
    <fieldset>
      <legend><b>Mensagem da Ficha Individual:</b></legend>
-     <?db_textarea('sObs',3,95,@$obs,true,'text',@$db_opcao,"")?><br>
+     <?phpdb_textarea('sObs',3,95,@$obs,true,'text',@$db_opcao,"")?><br>
    </fieldset>
   </td>
  </tr>
  <tr>
   <td colspan="4">
     <div class="center">
-     <?if (trim($ed37_c_tipo) == "PARECER") {?>
+     <?phpif (trim($ed37_c_tipo) == "PARECER") {?>
 
          <input name="pesquisar" type="button" id="pesquisar" value="Imprimir"
                 onclick="js_pesquisa2(document.form1.subgrupo.value);" disabled>
 
-     <?} else {?>
+     <?php} else {?>
 
          <input name="pesquisar" type="button" id="pesquisar" value="Imprimir"
                 onclick="js_pesquisa(document.form1.subgrupo.value);" disabled>
 
-     <?}?>
+     <?php}?>
      <br><br>
      <fieldset>
        Para selecionar mais de um aluno<br>mantenha pressionada a tecla CTRL <br>e clique sobre o nome dos alunos.
@@ -504,11 +504,11 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
    </div>
   </td>
  </tr>
- <?}?>
+ <?php}?>
 </table>
 </fieldset>
 </form>
-<?db_menu(db_getsession("DB_id_usuario"),
+<?phpdb_menu(db_getsession("DB_id_usuario"),
           db_getsession("DB_modulo"),
           db_getsession("DB_anousu"),
           db_getsession("DB_instit")
@@ -664,7 +664,7 @@ function js_botao(valor) {
   } else {
     document.form1.procurar.disabled = true;
   }
-<?if (isset($turma)) {?>
+<?phpif (isset($turma)) {?>
 
     qtd = document.form1.alunosdiario.length;
     for (var i = 0; i < qtd; i++) {
@@ -674,7 +674,7 @@ function js_botao(valor) {
     for (var i = 0; i < qtd; i++) {
       document.form1.alunos.options[0] = null;
     }
-<?}?>
+<?php}?>
 }
 
 function js_procurar(calendario,turma) {
@@ -753,10 +753,10 @@ function js_pesquisa2(turma) {
  location.href = "edu2_fichaindividualaluno001.php?calendario="+document.form1.grupo.value+
  "&turma="+document.form1.subgrupo.value+"&sObs="+document.form1.sObs.value+"&incluirobs";
 }
-<?if (!isset($turma) && pg_num_rows($sql_result) > 0) {?>
+<?phpif (!isset($turma) && pg_num_rows($sql_result) > 0) {?>
     fillSelectFromArray2(document.form1.subgrupo,team[0]);
     document.form1.grupo.options[1].selected = true;
-<?}?>
+<?php}?>
 
 /**
  * Pesquisamos os recursos humanos vinculados a escola

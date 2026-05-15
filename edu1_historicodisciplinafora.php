@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBselller Servicos de Informatica             
@@ -69,7 +69,7 @@ $oDaoDisciplina       = new cl_disciplina();
 </style>
 </head>
 <body bgcolor="#CCCCCC" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" onLoad="a=1" >
-<?
+<?php
 $campos = "ed100_i_codigo,
            ed232_c_descr,
            ed100_c_situacao,
@@ -89,7 +89,7 @@ if($oDaoHistMpsDiscFora->numrows==0){
  $result = $oDaoHistoricompsFora->sql_record($oDaoHistoricompsFora->sql_query("","ed29_c_descr,serie.ed11_c_descr",""," ed99_i_codigo = $ed100_i_historicompsfora"));
 }
 ?>
-<?if($result){?>
+<?phpif($result){?>
 <table width="100%" border="1" cellspacing="0" cellpadding="0">
  <tr class='titulo'>
   <td colspan="8"><?=pg_result($result,0,'ed11_c_descr')?> - <?=pg_result($result,0,'ed29_c_descr')?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -106,7 +106,7 @@ if($oDaoHistMpsDiscFora->numrows==0){
   <td>TR</td>
   <td>TF</td>
  </tr>
- <?
+ <?php
  if($oDaoHistMpsDiscFora->numrows > 0){
   $cor1 = "#f3f3f3";
   $cor2 = "#DBDBDB";
@@ -134,18 +134,18 @@ if($oDaoHistMpsDiscFora->numrows==0){
     <td class='aluno' align="right"><?=trim($ed100_c_tiporesultado)?></td>
     <td class='aluno' align="right"><?=trim($ed100_c_termofinal)?></td>
    </tr>
-   <?
+   <?php
   }
  }else{
   ?>
   <tr height="18" bgcolor="#f3f3f3">
    <td colspan="6" class="aluno" align="center">Nenhuma disciplina cadastrada para esta etapa.</td>
   </tr>
-  <?
+  <?php
  }
  ?>
 </table>
-<?}?>
+<?php}?>
 </body>
 </html>
 <script>

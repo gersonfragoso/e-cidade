@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -121,7 +121,7 @@ if(isset($excluir)){
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Vincular curso <?=$ed29_c_descr?> na escola <?=$ed18_c_nome?></b></legend>
-    <?include("forms/db_frmcursoescola.php");?>
+    <?phpinclude("forms/db_frmcursoescola.php");?>
    </fieldset>
    </center>
   </td>
@@ -129,7 +129,7 @@ if(isset($excluir)){
 </table>
 </body>
 </html>
-<?
+<?php
 if(isset($incluir)){
  if($clcursoescola->erro_status=="0"){
   $clcursoescola->erro(true,false);
@@ -145,7 +145,7 @@ if(isset($incluir)){
    top.corpo.iframe_a3.location.href='edu1_cursoturno001.php?ed85_i_curso=<?=$ed71_i_curso?>&ed29_c_descr=<?=$ed29_c_descr?>';
    top.corpo.iframe_a4.location.href='edu1_cursoato001.php?ed71_i_curso=<?=$ed71_i_curso?>&ed29_c_descr=<?=$ed29_c_descr?>';
   </script>
-  <?
+  <?php
   $clcursoescola->erro(true,true);
  };
 };
@@ -164,7 +164,7 @@ if(isset($alterar)){
    top.corpo.iframe_a3.location.href='edu1_cursoturno001.php?ed85_i_curso=<?=$ed71_i_curso?>&ed29_c_descr=<?=$ed29_c_descr?>';
    top.corpo.iframe_a4.location.href='edu1_cursoato001.php?ed71_i_curso=<?=$ed71_i_curso?>&ed29_c_descr=<?=$ed29_c_descr?>';
   </script>
-  <?
+  <?php
   $clcursoescola->erro(true,true);
  };
 };
@@ -177,7 +177,7 @@ if(isset($excluir)){
    top.corpo.iframe_a3.location.href='edu1_cursoturno001.php?ed85_i_curso=<?=$ed71_i_curso?>&ed29_c_descr=<?=$ed29_c_descr?>';
    top.corpo.iframe_a4.location.href='edu1_cursoato001.php?ed71_i_curso=<?=$ed71_i_curso?>&ed29_c_descr=<?=$ed29_c_descr?>';
   </script>
-  <?
+  <?php
   $clcursoescola->erro(true,true);
  };
 };

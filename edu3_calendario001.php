@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Público para Gestão Municipal                
  *  Copyright (C) 2014  DBseller Serviços de Informática             
@@ -74,11 +74,11 @@ $escola = db_getsession("DB_coddepto");
 <table width="100%" border="0" cellspacing="0" cellpadding="0">
  <tr>
   <td align="center" valign="top" bgcolor="#CCCCCC">
-   <?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+   <?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
    <br>
    <form name="form1" method="post" action="">
    <fieldset style="width:95%"><legend><b>Consulta de Calendário</b></legend>
-    <?
+    <?php
     $result = $clcalendario->sql_record($clcalendario->sql_query_calturma("","ed52_i_codigo,ed52_c_descr,ed52_i_ano","ed52_i_ano desc"," ed38_i_escola = $escola AND ed52_c_passivo = 'N'"));?>
     <table width="100%" border="0" cellspacing="0" cellpadding="0">
      <tr>
@@ -86,7 +86,7 @@ $escola = db_getsession("DB_coddepto");
        <b>Selecione o Calendário:</b>
        <select name="calendario" style="font-size:9px;width:200px;height:18px;">
         <option value=""></option>
-        <?
+        <?php
         for($i=0;$i<$clcalendario->numrows;$i++) {
          db_fieldsmemory($result,$i);
          $selected = isset( $calendario ) && $ed52_i_codigo == $calendario ? "selected" : "";
@@ -103,7 +103,7 @@ $escola = db_getsession("DB_coddepto");
   </td>
  </tr>
 </table>
-<?
+<?php
  if(isset($calendario)){
  $array_mes = array("1"=>"JAN","2"=>"FEV","3"=>"MAR","4"=>"ABR","5"=>"MAI","6"=>"JUN","7"=>"JUL","8"=>"AGO","9"=>"SET","10"=>"OUT","11"=>"NOV","12"=>"DEZ",);
  $array_cor = array("0"=>"#FFE1C4","1"=>"#DFFFDF","2"=>"#D2FFFF","3"=>"#FFD7D7");
@@ -114,12 +114,12 @@ $escola = db_getsession("DB_coddepto");
  <table width="97%" border="1" cellspacing="0" cellpadding="0" align="center">
   <tr>
    <td width='40' class="cabec" align="center">MÊS</td>
-   <?for($x=1;$x<=31;$x++){
+   <?phpfor($x=1;$x<=31;$x++){
     echo "<td align='center' class='cabec' width='20'>$x</td>";
    }?>
    <td class="cabec" align="center">T</td>
   </tr>
-  <?
+  <?php
   $contgeral = 0;
   for($x=$minimo;$x<=$maximo;$x++){
    $contmes = 0;
@@ -128,7 +128,7 @@ $escola = db_getsession("DB_coddepto");
     <td class="cabec" align="center">
      <?=$array_mes[$x]?>
     </td>
-    <?
+    <?php
      for($z=1;$z<=31;$z++){
       $data = $ed52_i_ano."-".(strlen($x)==1?"0".$x:$x)."-".(strlen($z)==1?"0".$z:$z) ;
       if(checkdate($x,$z,$ed52_i_ano)==true){
@@ -153,7 +153,7 @@ $escola = db_getsession("DB_coddepto");
       }
       ?>
       <td align='center' bgcolor="<?=$cor?>" >
-       <?
+       <?php
        if(checkdate($x,$z,$ed52_i_ano)==true){
         if(date("w",mktime(0,0,0,$x,$z,$ed52_i_ano))==0){
          $result2 = $clferiado->sql_record($clferiado->sql_query("","*",""," ed54_i_calendario = $calendario AND ed54_d_data = '$data'"));
@@ -211,12 +211,12 @@ $escola = db_getsession("DB_coddepto");
         echo "&nbsp;";
        }?>
       </td>
-     <?
+     <?php
      }
      ?>
      <td width='40' bgcolor="#f3f3f3" align="center" style="font-size:16px;font-weight:bold;"><?=strlen($contmes)==1?"0".$contmes:$contmes?></td>
    </tr>
-   <?
+   <?php
   }
   ?>
   <tr>
@@ -227,7 +227,7 @@ $escola = db_getsession("DB_coddepto");
   </tr>
   <tr>
    <td valign="top" colspan="9">
-    <?
+    <?php
     $result3 = $clevento->sql_record($clevento->sql_query("","*","ed96_c_abrev",""));
     for($e=0;$e<$clevento->numrows;$e++){
      db_fieldsmemory($result3,$e);
@@ -236,7 +236,7 @@ $escola = db_getsession("DB_coddepto");
     ?>
    </td>
    <td valign="top" colspan="11">
-    <?
+    <?php
     $result3 = $clferiado->sql_record($clferiado->sql_query("","*","ed54_d_data"," ed54_i_calendario = $calendario AND ed54_c_dialetivo = 'S' AND extract(DOW FROM ed54_d_data) in ('6','0')"));
     for($e=0;$e<$clferiado->numrows;$e++){
      db_fieldsmemory($result3,$e);
@@ -246,7 +246,7 @@ $escola = db_getsession("DB_coddepto");
     ?>
    </td>
    <td valign="top" colspan="13">
-    <?
+    <?php
     for($c=0;$c<$clperiodocalendario->numrows;$c++){
      db_fieldsmemory($result1,$c);
      ?>
@@ -260,14 +260,14 @@ $escola = db_getsession("DB_coddepto");
        </td>
       </tr>
      </table>
-     <?
+     <?php
     }
     ?>
    </td>
   </tr>
  </table>
-<?}?>
-<?db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
+<?php}?>
+<?phpdb_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
 </body>
 </html>
 <script>
@@ -276,7 +276,7 @@ function js_processar(calendario){
   location.href = "edu3_calendario001.php?calendario="+calendario;
  }
 }
-<?if(!isset($calendario) && pg_num_rows($result)>0){?>
+<?phpif(!isset($calendario) && pg_num_rows($result)>0){?>
  document.form1.calendario.options[1].selected = true;
-<?}?>
+<?php}?>
 </script>

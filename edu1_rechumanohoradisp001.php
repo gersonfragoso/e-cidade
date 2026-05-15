@@ -115,14 +115,14 @@ if( $rsRecHumanoEscola && pg_num_rows( $rsRecHumanoEscola ) > 0 ) {
 <link href="estilos.css" rel="stylesheet" type="text/css">
 </head>
 <body bgcolor="#CCCCCC" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
-<?
+<?php
 if (!isset($larg_obj)) {
   ?>
   <script>
    largura = document.body.clientWidth;
    location.href = "edu1_rechumanohoradisp001.php?ed20_i_codigo=<?=$ed20_i_codigo?>&larg_obj="+largura;
   </script>
-  <?
+  <?php
   exit;
 }
 unset($_SESSION["sess_cordisp"]);
@@ -158,11 +158,11 @@ if ($clrechumanohoradisp->numrows > 0) {
 <table border="0">
 <tr>
 <td>
-&nbsp;&nbsp;<?db_input('ed20_i_codigo',15,@$Ied20_i_codigo,true,'hidden',3,"")?> 
+&nbsp;&nbsp;<?phpdb_input('ed20_i_codigo',15,@$Ied20_i_codigo,true,'hidden',3,"")?> 
 <b><?=@$ed20_i_tiposervidor=='1'?'Matrícula:':'CGM:'?></b>
-<?db_input('identificacao',10,@$identificacao,true,'text',3,"")?>
-<?db_input('z01_nome',50,@$Iz01_nome,true,'text',3,'')?>
-<?
+<?phpdb_input('identificacao',10,@$identificacao,true,'text',3,"")?>
+<?phpdb_input('z01_nome',50,@$Iz01_nome,true,'text',3,'')?>
+<?php
 
 $sWhereRecHumanoAtiv = "ed20_i_codigo = {$ed20_i_codigo} and ed01_c_regencia='S' and ed75_i_escola = {$escola}";
 $sSqlRecHumanoAtiv   = $clrechumanoativ->sql_query("", "ed75_c_simultaneo, ed75_i_codigo", "", $sWhereRecHumanoAtiv );
@@ -175,15 +175,15 @@ if ($clrechumanoativ->numrows > 0) {
     <?=@$Led75_c_simultaneo?>
    </td>
    <td>
-    <?
+    <?php
       $x = array('N'=>'NÃO','S'=>'SIM');
       db_select('ed75_c_simultaneo',$x,true,$db_opcao,"");
     ?>
    </td>
    
-<?}?> 
+<?php}?> 
   <td>
-<?db_input('ed75_i_codigo',15,@$Ied75_i_codigo,true,'hidden',3,"")?> 
+<?phpdb_input('ed75_i_codigo',15,@$Ied75_i_codigo,true,'hidden',3,"")?> 
 <input type="button" name="atualizar" value="Atualizar" onclick="js_atualizar();">  
 </td>
 </tr>
@@ -198,7 +198,7 @@ if ($clrechumanoativ->numrows > 0) {
   <td align="center" width="<?=$larg_coluna2?>" style="background:#444444;color:#DEB887">
       <a style="color:#DEB887;">&nbsp;
   </td>
-  <?
+  <?php
   $result = $cldiasemana->sql_record($cldiasemana->sql_query_rh("",
                                                                 "ed32_i_codigo,ed32_c_abrev,ed32_c_descr",
                                                                 "ed32_i_codigo",
@@ -215,7 +215,7 @@ if ($clrechumanoativ->numrows > 0) {
          <b><?=$ed32_c_descr?></b>
       </a>
      </td>
-    <?
+    <?php
     
   }
   ?>
@@ -224,7 +224,7 @@ if ($clrechumanoativ->numrows > 0) {
 <!--Tabela de fundo-->
 <table border ='0' id="id_fundo" style=";position:absolute;top:<?=$tabela1_top+25?>px;left:<?=$tabela1_left+$larg_coluna1?>px;"
        cellspacing="0" cellpadding="0">
- <?for ($x = 0; $x < $qtd_hora; $x++) {?>
+ <?phpfor ($x = 0; $x < $qtd_hora; $x++) {?>
 
      <tr bgcolor="#f3f3f3">
       <td align="center" width="<?=$larg_coluna2?>" height="<?=$alt_tab_hora/$qtd_hora?>"
@@ -233,9 +233,9 @@ if ($clrechumanoativ->numrows > 0) {
           style="border:1px solid #f3f3f3;">&nbsp;</td>
      </tr>
 
- <?}?>
+ <?php}?>
 </table>
-<?
+<?php
 ////////Grade dos horários
 $top_ini = $tabela1_top+20;
 $tt      = 0;
@@ -284,14 +284,14 @@ for ($x = 0; $x < $cldiasemana->numrows; $x++) {
     <td width="1" bgcolor="#000000" height="<?=$alt_tab_hora?>"></td>
    </tr>
   </table>
-  <?
+  <?php
   $left_ini+=$larg_dia;
 
 }
 ////////Disponibilidade do Docente
 ?>
 <tbody id="disp_rechumano"><tr><td>
-<?
+<?php
 $ini_left = $tabela1_left+$larg_coluna1+$larg_coluna2;
 for ($x = 0; $x < $cldiasemana->numrows; $x++) {
 
@@ -332,7 +332,7 @@ for ($x = 0; $x < $cldiasemana->numrows; $x++) {
                 style="background:<?=$_SESSION["sess_cordisp"][$ed17_i_escola]?>;border:1px outset #000000;position:absolute;
                        top:<?=$ini_top?>px;left:<?=$ini_left?>px;" cellspacing="0" cellpadding="0">
           <tr>
-         <?if ($ed17_i_escola == $escola) {?>
+         <?phpif ($ed17_i_escola == $escola) {?>
 
              <td onclick="js_marca('<?=$ed33_i_codigo?>','<?=$_SESSION["sess_cordisp"][$ed17_i_escola]?>')"
                  style="cursor:pointer;font-size:10px;" align="center"
@@ -342,7 +342,7 @@ for ($x = 0; $x < $cldiasemana->numrows; $x++) {
                                           '<?=$identificacao?>')"
                  onmouseout="js_Mout('tab<?=$ed33_i_codigo?>','<?=$ed17_h_inicio?>','<?=$ed17_h_fim?>')">
 
-          <?} else {?>
+          <?php} else {?>
 
               <td style="font-size:10px;" align="center"
                   onmouseover="js_Mover('tab<?=$ed33_i_codigo?>','<?=$ed17_h_inicio?>','<?=$ed17_h_fim?>',
@@ -351,14 +351,14 @@ for ($x = 0; $x < $cldiasemana->numrows; $x++) {
                                             '<?=$identificacao?>')"
                   onmouseout="js_Mout('tab<?=$ed33_i_codigo?>','<?=$ed17_h_inicio?>','<?=$ed17_h_fim?>')">
 
-          <?}?>
+          <?php}?>
 
              Escola: <?=$ed17_i_escola?> -> <?=$ed17_h_inicio?> às <?=$ed17_h_fim?>
              <input type="hidden" id="input<?=$ed33_i_codigo?>" value="" size="5">
            </td>
           </tr>
          </table>
-        <?
+        <?php
         
         }
       }
@@ -621,7 +621,7 @@ function js_incluir(codigo,diasemana) {
   sHtml1 += ' </td>';
   sHtml1 += ' <td valign="top">';
   sHtml1 += '  <select name="turno" size="10" style="width:400px;" onclick="js_buscaPeriodo(this.value);">';
-  <?
+  <?php
   $sql_tur  = " SELECT ed15_i_codigo,ed15_c_nome,ed15_i_sequencia ";
   $sql_tur .= "      FROM turno ";
   $sql_tur .= "           inner join periodoescola on periodoescola.ed17_i_turno = turno.ed15_i_codigo ";
@@ -636,7 +636,7 @@ function js_incluir(codigo,diasemana) {
     db_fieldsmemory($result_tur,$x);
     ?>
     sHtml1 += '   <option value="<?=$ed15_i_codigo?>"><?=$ed15_c_nome?></option>';
-    <?
+    <?php
     
   }
   ?>

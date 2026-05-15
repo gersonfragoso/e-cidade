@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica             
@@ -207,7 +207,7 @@ if (isset($incluir)) {
     <td valign="top" bgcolor="#CCCCCC">
       <br>
       <fieldset style="width:95%"><legend><b>Inclusão de Recurso Humano</b></legend>
-        <?include("forms/db_frmrechumano.php");?>
+        <?phpinclude("forms/db_frmrechumano.php");?>
       </fieldset>
     </td>
   </tr>
@@ -217,7 +217,7 @@ if (isset($incluir)) {
 <script>
 js_tabulacaoforms("form1","ed20_i_codigo",true,1,"ed20_i_codigo",true);
 </script>
-<?
+<?php
 if (isset($incluir)) {
 
   if ($clrechumano->erro_status == "0") {

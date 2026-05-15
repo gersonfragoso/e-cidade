@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -130,7 +130,7 @@ if (isset($excluir)) {
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Atos Legais que regulamentam esta base curricular na escola <?=$ed18_c_nome?></b></legend>
-    <?include("forms/db_frmbaseato.php");?>
+    <?phpinclude("forms/db_frmbaseato.php");?>
    </fieldset>
    </center>
   </td>
@@ -141,7 +141,7 @@ if (isset($excluir)) {
 <script>
 js_tabulacaoforms("form1","ed278_i_atolegal",true,1,"ed278_i_atolegal",true);
 </script>
-<?
+<?php
 if(isset($incluir)){
   if($clbaseato->erro_status=="0"){
     $clbaseato->erro(true,false);

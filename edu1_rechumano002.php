@@ -133,7 +133,7 @@ if (isset($alterar)) {
     <td height="430" align="left" valign="top" bgcolor="#CCCCCC">
       <br><br>
       <fieldset align="left" style="width:95%"><legend><b>Alteração de Recurso Humano</b></legend>
-        <?include("forms/db_frmrechumano.php");?>
+        <?phpinclude("forms/db_frmrechumano.php");?>
       </fieldset>
     </td>
   </tr>

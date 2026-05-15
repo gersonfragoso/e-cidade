@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBselller Servicos de Informatica             
@@ -222,7 +222,7 @@ if (isset($incluir)) {
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Inclusão de Turma</b></legend>
-    <?include("forms/db_frmturma.php");?>
+    <?phpinclude("forms/db_frmturma.php");?>
    </fieldset>
    </center>
   </td>
@@ -233,7 +233,7 @@ if (isset($incluir)) {
 <script>
 js_tabulacaoforms("form1","ed57_c_descr",true,1,"ed57_c_descr",true);
 </script>
-<?
+<?php
 if (isset($incluir)) {
   if ($clturma->erro_status == "0") {
     $clturma->erro(true,false);

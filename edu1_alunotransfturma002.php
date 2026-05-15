@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica             
@@ -83,7 +83,7 @@ $db_botao = false;
   </td>
  </tr>
 </table>
-<?
+<?php
 if(!isset($incluir)&&!isset($incluir2)){
  ?>
  <html>
@@ -124,7 +124,7 @@ if(!isset($incluir)&&!isset($incluir2)){
    <b>Aproveitamento na TURMA DE ORIGEM:</b>
   </td>
  </tr>
- <?
+ <?php
  
  /**
   * Variáveis para controle das etapas das progressões de um aluno
@@ -206,7 +206,7 @@ if(!isset($incluir)&&!isset($incluir2)){
    </td>
    <td align="center">--></td>
    <td>
-    <?
+    <?php
     $temreg = false;
     for($w=0;$w<$linhas1;$w++){
      db_fieldsmemory($result1,$w);
@@ -221,7 +221,7 @@ if(!isset($incluir)&&!isset($incluir2)){
      ?>
       <input name="regenciadestino" type="text" value="<?=$regenciadestino?>" size="10" readonly style="width:75px">
       <input name="regdestinodescr" type="text" value="<?=$regdestinodescr?>" size="30" readonly style="width:180px">
-     <?
+     <?php
     }else{
      $sql2 = "select ed59_i_codigo as regsobra,trim(ed232_c_descr) as descrsobra
                 from regencia
@@ -241,7 +241,7 @@ if(!isset($incluir)&&!isset($incluir2)){
      ?>
      <select name="regenciadestino" style="padding:0px;width:75px;height:16px;font-size:12px;" onchange="js_eliminareg(this.value,<?=$t?>)">
      <option value=""></option>
-     <?
+     <?php
      for($w=0;$w<$linhas2;$w++){
       db_fieldsmemory($result2,$w);
       echo "<option value='$regsobra'>$regsobra</option>";
@@ -250,7 +250,7 @@ if(!isset($incluir)&&!isset($incluir2)){
      </select>
      <select name="regdestinodescr" style="padding:0px;width:180px;height:16px;font-size:12px;" onchange="js_eliminareg(this.value,<?=$t?>)">
      <option value=""></option>
-     <?
+     <?php
      for($w=0;$w<$linhas2;$w++){
       db_fieldsmemory($result2,$w);
       echo "<option value='$regsobra'>$descrsobra</option>";
@@ -259,14 +259,14 @@ if(!isset($incluir)&&!isset($incluir2)){
      </select>
      <input type="hidden" name="combo" value="<?=$t?>">
      <input type="hidden" name="comboselect<?=$t?>" value="">
-     <?
+     <?php
     }
     ?>
   </td>
   <td>
    <table border="1" cellspacing="0" cellpadding="0">
     <tr>
-     <?
+     <?php
      $result_diario = $cldiarioavaliacao->sql_record($cldiarioavaliacao->sql_query("","ed09_c_abrev,ed72_i_valornota,ed72_c_valorconceito,ed72_t_parecer,ed37_c_tipo","ed41_i_sequencia ASC"," ed95_i_aluno = $ed60_i_aluno AND ed95_i_regencia = $ed59_i_codigo AND ed09_c_somach = 'S'"));
      echo "<td width='60px' style='background:#444444;color:#DEB887;font-size:9px;'><b>$ed232_c_abrev</b></td>";
      if($cldiarioavaliacao->numrows==0){
@@ -294,7 +294,7 @@ if(!isset($incluir)&&!isset($incluir2)){
    </table>
   </td>
  </tr>
-  <?
+  <?php
  }
  ?>
  <tr>
@@ -306,7 +306,7 @@ if(!isset($incluir)&&!isset($incluir2)){
    <b>Períodos de Avaliação  TURMA DE DESTINO:</b>
   </td>
  </tr>
- <?
+ <?php
  $result = $clprocavaliacao->sql_record($clprocavaliacao->sql_query("","ed41_i_codigo,ed09_i_codigo,ed09_c_descr,ed37_c_tipo,ed37_i_menorvalor,ed37_i_maiorvalor","ed41_i_sequencia"," ed41_i_procedimento = $procorigem"));
  $linhas = $clprocavaliacao->numrows;
  
@@ -329,7 +329,7 @@ if(!isset($incluir)&&!isset($incluir2)){
    </td>
    <td align="center">--></td>
    <td>
-    <?
+    <?php
     $temper = false;
     for($w=0;$w<$linhas1;$w++){
      db_fieldsmemory($result1,$w);
@@ -344,7 +344,7 @@ if(!isset($incluir)&&!isset($incluir2)){
      ?>
       <input name="periododestino" type="text" value="<?=$periododestino?>" size="10" readonly style="width:75px">
       <input name="perdestinodescr" type="text" value="<?=$perdestinodescr?>" size="30" readonly style="width:180px">
-     <?
+     <?php
     }else{
      $sql2 = "select ed41_i_codigo as persobra, 
                      ed09_c_descr as descrsobra,
@@ -376,7 +376,7 @@ if(!isset($incluir)&&!isset($incluir2)){
      ?>
      <select name="periododestino" style="padding:0px;width:75px;height:16px;font-size:12px;" onchange="js_eliminaper(this.value,<?=$t?>)">
      <option value=""></option>
-     <?
+     <?php
      for($w=0;$w<$linhas2;$w++){
       db_fieldsmemory($result2,$w);
        echo "<option value='$persobra'>$persobra</option>";
@@ -385,7 +385,7 @@ if(!isset($incluir)&&!isset($incluir2)){
      </select>
      <select name="perdestinodescr" style="padding:0px;width:180px;height:16px;font-size:12px;" onchange="js_eliminaper(this.value,<?=$t?>)">
      <option value=""></option>
-     <?
+     <?php
      for($w=0;$w<$linhas2;$w++){
       db_fieldsmemory($result2,$w);
        $tipoavaliacao2 = $tipodest.($tipodest=='NOTA'?' ('.$menordest.' a '.$maiordest.')':'');
@@ -395,13 +395,13 @@ if(!isset($incluir)&&!isset($incluir2)){
      </select>
      <input type="hidden" name="pcombo" value="<?=$t?>">
      <input type="hidden" name="pcomboselect<?=$t?>" value="">
-     <?
+     <?php
     }
     ?>
   </td>
   <td></td>
   </tr>
-  <?
+  <?php
  }
  ?>
  <tr>
@@ -410,7 +410,7 @@ if(!isset($incluir)&&!isset($incluir2)){
  <tr>
   <td nowrap title="<?=@$Ted69_d_datatransf?>" colspan="3">
    <?=@$Led69_d_datatransf?>
-   <?db_inputdata('ed69_d_datatransf',@$ed69_d_datatransf_dia,@$ed69_d_datatransf_mes,@$ed69_d_datatransf_ano,true,'text',1,"")?>
+   <?phpdb_inputdata('ed69_d_datatransf',@$ed69_d_datatransf_dia,@$ed69_d_datatransf_mes,@$ed69_d_datatransf_ano,true,'text',1,"")?>
   </td>
  </tr>
  <tr>
@@ -422,14 +422,14 @@ if(!isset($incluir)&&!isset($incluir2)){
    </select>
   </td>
  </tr>
- <?
+ <?php
  $result_etp = $clturmaserieregimemat->sql_record($clturmaserieregimemat->sql_query("","ed223_i_serie,ed11_c_descr as descretapa","ed223_i_ordenacao"," ed220_i_turma = $turmadestino"));
  //db_criatabela($result_etp);exit;
  if($clturmaserieregimemat->numrows>1){
   ?>
   <tr>
    <td colspan="3">
-    <?
+    <?php
     $tem = false;
     for($c=0;$c<$clturmaserieregimemat->numrows;$c++){
      db_fieldsmemory($result_etp,$c);
@@ -441,12 +441,12 @@ if(!isset($incluir)&&!isset($incluir2)){
     if($tem==true){
      ?>
      <input name="codetapadestino" type="hidden" value="<?=$ed223_i_serie?>">
-     <?
+     <?php
     }else{
      ?>
      <b>Informe a Etapa na turma de destino:</b>
      <select name="codetapadestino">
-       <?
+       <?php
        $result_equiv = $clserieequiv->sql_record($clserieequiv->sql_query("","ed234_i_serieequiv",""," ed234_i_serie = $etapaorigem"));
        for($r=0;$r<$clturmaserieregimemat->numrows;$r++){
         db_fieldsmemory($result_etp,$r);
@@ -464,21 +464,21 @@ if(!isset($incluir)&&!isset($incluir2)){
         }
         ?>
         <option value="<?=$ed223_i_serie?>" <?=$selected?> <?=$disabled?>><?=$descretapa?></option>
-        <?
+        <?php
        }
        ?>
      </select>
-     <?
+     <?php
     }
     ?>
    </td>
   </tr>
-  <?
+  <?php
  }else{
   db_fieldsmemory($result_etp,0);
   ?>
   <input name="codetapadestino" type="hidden" value="<?=$ed223_i_serie?>">
-  <?
+  <?php
  }
  ?>
  <tr>
@@ -486,7 +486,7 @@ if(!isset($incluir)&&!isset($incluir2)){
  </tr>
  <tr>
   <td colspan="3">
-   <?
+   <?php
    $data=$ed69_d_datatransf_ano."-".$ed69_d_datatransf_mes."-".$ed69_d_datatransf_dia;
    $sqld="select (ed52_d_inicio) as inicio , (ed52_d_fim) as fim from calendario inner join turma on ed57_i_calendario=ed52_i_codigo where ed57_i_codigo=".$turmaorigem;
    $resultd=db_query($sqld);
@@ -836,7 +836,7 @@ if(!isset($incluir)&&!isset($incluir2)){
                                              +"&sTurno=" + $F('sTurno');
  }
  </script>
- <?
+ <?php
 }
 if(isset($incluir)) {
 
@@ -1298,7 +1298,7 @@ if(isset($incluir)) {
     db_msgbox($sMsgSucesso);
 
   }
-  ?><script>parent.location.href = "edu1_alunotransfturma001.php";</script><?
+  ?><script>parent.location.href = "edu1_alunotransfturma001.php";</script><?php
 }
 
 if (isset($incluir2)) {
@@ -1501,7 +1501,7 @@ if (isset($incluir2)) {
   ?>
   <script>
    parent.location.href = "edu1_alunotransfturma001.php";
-   </script><?
+   </script><?php
 
 }
 ?>

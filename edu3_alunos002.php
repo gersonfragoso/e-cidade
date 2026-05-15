@@ -91,7 +91,7 @@ if (isset($chavepesquisa)) {
 <title>DBSeller Inform&aacute;tica Ltda - P&aacute;gina Inicial</title>
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 <meta http-equiv="Expires" CONTENT="0">
-<?
+<?php
   db_app::load("scripts.js, prototype.js, strings.js, datagrid.widget.js");
   db_app::load("estilos.css, grid.style.css");
 ?>
@@ -137,7 +137,7 @@ if (isset($chavepesquisa)) {
  <tr>
   <td valign="top" bgcolor="#CCCCCC">
    <table border="0" bgcolor="#f3f3f3" width="100%" cellspacing="0" cellpading="0" height="800" >
-    <?if ($evento == 1) {?>
+    <?phpif ($evento == 1) {?>
 
          <tr>
            <td valign="top" >
@@ -146,7 +146,7 @@ if (isset($chavepesquisa)) {
                  <tr>
                    <td>
                     <b>Certidão (matrícula): </b>
-                    <?
+                    <?php
                       if ($ed47_certidaomatricula == "" || $ed47_certidaomatricula == null) {
 
                         echo $ed47_certidaomatricula = "Não Informado ";
@@ -182,7 +182,7 @@ if (isset($chavepesquisa)) {
                  <tr>
                    <td>
                      <?=$Led47_c_certidaocart?>
-                     <?
+                     <?php
 
                       if ( isset( $ed47_i_censocartorio ) && !empty( $ed47_i_censocartorio ) ) {
 
@@ -267,7 +267,7 @@ if (isset($chavepesquisa)) {
              </fieldset>
            </td>
          </tr>
-    <?}
+    <?php}
 
       if ($evento == 2) {?>
 
@@ -334,7 +334,7 @@ if (isset($chavepesquisa)) {
                <td>
                  <?=$Led47_c_atenddifer?>
                  <?=$ed47_c_atenddifer=="1"?"Em Hospital":($ed47_c_atenddifer=="2"?"Em Domicílio":"Não Recebe")?>
-                 <?
+                 <?php
 
                     $sWhere    = " ed47_i_codigo = $chavepesquisa AND ed268_i_tipoatend = 5";
         
@@ -378,7 +378,7 @@ if (isset($chavepesquisa)) {
             </fieldset>
            </td>
           </tr>
-    <?}
+    <?php}
 
       if ($evento == 3) {
 
@@ -421,7 +421,7 @@ if (isset($chavepesquisa)) {
          <td valign="top" >
           <fieldset style="background:#f3f3f3;border:2px solid #000000"><legend class="cabec"><b>Matrículas</b></legend>
            <table border="1" width="100%" bgcolor="#f3f3f3" cellspacing="0" cellpading="4">
-           <?
+           <?php
            if ($clmatricula->numrows > 0) {
 
              db_fieldsmemory($result1,0);
@@ -459,7 +459,7 @@ if (isset($chavepesquisa)) {
              <td>
               <?=$Led60_d_datamatricula?> <?=db_formatar($ed60_d_datamatricula,'d')?>
               &nbsp;&nbsp;
-              <?
+              <?php
               if (trim($ed60_c_situacao) == "AVANÇADO" || trim($ed60_c_situacao) == "CLASSIFICADO") {
                 $sitt = 'Aprovado através de progressão';
               } else {
@@ -475,7 +475,7 @@ if (isset($chavepesquisa)) {
               <b>Situação:</b> <?=$sitt?>
              </td>
             </tr>
-           <?if (trim(Situacao($ed60_c_situacao,$ed60_i_codigo)) != "MATRICULADO"
+           <?phpif (trim(Situacao($ed60_c_situacao,$ed60_i_codigo)) != "MATRICULADO"
                && trim(Situacao($ed60_c_situacao,$ed60_i_codigo)) != "REMATRICULADO") {?>
 
                <tr>
@@ -485,7 +485,7 @@ if (isset($chavepesquisa)) {
                 </td>
                </tr>
 
-           <?}?>
+           <?php}?>
 
             <tr>
              <td>
@@ -507,7 +507,7 @@ if (isset($chavepesquisa)) {
             </tr>
             <tr>
              <td>
-              <?GradeAproveitamentoHTML($ed60_i_codigo, "S", $ed52_i_ano)?>
+              <?phpGradeAproveitamentoHTML($ed60_i_codigo, "S", $ed52_i_ano)?>
               <?php 
               $sCamposAprovCons  = " distinct ed11_c_descr as serie_conselho, ed52_i_ano, ed253_aprovconselhotipo";
               $sCamposAprovCons .= ", ed253_t_obs, ed12_i_codigo, ed11_i_codigo";
@@ -590,7 +590,7 @@ if (isset($chavepesquisa)) {
            </tr>
            <tr>
             <td>
-             <?
+             <?php
              $sCampos = "calendario.ed52_i_ano,escola.ed18_c_nome,ed60_i_codigo, ed60_matricula";
              $sWhere  = " ed60_i_codigo not in($ed60_i_codigo) AND ed60_i_aluno = $chavepesquisa";
              $result2 = $clmatricula->sql_record($clmatricula->sql_query("",
@@ -608,7 +608,7 @@ if (isset($chavepesquisa)) {
                  <a href="edu3_alunos002.php?chavepesquisa=<?=$chavepesquisa?>&evento=3&ed60_i_codigo=<?=$ed60_i_codigo?>">Matricula nº <?=$ed60_matricula?></a>
                  ->&nbsp;&nbsp;<b>Ano:</b> <?=$ed52_i_ano?>&nbsp;&nbsp;<b>Escola:</b> <?=$ed18_c_nome?>
                  <br>
-             <?
+             <?php
                }
 
              } else {
@@ -617,7 +617,7 @@ if (isset($chavepesquisa)) {
             ?>
             </td>
            </tr>
-           <?
+           <?php
            } else {
             ?>
              <tr>
@@ -625,13 +625,13 @@ if (isset($chavepesquisa)) {
                Nenhum registro.
               </td>
              </tr>
-            <?
+            <?php
            }
         ?></table>
          </fieldset>
         </td>
        </tr>
-    <?}
+    <?php}
 
       if($evento==4){
         $sql3 = "SELECT ed29_c_descr,ed62_i_codigo,ed11_c_descr,ed11_i_codigo,ed62_i_anoref,ed62_i_periodoref,ed18_c_nome,ed11_i_sequencia,ed11_i_ensino,'REDE' as tipo
@@ -658,7 +658,7 @@ if (isset($chavepesquisa)) {
      <td valign="top" >
       <fieldset style="background:#f3f3f3;border:2px solid #000000"><legend class="cabec"><b>Histórico</b></legend>
       <table border="1" width="100%" bgcolor="#f3f3f3" cellspacing="0" cellpading="0">
-       <?
+       <?php
        if($linhas3>0){
         $primeiro = "";
         for($t=0;$t<$linhas3;$t++){
@@ -670,7 +670,7 @@ if (isset($chavepesquisa)) {
             <?=$ed29_c_descr?>
            </td>
           </tr>
-          <?
+          <?php
           $primeiro = $ed29_c_descr;
          }
          if( ($t==0 && !isset($chaveserie)) || (@$chaveserie==$ed62_i_codigo)){
@@ -681,26 +681,26 @@ if (isset($chavepesquisa)) {
          ?>
          <tr>
           <td class="<?=$class?>">
-           <?
+           <?php
            if( ($t==0 && !isset($chaveserie)) || (@$chaveserie==$ed62_i_codigo)){
             ?>
             Etapa: <?=$ed11_c_descr?>
             &nbsp;&nbsp;Ano: <?=$ed62_i_anoref?>&nbsp;&nbsp;Escola: <?=$ed18_c_nome?>
-            <?
+            <?php
            }else{
             ?>
             <a class="<?=$class?>" href="edu3_alunos002.php?chavepesquisa=<?=$chavepesquisa?>&chaveserie=<?=$ed62_i_codigo?>&evento=4">
              Etapa: <?=$ed11_c_descr?>
             </a>
             &nbsp;&nbsp;Ano: <?=$ed62_i_anoref?>&nbsp;&nbsp;Escola: <?=$ed18_c_nome?>
-            <?
+            <?php
            }
            ?>
           </td>
          </tr>
          <tr>
           <td>
-          <?
+          <?php
           if( ($t==0 && !isset($chaveserie)) || (@$chaveserie==$ed62_i_codigo)){
            if($tipo=="REDE"){
             $campos = "ed65_i_codigo,
@@ -716,7 +716,7 @@ if (isset($chavepesquisa)) {
             $sSql = $clhistmpsdisc->sql_query("","$campos","ed65_i_ordenacao"," ed65_i_historicomps = $ed62_i_codigo");
             $result = $clhistmpsdisc->sql_record($sSql);
             ?>
-            <?if($result){?>
+            <?phpif($result){?>
             <table width="100%" border="1" cellspacing="0" cellpadding="0">
              <tr class='titulo' align="center">
               <td>Disciplina</td>
@@ -726,7 +726,7 @@ if (isset($chavepesquisa)) {
               <td>CH</td>
               <td>TR</td>
              </tr>
-             <?
+             <?php
              if($clhistmpsdisc->numrows>0){
               $cor1 = "#f3f3f3";
               $cor2 = "#DBDBDB";
@@ -757,18 +757,18 @@ if (isset($chavepesquisa)) {
                 <td class='aluno' align="right"><?=$ed65_i_qtdch==""?0:$ed65_i_qtdch?></td>
                 <td class='aluno' align="center"><?=trim($ed65_c_tiporesultado)?></td>
                </tr>
-               <?
+               <?php
               }
              }else{
               ?>
               <tr height="18" bgcolor="#f3f3f3">
                <td colspan="6" class="aluno" align="center">Nenhuma disciplina cadastrada para esta etapa.</td>
               </tr>
-              <?
+              <?php
              }
              ?>
             </table>
-            <?
+            <?php
             }
            }else{
             $campos = "ed100_i_codigo,
@@ -783,7 +783,7 @@ if (isset($chavepesquisa)) {
                       ";
             $result = $clhistmpsdiscfora->sql_record($clhistmpsdiscfora->sql_query("","$campos","ed100_i_ordenacao"," ed100_i_historicompsfora = $ed62_i_codigo"));
             ?>
-            <?if($result){?>
+            <?phpif($result){?>
             <table width="100%" border="1" cellspacing="0" cellpadding="0">
              <tr class='titulo'>
               <td>Disciplina</td>
@@ -793,7 +793,7 @@ if (isset($chavepesquisa)) {
               <td>CH</td>
               <td>TR</td>
              </tr>
-             <?
+             <?php
              if($clhistmpsdiscfora->numrows>0){
               $cor1 = "#f3f3f3";
               $cor2 = "#DBDBDB";
@@ -819,25 +819,25 @@ if (isset($chavepesquisa)) {
                 <td class='aluno' align="right"><?=$ed100_i_qtdch==""?0:$ed100_i_qtdch?></td>
                 <td class='aluno' align="right"><?=trim($ed100_c_tiporesultado)?></td>
                </tr>
-               <?
+               <?php
               }
              }else{
               ?>
               <tr height="18" bgcolor="#f3f3f3">
                <td colspan="6" class="aluno" align="center">Nenhuma disciplina cadastrada para esta etapa.</td>
               </tr>
-              <?
+              <?php
              }
              ?>
             </table>
-            <?
+            <?php
             }
            }
           }
           ?>
          </td>
         </tr>
-        <?
+        <?php
        }
       }else{
        ?>
@@ -846,18 +846,18 @@ if (isset($chavepesquisa)) {
          Nenhum registro.
         </td>
        </tr>
-       <?
+       <?php
       }
       ?>
      </table>
     </fieldset>
-   <?}
+   <?php}
       if ($evento == 5) { ?>
         <tr>
          <td valign="top" >
           <fieldset style="background:#f3f3f3;border:2px solid #000000"><legend class="cabec"><b>Necessidades Especiais</b></legend>
            <table border="1" width="100%" bgcolor="#f3f3f3" cellspacing="0" cellpading="0">
-           <?
+           <?php
             $result = $clalunonecessidade->sql_record($clalunonecessidade->sql_query("",
                                                                                      "*",
                                                                                      "ed48_c_descr",
@@ -881,7 +881,7 @@ if (isset($chavepesquisa)) {
                 </table>
                </td>
               </tr>
-              <?
+              <?php
               for ($f = 0; $f < $clalunonecessidade->numrows; $f++) {
 
                 db_fieldsmemory($result,$f);
@@ -900,7 +900,7 @@ if (isset($chavepesquisa)) {
                   </table>
                  </td>
                 </tr>
-                <?
+                <?php
               }
             } else {
 
@@ -910,14 +910,14 @@ if (isset($chavepesquisa)) {
                 Nenhum registro.
                </td>
               </tr>
-            <?
+            <?php
             }
             ?>
            </table>
           </fieldset>
          </td>
         </tr>
-    <?}
+    <?php}
       if ($evento == 6) {
 
         if (!isset($ordem)) {
@@ -933,7 +933,7 @@ if (isset($chavepesquisa)) {
                    <?=$ordem=="ASC"?"selected":""?>>Crescente</option><option value="DESC"
                    <?=$ordem=="DESC"?"selected":""?>>Decrescente</option></select></b></legend>
             <table border="1" width="100%" bgcolor="#f3f3f3" cellspacing="0" cellpading="0">
-             <?
+             <?php
               $array_mov = array();
               $sCamposResult  = " ed229_i_codigo,ed229_d_dataevento,ed18_i_codigo,ed18_c_nome,ed60_i_codigo,";
               $sCamposResult .= " ed52_i_ano,ed11_c_descr,ed229_c_procedimento, ed60_matricula,";
@@ -1026,7 +1026,7 @@ if (isset($chavepesquisa)) {
                  <td>Procedimento</td>
                 </tr>
 
-              <?
+              <?php
                 for ($f = 0; $f < count($array_mov); $f++) {
 
                   $array_mov1 = explode("|",$array_mov[$f]);
@@ -1035,7 +1035,7 @@ if (isset($chavepesquisa)) {
                   if ($f > 0) {
                   ?>
 	                 <tr><td height="1" bgcolor="black" colspan="7"></td></tr>
-                  <?
+                  <?php
                   }
                   ?>
                   <tr bgcolor="#dbdbdb">
@@ -1062,7 +1062,7 @@ if (isset($chavepesquisa)) {
                        </table>
                       </td>
                      </tr>
-                    <?
+                    <?php
                 }
               } else {
               ?>
@@ -1071,11 +1071,11 @@ if (isset($chavepesquisa)) {
                   Nenhum registro.
                  </td>
                 </tr>
-              <?
+              <?php
               }
               ?>
             </table>
-            <?
+            <?php
             $result_log = $cllogmatricula->sql_record($cllogmatricula->sql_query("",
                                                                                  "*",
                                                                                  "ed248_d_data,ed248_c_hora",
@@ -1096,13 +1096,13 @@ if (isset($chavepesquisa)) {
                 <td colspan="2" height="1" bgcolor="#999999">
                 </td>
                </tr>
-            <?for ($q = 0; $q < $cllogmatricula->numrows; $q++) {
+            <?phpfor ($q = 0; $q < $cllogmatricula->numrows; $q++) {
 
                 db_fieldsmemory($result_log,$q);
             ?>
                 <tr>
                  <td colspan="2">
-                 <?
+                 <?php
                   if ($ed248_c_tipo == "E") {
                     $descrlog = "Matrícula Excluída";
                   } else if ($ed248_c_tipo == "R") {
@@ -1125,17 +1125,17 @@ if (isset($chavepesquisa)) {
                    <?=trim($ed248_t_obs)!=""?"Observações: $ed248_t_obs":""?>
                   </td>
                  </tr>
-              <?
+              <?php
               }
               ?>
              </table>
-            <?
+            <?php
             }
             ?>
         </fieldset>
        </td>
       </tr>
-    <?
+    <?php
       }
       if ($evento == 7) {
     ?>
@@ -1148,7 +1148,7 @@ if (isset($chavepesquisa)) {
           </fieldset>
         </td>
       </tr>
-    <?
+    <?php
       }
     ?>
    </table>

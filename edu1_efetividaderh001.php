@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -62,7 +62,7 @@ if (isset($incluir)) {
       <br>
      <center>
       <fieldset style="width:95%"><legend><b>Informe a competência da efetividade:</b></legend>
-        <?include("forms/db_frmefetividaderh.php");?>
+        <?phpinclude("forms/db_frmefetividaderh.php");?>
       </fieldset>
      </center>
     </td>
@@ -73,7 +73,7 @@ if (isset($incluir)) {
 <script>
 js_tabulacaoforms("form1", "ed98_i_escola", true, 1, "ed98_i_escola", true);
 </script>
-<?
+<?php
 if (isset($incluir)) {
 	
   if ($oDaoEfetividadeRh->erro_status == "0") {
@@ -96,7 +96,7 @@ if (isset($incluir)) {
     <script>
      parent.iframe_a1.location.href = "edu1_efetividaderh002.php?chavepesquisa=<?=$oDaoEfetividadeRh->ed98_i_codigo?>";
     </script>
-   <?
+   <?php
    
   }
   

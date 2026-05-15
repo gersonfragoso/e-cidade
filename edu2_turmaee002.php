@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBselller Servicos de Informatica             
@@ -60,7 +60,7 @@ if($clturmaac->numrows==0){?>
    </td>
   </tr>
  </table>
- <?
+ <?php
  exit;
 }
 $ano_calendario = pg_result($result,0,'ed52_i_ano');
@@ -82,7 +82,7 @@ if($cledu_parametros->numrows>0){
     </td>
    </tr>
   </table>
-  <?
+  <?php
   exit;
  }
  $database  = explode("/",$ed233_c_database);
@@ -108,7 +108,7 @@ if($cledu_parametros->numrows>0){
     </td>
    </tr>
   </table>
-  <?
+  <?php
   exit;
  }
  $databasecalc = $ano_calendario."-".(strlen($mes_database)==1?"0".$mes_database:$mes_database)."-".(strlen($dia_database)==1?"0".$dia_database:$dia_database);

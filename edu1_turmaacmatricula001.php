@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Público para Gestão Municipal                
  *  Copyright (C) 2014  DBseller Serviços de Informática             
@@ -84,7 +84,7 @@
     <link href="estilos.css" rel="stylesheet" type="text/css">
   </head>
   <body bgcolor="#CCCCCC" onLoad="a=1" >
-    <?include("forms/db_frmturmaacmatricula.php");?>
+    <?phpinclude("forms/db_frmturmaacmatricula.php");?>
   </body>
 </html>
 
@@ -92,7 +92,7 @@
 js_tabulacaoforms("form1","ed60_matricula",true,1,"ed60_matricula",true);
 </script>
 
-<?
+<?php
   if (isset($incluir)) {
 
     if ($clturmaacmatricula->erro_status == "0") {
@@ -122,7 +122,7 @@ js_tabulacaoforms("form1","ed60_matricula",true,1,"ed60_matricula",true);
       <script>
         top.corpo.iframe_a1.location.href='edu1_turmaac002.php?chavepesquisa=<?=$ed269_i_turmaac?>';
       </script>
-<?
+<?php
       db_redireciona("edu1_turmaacmatricula001.php?ed269_i_turmaac=$ed269_i_turmaac&ed268_c_descr=$ed268_c_descr&ed268_i_calendario=$ed268_i_calendario&ed268_i_tipoatend=$ed268_i_tipoatend");
     }
   }
@@ -147,7 +147,7 @@ js_tabulacaoforms("form1","ed60_matricula",true,1,"ed60_matricula",true);
     <script>
       top.corpo.iframe_a1.location.href='edu1_turmaac002.php?chavepesquisa=<?=$ed269_i_turmaac?>';
     </script>
-<?
+<?php
       db_redireciona("edu1_turmaacmatricula001.php?ed269_i_turmaac=$ed269_i_turmaac&ed268_c_descr=$ed268_c_descr&ed268_i_calendario=$ed268_i_calendario&ed268_i_tipoatend=$ed268_i_tipoatend");
     }
   }

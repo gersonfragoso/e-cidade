@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -76,7 +76,7 @@ if (isset($excluir)) {
      <br>
      <center>
       <fieldset style="width:90%"><legend><b>Exclusão de Curso</b></legend>
-        <?include("forms/db_frmcursos.php");?>
+        <?phpinclude("forms/db_frmcursos.php");?>
       </fieldset>
      </center>
     </td>
@@ -84,7 +84,7 @@ if (isset($excluir)) {
   </table>
  </body>
 </html>
-<?
+<?php
 if (isset($excluir)) {
 	
   if ($clcurso->erro_status == "0") {

@@ -86,7 +86,7 @@ if ($oGet->db_opcao != '1') {
 </head>
 <body bgcolor="#cccccc" >
 
-<div><?MsgAviso(db_getsession("DB_coddepto"),"escola");?></div>
+<div><?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?></div>
 
 <div style="margin-top: 15px;" id = 'ctnAbas'></div>
 

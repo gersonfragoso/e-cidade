@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -97,7 +97,7 @@ require_once ("libs/db_utils.php");
               </td>
             </tr>
           </table>
-        <?
+        <?php
         exit;
     }
 

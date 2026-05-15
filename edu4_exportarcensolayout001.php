@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2013  DBselller Servicos de Informatica             
@@ -83,7 +83,7 @@ if (!isset($ed52_i_ano)) {
   </style>
  </head>
  <body bgcolor="#CCCCCC"  style="margin-top: 25px">
-  <?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+  <?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
   <form name="form1" method="post" action="">
     <center>
     <div style='display: table'>
@@ -97,17 +97,17 @@ if (!isset($ed52_i_ano)) {
                <b>Data do Censo:</b>
              </td>
              <td>
-              <?db_inputdata('data_censo',@$data_censo_dia,@$data_censo_mes,@$data_censo_ano,true,'text',1,
+              <?phpdb_inputdata('data_censo',@$data_censo_dia,@$data_censo_mes,@$data_censo_ano,true,'text',1,
                              " onchange=\"js_ano();\"","","","parent.js_ano();")?>
              </td>
              <td class='coluna3'>
               <b>Ano do Censo:</b>
              </td>
              <td>
-              <?db_input('ed52_i_ano',4,@$Ied52_i_ano,true,'text',3,"");?>
+              <?phpdb_input('ed52_i_ano',4,@$Ied52_i_ano,true,'text',3,"");?>
             </td>
            </tr>
-           <?
+           <?php
             $verif = false;
             if (isset($ed52_i_ano) && $ed52_i_ano != "" && !isset($gerararquivo)) {
 
@@ -144,14 +144,14 @@ if (!isset($ed52_i_ano)) {
                    <?=@$Led52_d_inicio?>
                  </td>
                  <td>
-                  <? db_inputdata('ed52_d_inicio',@$ed52_d_inicio_dia,@$ed52_d_inicio_mes,
+                  <?php db_inputdata('ed52_d_inicio',@$ed52_d_inicio_dia,@$ed52_d_inicio_mes,
                             @$ed52_d_inicio_ano,true,'text', 3,"");?>
                  </td>
                  <td class='coluna3'>
                    <?=@$Led52_d_fim?>
                  </td>
                  <td>
-                   <? db_inputdata('ed52_d_fim',@$ed52_d_fim_dia,@$ed52_d_fim_mes,
+                   <?php db_inputdata('ed52_d_fim',@$ed52_d_fim_dia,@$ed52_d_fim_mes,
                                   @$ed52_d_fim_ano,true,'text', 3,"");?>
                  </td>
                </tr>
@@ -163,7 +163,7 @@ if (!isset($ed52_i_ano)) {
              value="Gerar Arquivo" >
       </center>
   </form>
-  <?db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),
+  <?phpdb_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),
     db_getsession("DB_anousu"),db_getsession("DB_instit"));
     if ($verif) {
       db_msgbox("Layout {$ed52_i_ano} não disponível no momento.");

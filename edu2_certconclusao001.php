@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Público para Gestão Municipal                
  *  Copyright (C) 2014  DBseller Serviços de Informática             
@@ -94,7 +94,7 @@ if ( $rsEduParametros && pg_num_rows( $rsEduParametros ) > 0 ) {
  </head>
  <body bgcolor="#CCCCCC" >
 
-   <?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+   <?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
   <table width="100%" align="center" border="0" cellpadding="0" cellspacing="0" bgcolor="#CCCCCC">
    <tr>
     <td valign="top">
@@ -106,7 +106,7 @@ if ( $rsEduParametros && pg_num_rows( $rsEduParametros ) > 0 ) {
          <tr>
            <td>
              <table id='filtros'  ><!--Inicio tabela selects escola filtro-->
-                 <?
+                 <?php
                   if ($iModulo == 7159) {
              
                     echo '<td align="left" colspan= "3">';
@@ -325,7 +325,7 @@ if ( $rsEduParametros && pg_num_rows( $rsEduParametros ) > 0 ) {
    </table>
   </form>
   <div id='mostraMenu'></div>
-    <?
+    <?php
     if ( empty($oGet->ed47_i_codigo) ) {
      
       db_menu(db_getsession("DB_id_usuario"),
@@ -338,7 +338,7 @@ if ( $rsEduParametros && pg_num_rows( $rsEduParametros ) > 0 ) {
  </body>
 </html>
 <script>
-<?
+<?php
 if ($iModulo != 7159) {
   echo "js_alunoshist($iEscola, 1)";
 }

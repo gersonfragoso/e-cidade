@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2013  DBselller Servicos de Informatica             
@@ -60,23 +60,23 @@ if(isset($incluir)){
   db_fieldsmemory($result,0);
  }
  if($data_inicio_dig<$ed52_d_inicio){
-  ?><script>alert("Data inicial de <?=$ed09_c_descr?> é anterior a data inicial das aulas do calendário <?=$ed52_c_descr?>!");</script><?
+  ?><script>alert("Data inicial de <?=$ed09_c_descr?> é anterior a data inicial das aulas do calendário <?=$ed52_c_descr?>!");</script><?php
   $erro_data = true;
   $campo_erro = "inicio";
  }elseif($data_fim_dig>$ed52_d_fim){
-  ?><script>alert("Data final de <?=$ed09_c_descr?> é posterior a data final das aulas do calendário <?=$ed52_c_descr?>!");</script><?
+  ?><script>alert("Data final de <?=$ed09_c_descr?> é posterior a data final das aulas do calendário <?=$ed52_c_descr?>!");</script><?php
   $erro_data = true;
   $campo_erro = "fim";
  }elseif($data_inicio_dig>$ed52_d_fim){
-  ?><script>alert("Data inicial de <?=$ed09_c_descr?> é posterior a data final das aulas do calendário <?=$ed52_c_descr?>!");</script><?
+  ?><script>alert("Data inicial de <?=$ed09_c_descr?> é posterior a data final das aulas do calendário <?=$ed52_c_descr?>!");</script><?php
   $erro_data = true;
   $campo_erro = "inicio";
  }elseif($data_fim_dig<$ed52_d_inicio){
-  ?><script>alert("Data final de <?=$ed09_c_descr?> é anterior a data inicial das aulas do calendário <?=$ed52_c_descr?>!");</script><?
+  ?><script>alert("Data final de <?=$ed09_c_descr?> é anterior a data inicial das aulas do calendário <?=$ed52_c_descr?>!");</script><?php
   $erro_data = true;
   $campo_erro = "fim";
  }elseif($data_inicio_dig>$data_fim_dig){
-  ?><script>alert("Data final de <?=$ed09_c_descr?> é anterior a data inicial!");</script><?
+  ?><script>alert("Data final de <?=$ed09_c_descr?> é anterior a data inicial!");</script><?php
   $erro_data = true;
   $campo_erro = "fim";
  }else{
@@ -85,7 +85,7 @@ if(isset($incluir)){
   if($clperiodocalendario->numrows>0){
    db_fieldsmemory($result1,0);
    if($data_inicio_dig<=@$fim){
-    ?><script>alert("Data inicial de <?=$ed09_c_descr?> é anterior ou igual a data final do <?=$existente?>!");</script><?
+    ?><script>alert("Data inicial de <?=$ed09_c_descr?> é anterior ou igual a data final do <?=$existente?>!");</script><?php
     $erro_data = true;
     $campo_erro = "inicio";
    }
@@ -95,7 +95,7 @@ if(isset($incluir)){
   if($clperiodocalendario->numrows>0){
    db_fieldsmemory($result3,0);
    if($data_fim_dig>=@$inicio){
-    ?><script>alert("Data final de <?=$ed09_c_descr?> é posterior ou igual a data inicial do <?=$existente?>!");</script><?
+    ?><script>alert("Data final de <?=$ed09_c_descr?> é posterior ou igual a data inicial do <?=$existente?>!");</script><?php
     $erro_data = true;
     $campo_erro = "fim";
    }
@@ -125,23 +125,23 @@ if(isset($alterar)){
   db_fieldsmemory($result,0);
  }
  if($data_inicio_dig<$ed52_d_inicio){
-  ?><script>alert("Data inicial de <?=$ed09_c_descr?> é anterior a data inicial das aulas do calendário <?=$ed52_c_descr?>!");</script><?
+  ?><script>alert("Data inicial de <?=$ed09_c_descr?> é anterior a data inicial das aulas do calendário <?=$ed52_c_descr?>!");</script><?php
   $erro_data = true;
   $campo_erro = "inicio";
  }elseif($data_fim_dig>$ed52_d_fim){
-  ?><script>alert("Data final de <?=$ed09_c_descr?> é posterior a data final das aulas do calendário <?=$ed52_c_descr?>!");</script><?
+  ?><script>alert("Data final de <?=$ed09_c_descr?> é posterior a data final das aulas do calendário <?=$ed52_c_descr?>!");</script><?php
   $erro_data = true;
   $campo_erro = "fim";
  }elseif($data_inicio_dig>$ed52_d_fim){
-  ?><script>alert("Data inicial de <?=$ed09_c_descr?> é posterior a data final das aulas do calendário <?=$ed52_c_descr?>!");</script><?
+  ?><script>alert("Data inicial de <?=$ed09_c_descr?> é posterior a data final das aulas do calendário <?=$ed52_c_descr?>!");</script><?php
   $erro_data = true;
   $campo_erro = "inicio";
  }elseif($data_fim_dig<$ed52_d_inicio){
-  ?><script>alert("Data final de <?=$ed09_c_descr?> é anterior a data inicial das aulas do calendário <?=$ed52_c_descr?>!");</script><?
+  ?><script>alert("Data final de <?=$ed09_c_descr?> é anterior a data inicial das aulas do calendário <?=$ed52_c_descr?>!");</script><?php
   $erro_data = true;
   $campo_erro = "fim";
  }elseif($data_inicio_dig>$data_fim_dig){
-  ?><script>alert("Data final de <?=$ed09_c_descr?> é menor a data inicial!");</script><?
+  ?><script>alert("Data final de <?=$ed09_c_descr?> é menor a data inicial!");</script><?php
   $erro_data = true;
   $campo_erro = "fim";
  }else{
@@ -150,7 +150,7 @@ if(isset($alterar)){
   if($clperiodocalendario->numrows>0){
    db_fieldsmemory($result1,0);
    if($data_inicio_dig<=@$fim){
-    ?><script>alert("Data inicial de <?=$ed09_c_descr?> é anterior ou igual a data final do <?=$existente?>!");</script><?
+    ?><script>alert("Data inicial de <?=$ed09_c_descr?> é anterior ou igual a data final do <?=$existente?>!");</script><?php
     $erro_data = true;
     $campo_erro = "inicio";
    }
@@ -160,7 +160,7 @@ if(isset($alterar)){
   if($clperiodocalendario->numrows>0){
    db_fieldsmemory($result3,0);
    if($data_fim_dig>=@$inicio){
-    ?><script>alert("Data final de <?=$ed09_c_descr?> é posterior ou igual a data inicial do <?=$existente?>!");</script><?
+    ?><script>alert("Data final de <?=$ed09_c_descr?> é posterior ou igual a data inicial do <?=$existente?>!");</script><?php
     $erro_data = true;
     $campo_erro = "fim";
    }
@@ -198,7 +198,7 @@ if(isset($excluir)){
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Períodos de Avaliação do Calendário <?=$ed52_c_descr?></b></legend>
-    <?include("forms/db_frmperiodocalendario.php");?>
+    <?phpinclude("forms/db_frmperiodocalendario.php");?>
    </fieldset>
    </center>
   </td>
@@ -206,7 +206,7 @@ if(isset($excluir)){
 </table>
 </body>
 </html>
-<?
+<?php
 if(@$erro_data==true){
  echo "<script> document.form1.ed53_d_".@$campo_erro."_dia.style.backgroundColor='#99A9AE';</script>";
  echo "<script> document.form1.ed53_d_".@$campo_erro."_mes.style.backgroundColor='#99A9AE';</script>";
@@ -238,7 +238,7 @@ if(isset($incluir)){
     <script>
      top.corpo.iframe_a1.location.href='edu1_calendario002.php?chavepesquisa=<?=$ed53_i_calendario?>';
     </script>
-    <?
+    <?php
     $clperiodocalendario->erro(true,true);
    }
   };
@@ -269,7 +269,7 @@ if(isset($alterar)){
     <script>
      top.corpo.iframe_a1.location.href='edu1_calendario002.php?chavepesquisa=<?=$ed53_i_calendario?>';
     </script>
-    <?
+    <?php
     $clperiodocalendario->erro(true,true);
    }
   };
@@ -297,7 +297,7 @@ if(isset($excluir)){
     <script>
      top.corpo.iframe_a1.location.href='edu1_calendario002.php?chavepesquisa=<?=$ed53_i_calendario?>';
     </script>
-    <?
+    <?php
     $clperiodocalendario->erro(true,true);
    }
   };

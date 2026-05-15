@@ -269,7 +269,7 @@ if( isset( $incluir ) ) {
   } else {
 
     if( $ed218_c_divisao == "S" ) {
-    ?><script>js_divisoes(<?=$ed31_i_regimemat?>,"I");</script><?
+    ?><script>js_divisoes(<?=$ed31_i_regimemat?>,"I");</script><?php
     }
   }
 }

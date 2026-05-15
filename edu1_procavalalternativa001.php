@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -79,7 +79,7 @@ if(isset($excluir)){
     <br> 
     <center>
     <fieldset style="width:95%"><legend><b>Avaliações Alternativas</b></legend>
-	<?include("forms/db_frmprocavalalternativa.php");?>
+	<?phpinclude("forms/db_frmprocavalalternativa.php");?>
     </center>
     </fieldset>
 	</td>
@@ -89,7 +89,7 @@ if(isset($excluir)){
 </html>
 <script>
 </script>
-<?
+<?php
 if(isset($incluir)){
   if($clprocavalalternativa->erro_status=="0"){
     $clprocavalalternativa->erro(true,false);

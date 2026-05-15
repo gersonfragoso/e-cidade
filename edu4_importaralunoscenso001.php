@@ -194,7 +194,7 @@ if (isset($oPost->importar)) {
 									</td>
 								</tr>
 								<tr>
-									<td><b>Arquivo de importação do Censo:</b> <?db_input('arquivo', 50, @$Iarquivo, true, 'file', 3, "");?>
+									<td><b>Arquivo de importação do Censo:</b> <?phpdb_input('arquivo', 50, @$Iarquivo, true, 'file', 3, "");?>
 										<br /> <br />
 									</td>
 								</tr>

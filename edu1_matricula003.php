@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica             
@@ -761,7 +761,7 @@ if ( isset( $excluir ) ) {
                                                                    +'&ed57_c_descr=<?=$ed57_c_descr?>'
                                                                    +'&ed52_c_descr=<?=$ed52_c_descr?>';
    </script>
-  <?
+  <?php
 }
 ?>
 <html>
@@ -775,10 +775,10 @@ if ( isset( $excluir ) ) {
 <link href="estilos.css" rel="stylesheet" type="text/css">
 </head>
 <body bgcolor="#CCCCCC">
-    <?require_once("forms/db_frmmatricula.php");?>
+    <?phprequire_once("forms/db_frmmatricula.php");?>
 </body>
 </html>
-<?
+<?php
 if ( isset( $excluir ) ) {
 
   if ( $clmatricula->erro_status == "0" ) {
@@ -793,7 +793,7 @@ if ( isset( $excluir ) ) {
                                                                    +'&ed57_c_descr=<?=$ed57_c_descr?>'
                                                                    +'&ed52_c_descr=<?=$ed52_c_descr?>';
    </script>
-   <?
+   <?php
    $clmatricula->erro(true,true);
   }
 }

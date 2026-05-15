@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -61,7 +61,7 @@ $iModulo     = db_getsession('DB_modulo');
    </tr>
   </table>
   <a name="topo"></a>
-  <?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+  <?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
   <form name="form1" method="post" action="">
    <table width="100%" border="0" cellspacing="0" cellpadding="0">
     <tr>
@@ -75,7 +75,7 @@ $iModulo     = db_getsession('DB_modulo');
        <table border="0">
         <tr>
          
-          <?    
+          <?php    
             if ($iModulo == 7159) {   
                          
               echo '<td align="left">'; 
@@ -168,7 +168,7 @@ $iModulo     = db_getsession('DB_modulo');
      </tr>
     </table>
    </form>
-    <?
+    <?php
       db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),
               db_getsession("DB_anousu"),db_getsession("DB_instit")
              );
@@ -301,14 +301,14 @@ function js_retornoPesquisaEnsino(oRetorno) {
 }
 
 </script>
-<?
+<?php
 if ($iModulo != 7159) {
 ?>
   <script>
     js_escola(<?=$iEscola?>);
   </script>
 
-<?
+<?php
 
 }
 ?>

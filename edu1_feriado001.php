@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica             
@@ -170,7 +170,7 @@ if (isset($excluir)) {
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Feriados e Eventos do Calendário <?=$ed52_c_descr?></b></legend>
-    <?include("forms/db_frmferiado.php");?>
+    <?phpinclude("forms/db_frmferiado.php");?>
    </fieldset>
    </center>
   </td>
@@ -178,7 +178,7 @@ if (isset($excluir)) {
 </table>
 </body>
 </html>
-<?
+<?php
 if(@$erro_fer==true){
  echo "<script> document.form1.ed54_d_".@$campo_erro."_dia.style.backgroundColor='#99A9AE';</script>";
  echo "<script> document.form1.ed54_d_".@$campo_erro."_mes.style.backgroundColor='#99A9AE';</script>";
@@ -206,7 +206,7 @@ if (isset($incluir)) {
    <script>
     iframe_sabado2.location.href = "edu1_calendario004.php?calendario=<?=$ed52_i_codigo?>&sabado=<?=$ed52_c_aulasabado?>&feriado";
    </script>
-   <?
+   <?php
    //$clferiado->erro(true,true);
   };
  }
@@ -229,7 +229,7 @@ if(isset($alterar)){
    <script>
     iframe_sabado2.location.href = "edu1_calendario004.php?calendario=<?=$ed52_i_codigo?>&sabado=<?=$ed52_c_aulasabado?>&feriado";
    </script>
-   <?
+   <?php
   };
  }
 };
@@ -245,7 +245,7 @@ if(isset($excluir)){
    <script>
     iframe_sabado2.location.href = "edu1_calendario004.php?calendario=<?=$ed52_i_codigo?>&sabado=<?=$ed52_c_aulasabado?>&feriado";
    </script>
-   <?
+   <?php
    //$clferiado->erro(true,true);
   };
  }

@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica             
@@ -60,16 +60,16 @@ $db_botao = true;
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Cadastro de Tipos de Dependências</b></legend>
-    <?include("forms/db_frmtiposala.php");?>
+    <?phpinclude("forms/db_frmtiposala.php");?>
    </fieldset>
    </center>
   </td>
  </tr>
 </table>
-<?db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
+<?phpdb_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
 </body>
 </html>
-<?
+<?php
 if(isset($incluir)){
  db_inicio_transacao();
  $cltiposala->incluir($ed14_i_codigo);

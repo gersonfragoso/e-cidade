@@ -66,14 +66,14 @@ if (isset($excluir)) {
 <body class='body-default' >
 
   <div class='container'>
-    <?include("forms/db_frmedu_relatmodel.php");?>
+    <?phpinclude("forms/db_frmedu_relatmodel.php");?>
   </div>
 <?php
   db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"), db_getsession("DB_anousu"), db_getsession("DB_instit") );
 ?>
 </body>
 </html>
-<?
+<?php
 if (isset($excluir)) {
 
   if ($cledu_relatmodel->erro_status == "0") {

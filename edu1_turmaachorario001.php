@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -111,9 +111,9 @@ if(isset($limpar)){
   <td height="430" align="left" valign="top" bgcolor="#CCCCCC">
    <br>
    <fieldset style="width:95%"><legend><b>Horários de Regências na Turma <?=@$ed268_c_descr?></b></legend>
-    <?if(!isset($excluir)){?>
-     <?include("forms/db_frmturmaachorario.php");?>
-    <?}?>
+    <?phpif(!isset($excluir)){?>
+     <?phpinclude("forms/db_frmturmaachorario.php");?>
+    <?php}?>
    </fieldset>
   </td>
  </tr>

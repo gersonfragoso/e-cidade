@@ -90,18 +90,18 @@ $oRotulo->label("ed52_c_descr");
               <table>
                 <tr>
                   <td>
-                  <?
+                  <?php
                     db_ancora("Matrícula:", "js_pesquisaMatricula();", 1);
                   ?>
                   </td>
                   <td>
-                  <?
+                  <?php
                     db_input("ed60_matricula", 10, $Ied60_matricula, true, "text", 3);
                     db_input("ed60_i_codigo", 10, $Ied60_i_codigo, true, "hidden", 3);
                   ?>
                   </td>
                   <td colspan="2">
-                  <?
+                  <?php
                     db_input("ed47_v_nome", 60, $Ied47_v_nome, true, "text", 3);
                   ?>
                   </td>
@@ -109,13 +109,13 @@ $oRotulo->label("ed52_c_descr");
                 <tr>
                   <td><b>Turma:</b></td>
                   <td>
-                  <?
+                  <?php
                     db_input("ed60_i_turma", 10, $Ied60_i_turma, true, "text", 3);
                     db_input("ed11_i_codigo", 10, $Ied11_i_codigo, true, "hidden", 3);
                   ?>
                   </td>
                   <td  colspan="2" >
-                  <?
+                  <?php
                     db_input("ed57_c_descr", 40, $Ied57_c_descr, true, "text", 3, "", "", "", "width: 100%");
                   ?>
                   </td>
@@ -125,7 +125,7 @@ $oRotulo->label("ed52_c_descr");
                     <b>Ensino: </b>
                   </td>
                   <td colspan="3">
-                    <?
+                    <?php
                       db_input("ed10_c_descr", 50, $Ied10_c_descr, true, "text", 3, "", "", "", "width: 100%");
                     ?>
                   </td>
@@ -135,7 +135,7 @@ $oRotulo->label("ed52_c_descr");
                     <b><?=$Led11_c_descr?> </b>
                   </td>
                   <td>
-                    <?
+                    <?php
                       db_input("ed11_c_descr", 10, $Ied11_c_descr, true, "text", 3, "", "", "", "width: 100%");
                     ?>
                   </td>
@@ -143,7 +143,7 @@ $oRotulo->label("ed52_c_descr");
                     <b><?=$Led60_d_datamatricula?> </b>
                   </td>
                   <td>
-                    <?
+                    <?php
                       db_inputdata("ed60_d_datamatricula", '', '', '',true, "text", 3);
                     ?>
                   </td>
@@ -153,7 +153,7 @@ $oRotulo->label("ed52_c_descr");
                     <b><?=$Led52_c_descr?> </b>
                   </td>
                   <td colspan="3">
-                    <?
+                    <?php
                       db_input("ed52_c_descr", 50, $Ied52_c_descr, true, "text", 3, "", "", "", "width: 100%");
                     ?>
                   </td>
@@ -165,12 +165,12 @@ $oRotulo->label("ed52_c_descr");
               <table>
                 <tr id="linhaTurmaDestino">
                   <td>
-                  <?
+                  <?php
                     db_ancora("Turma:", "js_pesquisaTurma();", 1);
                   ?>
                   </td>
                   <td>
-                  <?
+                  <?php
                     db_input("ed60_i_turma", 10, $Ied60_i_turma, true, "text", 3, "", "turma_destino");
                     db_input("ed57_c_descr", 60, $Ied57_c_descr, true, "text", 3, "", "nome_turma_destino");
                   ?>
@@ -181,7 +181,7 @@ $oRotulo->label("ed52_c_descr");
                     <b>Ensino: </b>
                   </td>
                   <td colspan="3">
-                    <?
+                    <?php
                       db_input("ed10_c_descr", 50, $Ied10_c_descr, true, "text", 3, "", "ensino_destino", "", "width: 100%");
                     ?>
                   </td>
@@ -204,7 +204,7 @@ $oRotulo->label("ed52_c_descr");
       </center>
     </form>
   </body>
-  <?db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
+  <?phpdb_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
 </html>
 <script>
   $('ed60_d_datamatricula').style.width = '100%';

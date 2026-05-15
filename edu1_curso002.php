@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -71,7 +71,7 @@ if (isset($alterar)) {
   top.corpo.iframe_a4.location.href   = 'edu1_cursoato001.php?ed71_i_curso=<?=$ed29_i_codigo?>'+
                                         '&ed29_c_descr=<?=$ed29_c_descr?>';
  </script>
- <?
+ <?php
 }
 ?>
 <html>
@@ -89,7 +89,7 @@ if (isset($alterar)) {
      <br>
      <center>
       <fieldset style="width:95%"><legend><b>Alteração de Curso</b></legend>
-        <?include("forms/db_frmcursos.php");?>
+        <?phpinclude("forms/db_frmcursos.php");?>
       </fieldset>
      </center>
     </td>
@@ -97,7 +97,7 @@ if (isset($alterar)) {
   </table>
  </body>
 </html>
-<?
+<?php
 if (isset($alterar)) {
 	
   if ($clcurso->erro_status == "0") {
@@ -128,7 +128,7 @@ if (isset($alterar)) {
      top.corpo.iframe_a4.location.href   = 'edu1_cursoato001.php?ed71_i_curso=<?=$ed29_i_codigo?>'+
                                            '&ed29_c_descr=<?=$ed29_c_descr?>';
     </script>
-  <?
+  <?php
   }
   
 }

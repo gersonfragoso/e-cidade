@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -83,24 +83,24 @@ if (isset($alterar)) {
   <table width="100%" border="0" cellspacing="0" cellpadding="0">
    <tr>
     <td align="left" valign="top" bgcolor="#CCCCCC">
-     <?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+     <?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
      <br>
      <center>
       <fieldset style="width:95%"><legend><b>Alteração de Curso</b></legend>
-       <?include("forms/db_frmcursoedu.php");?>
+       <?phpinclude("forms/db_frmcursoedu.php");?>
       </fieldset>
      </center>
     </td>
    </tr>
   </table>
-   <? 
+   <?php 
      db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),
              db_getsession("DB_anousu"),db_getsession("DB_instit")
             );
    ?>
  </body>
 </html>
-<?
+<?php
 if (isset($alterar)) {
 	
   if ($clcurso->erro_status == "0") {

@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -70,7 +70,7 @@ $escola = db_getsession("DB_coddepto");
   <td width="140">&nbsp;</td>
  </tr>
 </table>
-<?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+<?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
 <a name="topo"></a>
 <form name="form1" method="post" action="">
 <table width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -82,17 +82,17 @@ $escola = db_getsession("DB_coddepto");
      <tr>
       <td align="left">
        <b>Selecione a atividade:</b><br>
-       <?
+       <?php
        $result = $clatividaderh->sql_record($clatividaderh->sql_query("","*","ed01_c_descr",""));
        ?>
        <select name="atividade" style="font-size:9px;width:150px;height:18px;">
         <option value=""></option>
-        <?
+        <?php
         for($x=0;$x<$clatividaderh->numrows;$x++){
          db_fieldsmemory($result,$x);
          ?>
          <option value="<?=$ed01_i_codigo?>" <?=@$atividade==$ed01_i_codigo?"selected":""?>><?=$ed01_c_descr?></option>
-         <?
+         <?php
         }
         ?>
        </select>
@@ -105,7 +105,7 @@ $escola = db_getsession("DB_coddepto");
    </fieldset>
   </td>
  </tr>
- <?if(isset($atividade)){
+ <?phpif(isset($atividade)){
  if($atividade!=""){
   $result3 = $clatividaderh->sql_record($clatividaderh->sql_query("","*","ed01_c_descr"," ed01_i_codigo = $atividade"));
   $descrativ = pg_result($result3,0,'ed01_c_descr');
@@ -117,7 +117,7 @@ $escola = db_getsession("DB_coddepto");
     <tr>
      <td valign="top">
       &nbsp;&nbsp;<b>Consulta de Recursos Humanos - Atividade: <?=$atividade==""?"TODAS":$descrativ?></b>
-      <?
+      <?php
       if($atividade!=""){
        $where = " AND ed01_i_codigo = $atividade";
       }else{
@@ -167,7 +167,7 @@ $escola = db_getsession("DB_coddepto");
          <td class="cabec" align="center">Atividade</td>
          <td class="cabec" align="center">Regime</td>
         </tr>
-        <?
+        <?php
         $cor1 = "#f3f3f3";
         $cor2 = "#dbdbdb";
         $cor = "";
@@ -188,14 +188,14 @@ $escola = db_getsession("DB_coddepto");
           <td><?=$ed01_c_descr==""?"Não informado":$ed01_c_descr?></td>
           <td><?=$rh30_descr?></td>
          </tr>
-         <?
+         <?php
         }
         ?>
         <tr bgcolor="#999999">
          <td colspan="5"><b>Total de recursos Humanos: <?=$cont?></b></td>
         </tr>
        </table>
-       <?
+       <?php
       }else{
        ?>
        <table border='1px' width="100%" bgcolor="#cccccc" style="" cellspacing="0px">
@@ -203,18 +203,18 @@ $escola = db_getsession("DB_coddepto");
          <td class='aluno'>NENHUMA REGISTRO PARA A OPÇÃO ESCOLHIDA.</td>
         </tr>
        </table>
-       <?
+       <?php
       }
       ?>
      </td>
     </tr>
    </table>
-   <?}?>
+   <?php}?>
   </td>
  </tr>
 </table>
 </form>
-<?db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
+<?phpdb_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
 </body>
 </html>
 <script>

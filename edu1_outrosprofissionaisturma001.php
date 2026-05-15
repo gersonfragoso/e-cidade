@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica             
@@ -63,7 +63,7 @@ require_once ("dbforms/db_funcoes.php");
           </tr>
           <tr>
             <td>
-              <?db_ancora("<b>Profissional:</b>","pesquisa_profissional(true);", "");?>
+              <?phpdb_ancora("<b>Profissional:</b>","pesquisa_profissional(true);", "");?>
             </td>
             <td>
               <?php

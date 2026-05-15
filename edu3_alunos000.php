@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -106,7 +106,7 @@ function js_redireciona(chave) {
   <td width="140">&nbsp;</td>
  </tr>
 </table>
-<?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+<?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
 <br>
 <center>
 <fieldset style="width:95%"><legend><b>Consulta de Alunos</b></legend>
@@ -119,7 +119,7 @@ function js_redireciona(chave) {
       <?=$Led47_i_codigo?>
      </td>
      <td nowrap>
-      <?db_input("ed47_i_codigo",10,@$Ied47_i_codigo,true,"text",1,"onFocus=\"nextfield='pesquisar'\"");?>
+      <?phpdb_input("ed47_i_codigo",10,@$Ied47_i_codigo,true,"text",1,"onFocus=\"nextfield='pesquisar'\"");?>
      </td>
     </tr>
     <tr>
@@ -127,7 +127,7 @@ function js_redireciona(chave) {
       <?=$Led47_v_nome?>
      </td>
      <td nowrap>
-      <?db_input("ed47_v_nome",50,@$ed47_v_nome,true,"text",1,"onFocus=\"nextfield='pesquisar'\"");?>
+      <?phpdb_input("ed47_v_nome",50,@$ed47_v_nome,true,"text",1,"onFocus=\"nextfield='pesquisar'\"");?>
      </td>
     </tr>
     <tr>
@@ -135,7 +135,7 @@ function js_redireciona(chave) {
       <?=$Led47_v_pai?>
      </td>
      <td nowrap>
-      <?db_input("ed47_v_pai",50,@$ed47_v_pai,true,"text",1,"onFocus=\"nextfield='pesquisar'\"");?>
+      <?phpdb_input("ed47_v_pai",50,@$ed47_v_pai,true,"text",1,"onFocus=\"nextfield='pesquisar'\"");?>
      </td>
     </tr>
     <tr>
@@ -143,7 +143,7 @@ function js_redireciona(chave) {
       <?=$Led47_v_mae?>
      </td>
      <td nowrap>
-      <?db_input("ed47_v_mae",50,@$ed47_v_mae,true,"text",1,"onFocus=\"nextfield='pesquisar'\"");?>
+      <?phpdb_input("ed47_v_mae",50,@$ed47_v_mae,true,"text",1,"onFocus=\"nextfield='pesquisar'\"");?>
      </td>
     </tr>
    </table>
@@ -155,7 +155,7 @@ function js_redireciona(chave) {
       <?=$Led56_i_escola?>
      </td>
      <td>
-      <?
+      <?php
       $result_escola = $clalunocurso->sql_record($clalunocurso->sql_query("",
                                                                           "DISTINCT ed18_i_codigo,ed18_c_nome",
                                                                           " ed18_c_nome",
@@ -172,16 +172,16 @@ function js_redireciona(chave) {
         ?>
         <select name="ed56_i_escola" id="ed56_i_escola" onchange="js_escola(this.value);" style="width:300px;">
          <option value=""></option>
-         <?
+         <?php
          for ($x=0;$x<$clalunocurso->numrows;$x++) {
            db_fieldsmemory($result_escola,$x);
          ?>
            <option value="<?=$ed18_i_codigo?>" <?=@$codescola==$ed18_i_codigo?"selected":""?>><?=$ed18_c_nome?></option>
-          <?
+          <?php
          }
         ?>
        </select>
-       <?
+       <?php
       }
       ?>
      </td>
@@ -191,7 +191,7 @@ function js_redireciona(chave) {
       <?=$Led56_c_situacao?>
      </td>
      <td>
-      <?
+      <?php
       $codescola       = isset($codescola)?(empty($codescola)?0:$codescola):0;
       $disabled        = $codescola!=0?"":"disabled";
       $result_situacao = $clalunocurso->sql_record($clalunocurso->sql_query("",
@@ -207,16 +207,16 @@ function js_redireciona(chave) {
        ?>
        <select name="ed56_c_situacao" id="ed56_c_situacao" <?=$disabled?> style='width:300px;'>
         <option value=""></option>
-        <?
+        <?php
         for ($x=0;$x<$clalunocurso->numrows;$x++) {
           db_fieldsmemory($result_situacao,$x);
          ?>
          <option value="<?=$sit?>" <?=@$sit==@$ed56_c_situacao?"selected":""?>><?=$sit?></option>
-         <?
+         <?php
         }
         ?>
        </select>
-       <? 
+       <?php 
       }
       ?>
      </td>
@@ -226,7 +226,7 @@ function js_redireciona(chave) {
       <?=$Led31_i_curso?>
      </td>
      <td>
-      <?
+      <?php
       $codescola    = isset($codescola)?(empty($codescola)?0:$codescola):0;
       $result_curso = $clcursoescola->sql_record($clcursoescola->sql_query("",
                                                                            "DISTINCT ed29_i_codigo,ed29_c_descr",
@@ -241,16 +241,16 @@ function js_redireciona(chave) {
        ?>
        <select name="ed31_i_curso" id="ed31_i_curso" onchange="js_curso(this.value,document.form1.ed56_i_escola.value);" style="width:300px;" <?=$disabled?>>
         <option value=""></option>
-        <?
+        <?php
         for ($x=0;$x<$clcursoescola->numrows;$x++) {
           db_fieldsmemory($result_curso,$x);
          ?>
          <option value="<?=$ed29_i_codigo?>" <?=@$codcurso==$ed29_i_codigo?"selected":""?>><?=$ed29_c_descr?></option>
-         <?
+         <?php
         }
         ?>
        </select>
-       <?
+       <?php
       }
       ?>
      </td>
@@ -260,7 +260,7 @@ function js_redireciona(chave) {
       <?=$Led223_i_serie?>
      </td>
      <td>
-      <?
+      <?php
       $codcurso     = isset($codcurso)?(empty($codcurso)?0:$codcurso):0;
       $codescola    = isset($codescola)?(empty($codescola)?0:$codescola):0;
       $disabled1    = $codcurso!=0?"":"disabled";
@@ -279,16 +279,16 @@ function js_redireciona(chave) {
        ?>
        <select name="ed223_i_serie" id="ed223_i_serie" <?=$disabled1?> style='width:300px;'>
         <option value=""></option>
-        <?
+        <?php
         for ($x=0; $x<$clalunopossib->numrows; $x++) {
           db_fieldsmemory($result_serie,$x);
          ?>
          <option value="<?=$ed11_i_codigo?>" <?=@$ed223_i_serie==$ed11_i_codigo?"selected":""?>><?=$ed11_c_descr?></option>
-         <?
+         <?php
         }
         ?>
        </select>
-       <?
+       <?php
       }
       ?>
      </td>
@@ -310,9 +310,9 @@ function js_redireciona(chave) {
 <table width="100%" id="listadados">
  <tr>
   <td valign="top" align="center" >
-   <?
+   <?php
    if(isset($pesquisar)){
-    ?><fieldset style="width:95%"><legend><b>Registros</b></legend><?
+    ?><fieldset style="width:95%"><legend><b>Registros</b></legend><?php
     $sql  = " SELECT * ";
     $sql .= "     FROM ( ";
     $sql .= "        SELECT distinct on (aluno.ed47_i_codigo) aluno.ed47_i_codigo, ";
@@ -379,7 +379,7 @@ function js_redireciona(chave) {
     }
     $sql .= "  ) as x ORDER BY to_ascii(ed47_v_nome)";  // <- To ascii ADD
     db_lovrot(@$sql,12,"()","","js_redireciona|ed47_i_codigo","","NoMe",$repassa);
-    ?></fieldset><?
+    ?></fieldset><?php
    }
    ?>
   </td>
@@ -447,13 +447,13 @@ function js_pesquisar() {
 
 
 
-<?
+<?php
 if (isset($loc)) {
- ?>document.getElementById("pesquisar").click();<?
+ ?>document.getElementById("pesquisar").click();<?php
 }
 ?>
 </script>
-<?db_menu(db_getsession("DB_id_usuario"),
+<?phpdb_menu(db_getsession("DB_id_usuario"),
           db_getsession("DB_modulo"),
           db_getsession("DB_anousu"),
           db_getsession("DB_instit")

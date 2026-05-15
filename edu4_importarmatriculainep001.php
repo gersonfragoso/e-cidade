@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2013  DBselller Servicos de Informatica             
@@ -184,7 +184,7 @@ if ( isset($ano_opcao) ) {
       <center>
        <fieldset style="width:95%">
         <legend><b>Importação de informações do CENSO ESCOLAR <?=$sTituloFieldset?></b></legend>
-        <?
+        <?php
          $sSqlEscola       = $oDaoEscola->sql_query("","ed18_c_codigoinep","","ed18_i_codigo = $iEscola");
          $rsEscola         = $oDaoEscola->sql_record($sSqlEscola);         
          $iCodigoInepBanco = db_utils::fieldsMemory($rsEscola,0)->ed18_c_codigoinep;           
@@ -223,7 +223,7 @@ if ( isset($ano_opcao) ) {
          <tr>
           <td>
            <b>Arquivo de importação do Censo:</b>
-           <?db_input('arquivo',50,@$Iarquivo,true,'file',3,"");?>
+           <?phpdb_input('arquivo',50,@$Iarquivo,true,'file',3,"");?>
           
           </td>
          </tr>
@@ -234,7 +234,7 @@ if ( isset($ano_opcao) ) {
     </tr>
     <tr>
      <td align="center">
-      <?
+      <?php
       if (trim($iCodigoInepBanco) == "") {
         echo "<font color=red><b>* Código INEP desta escola não informado no sistema. Operação Não Permitida.</b></font>
               &nbsp;&nbsp;<a href='edu1_escolaabas002.php'>Informar Código INEP</a>
@@ -249,7 +249,7 @@ if ( isset($ano_opcao) ) {
    </table>   
   </form>
 </center>
-<?
+<?php
   db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),
   db_getsession("DB_anousu"),db_getsession("DB_instit"));
 ?>
@@ -306,7 +306,7 @@ function js_validaOpcao() {
   return true;
 }
 </script>
-<?
+<?php
 if (isset($oPost->importar)) {
 	
   if ($lErro) {
@@ -324,7 +324,7 @@ if (isset($oPost->importar)) {
                                  );
           jan.moveTo(0,0);
         </script>  
-    <?} else if ($oPost->tipo_opcao == 2) {?>
+    <?php} else if ($oPost->tipo_opcao == 2) {?>
 
         <script>
           sEnderecoMatricula = 'edu4_importarmatriculainep002.php?arquivo_erro=<?=$oCenso->sNomeArquivoLog?>';   
@@ -335,7 +335,7 @@ if (isset($oPost->importar)) {
           jan.moveTo(0,0);
         </script>  
       
-    <?}
+    <?php}
   
   	} else {
   	  db_msgbox("Importação dos Dados Realizada com Sucesso.");

@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -67,7 +67,7 @@ if(isset($excluir)){
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Exclusão de Etapa</b></legend>
-    <?include("forms/db_frmserie.php");?>
+    <?phpinclude("forms/db_frmserie.php");?>
    </fieldset>
    </center>
   </td>
@@ -78,7 +78,7 @@ if(isset($excluir)){
 <script>
  js_tabulacaoforms("form1","excluir",true,1,"excluir",true);
 </script>
-<?
+<?php
 if(isset($excluir)){
  if($clserie->erro_status=="0"){
   $clserie->erro(true,false);

@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -85,7 +85,7 @@ if(isset($excluir)){
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Escolas vinculadas ao Procedimento de Avaliação <?=@$ed40_c_descr?></b></legend>
-    <?include("forms/db_frmprocescola.php");?>
+    <?phpinclude("forms/db_frmprocescola.php");?>
    </fieldset>
    </center>
   </td>
@@ -93,7 +93,7 @@ if(isset($excluir)){
 </table>
 </body>
 </html>
-<?
+<?php
 if(isset($incluir)){
  if($clprocescola->erro_status=="0"){
   $clprocescola->erro(true,false);
@@ -129,7 +129,7 @@ if(isset($excluir)){
   <script>
    parent.location.href='edu1_procedimentoabas002.php';
   </script>
-  <?
+  <?php
  }
 }
 if(isset($cancelar)){

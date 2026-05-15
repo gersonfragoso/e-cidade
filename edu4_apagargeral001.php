@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica             
@@ -1072,7 +1072,7 @@ if (isset($excluir)) {
         <tr>
          <td>
           <b>Escola:</b>
-          <?
+          <?php
             $sSqlEscola     = $oDaoEscola->sql_query("", "ed18_i_codigo,ed18_c_nome"," ed18_c_nome", "");
             $rsResultEscola = $oDaoEscola->sql_record($sSqlEscola);
             $iLinhasEscola  = $oDaoEscola->numrows;
@@ -1094,7 +1094,7 @@ if (isset($excluir)) {
               ?>
                 <option value="<?=$ed18_i_codigo?>" <?=@$escola==$ed18_i_codigo?"selected":""?>>
                         <?=$ed18_i_codigo?> - <?=$ed18_c_nome?>
-              <?
+              <?php
                 echo "</option>";
               }
 
@@ -1341,7 +1341,7 @@ if (isset($excluir)) {
  </tr>
 </table>
 </form>
-<?
+<?php
   db_menu(db_getsession("DB_id_usuario"), db_getsession("DB_modulo"),
           db_getsession("DB_anousu"),db_getsession("DB_instit")
          );
@@ -1550,12 +1550,12 @@ function js_ordenacao(valor) {
   location.href = "edu4_apagargeral001.php?escola="+document.form1.escola.value+"&ordenacao="+valor;
 }
 
-<?
+<?php
   if (isset($ordenacao)) {?>
 
     document.form1.escolha[0].checked                    = true;
     document.getElementById("id_turma").style.visibility = "visible";
     document.form1.excluir.style.visibility              = "visible";
 
-<?}?>
+<?php}?>
 </script>

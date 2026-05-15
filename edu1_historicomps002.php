@@ -182,7 +182,7 @@ if ( isset( $excluir ) || ( isset ( $lExcluir ) && $lExcluir ) ) {
     <td align="left" valign="top" bgcolor="#CCCCCC">
      <center>
       <fieldset style="width:95%;"><legend><b>Etapa cursada na Rede Municipal</b></legend>
-       <?include("forms/db_frmhistoricomps.php");?>
+       <?phpinclude("forms/db_frmhistoricomps.php");?>
       </fieldset>
      </center>
     </td>
@@ -190,7 +190,7 @@ if ( isset( $excluir ) || ( isset ( $lExcluir ) && $lExcluir ) ) {
   </table>
  </body>
 </html>
-<?
+<?php
 if (isset($alterar) && !$lErro) {
 	
   if ($oDaoHistoricoMps->erro_status == "0") {
@@ -212,7 +212,7 @@ if (isset($alterar) && !$lErro) {
       location.href               = "edu1_histmpsdisc002.php?ed65_i_historicomps=<?=$ed62_i_codigo?>";
       parent.arvore.location.href = "edu1_historicoarvore.php?ed61_i_aluno=<?=$ed61_i_aluno?>&ed47_v_nome=<?=$ed47_v_nome?>";
     </script>
-   <?
+   <?php
   }
 }
 
@@ -230,7 +230,7 @@ if ( isset($excluir) || $lConfirmouExclusao ) {
                                    "&ed61_i_aluno=<?=$ed61_i_aluno?>&ed47_v_nome=<?=$ed47_v_nome?>";
      parent.arvore.location.href = "edu1_historicoarvore.php?ed61_i_aluno=<?=$ed61_i_aluno?>&ed47_v_nome=<?=$ed47_v_nome?>";
     </script>
-    <?
+    <?php
   }
 }
 

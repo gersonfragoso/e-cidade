@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -58,7 +58,7 @@ if (isset($alterar)) {
    parent.document.formaba.a2.disabled = false;
    top.corpo.iframe_a2.location.href='edu1_disciplina001.php?ed12_i_ensino=<?=$ed10_i_codigo?>';
   </script>
-  <?
+  <?php
   
 }
 ?>
@@ -77,7 +77,7 @@ if (isset($alterar)) {
      <br>
      <center>
       <fieldset style="width:95%"><legend><b>Alteração de Níveis de Ensino</b></legend>
-       <?include("forms/db_frmensino.php");?>
+       <?phpinclude("forms/db_frmensino.php");?>
       </fieldset>
      </center>
     </td>
@@ -85,7 +85,7 @@ if (isset($alterar)) {
   </table>
  </body>
 </html>
-<?
+<?php
 if (isset($alterar)) {
 	
   if ($oDaoEnsino->erro_status == "0") {

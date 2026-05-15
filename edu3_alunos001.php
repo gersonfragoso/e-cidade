@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica             
@@ -88,7 +88,7 @@ if(isset($chavepesquisa)){
 <title>DBSeller Inform&aacute;tica Ltda - P&aacute;gina Inicial</title>
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 <meta http-equiv="Expires" CONTENT="0">
-  <?
+  <?php
     db_app::load("scripts.js, prototype.js, strings.js");
     db_app::load("estilos.css");
   ?>
@@ -137,7 +137,7 @@ if(isset($chavepesquisa)){
           <table border="0" width="100%" bgcolor="#f3f3f3" cellspacing="0" cellpading="0">
            <tr>
             <td align="center">
-             <?
+             <?php
              if ($ed47_o_oid != 0) {
                
                $arquivo = "tmp/".$ed47_c_foto;
@@ -218,7 +218,7 @@ if(isset($chavepesquisa)){
              <?=$Led47_v_sexo?> <?=$ed47_v_sexo=="M"?"MASCULINO":"FEMININO"?>
              &nbsp;&nbsp;
              <?=$Led47_i_estciv?>
-             <?
+             <?php
              if($ed47_i_estciv==1){
               echo "SOLTEIRO";
              }elseif($ed47_i_estciv==2){
@@ -268,7 +268,7 @@ if(isset($chavepesquisa)){
              </a>
             </td>
             <td id="menu3" bgcolor="#444444" style="border:2px outset #f3f3f3" onmouseover="document.getElementById('menu3').style.border='2px inset #f3f3f3'" onmouseout="document.getElementById('menu3').style.border='2px outset #f3f3f3'">
-             <?
+             <?php
              $result1 = $clmatricula->sql_record($clmatricula->sql_query("","ed60_i_codigo","ed60_i_codigo desc limit 1"," ed60_i_aluno = $chavepesquisa AND ed60_c_ativa = 'S'"));
              if($clmatricula->numrows>0){
               db_fieldsmemory($result1,0);
@@ -347,7 +347,7 @@ parent.db_iframe_aluno.liberarJanBTFechar('false');
 parent.db_iframe_aluno.liberarJanBTMinimizar('false');
 parent.db_iframe_aluno.liberarJanBTMaximizar('false');
 </script>
-<?
+<?php
 $sql = "SELECT count(*),ed43_i_procedimento,ed43_c_geraresultado
         FROM procresultado where ed43_c_geraresultado = 'S'
         GROUP BY ed43_i_procedimento,ed43_c_geraresultado
@@ -376,6 +376,6 @@ if (isset($_GET["fc_close"])) {
   <script>
     document.getElementById('btnFecharJanela').onclick=<?=$_GET["fc_close"]?>;
   </script>
-<?  
+<?php  
 }
 ?>

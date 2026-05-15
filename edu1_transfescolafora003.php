@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica             
@@ -185,7 +185,7 @@ if (isset($incluir)) {
  </tr>
 </table>
 <form name="form1" method="post">
-<?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+<?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
 <table width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#CCCCCC">
  <tr>
   <td valign="top">
@@ -194,7 +194,7 @@ if (isset($incluir)) {
    <table border="0" align="left">
     </tr>
      <td colspan="2">
-      <?
+      <?php
         $sCampos                  = " ed104_i_codigo,ed47_i_codigo,ed47_v_nome,ed104_d_data,ed82_c_nome as escoladestino";
         $sWhere                   = " ed104_i_escolaorigem = $iEscola AND ed56_i_escola = $iEscola ";
         $sWhere                  .= " AND ed56_c_situacao = 'TRANSFERIDO FORA' and ed104_c_situacao= 'A'";
@@ -209,7 +209,7 @@ if (isset($incluir)) {
       ?>
       <b>Alunos Transferidos:</b>
       <select name="aluno" style="font-size:9px;" onchange="js_pesquisa(this.value);">
-       <?
+       <?php
        if ($iLinhasTransfFora == 0) {
          echo "<option value=''>Nenhum registro de transferência em aberto.</option>";
        } else {
@@ -230,7 +230,7 @@ if (isset($incluir)) {
       </select>
      </td>
     </tr>
-    <?
+    <?php
       if (isset($aluno)) {
 
       	$sCamposTransfFora        = " transfescolafora.ed104_d_data,transfescolafora.ed104_t_obs,";
@@ -270,7 +270,7 @@ if (isset($incluir)) {
            <b>Escola:</b>
           </td>
           <td>
-           <?db_input('descrescolaorig', 40, $Ied18_c_nome, true, 'text', 3, '')?>
+           <?phpdb_input('descrescolaorig', 40, $Ied18_c_nome, true, 'text', 3, '')?>
           </td>
          </tr>
          <tr>
@@ -278,13 +278,13 @@ if (isset($incluir)) {
            <b>Matrícula:</b>
           </td>
           <td>
-           <?db_input('codescolaorig', 15, $Ied18_i_codigo, true, 'hidden', 3, '')?>
-           <?db_input('codbaseorig', 15, $Ied31_i_codigo, true, 'hidden', 3, '')?>
-           <?db_input('codcalendarioorig', 15, $Ied52_i_codigo, true, 'hidden', 3, '')?>
-           <?db_input('codturnoorig', 15, $Ied15_i_codigo, true, 'hidden', 3, '')?>
-           <?db_input('codserieorig', 15, $Ied11_i_codigo, true, 'hidden', 3, '')?>
-           <?db_input('codcursoorig', 15, $Ied29_i_codigo, true, 'hidden', 3, '')?>
-           <?db_input('matriculaorig', 15, $Ied60_i_codigo, true, 'text', 3, '')?>
+           <?phpdb_input('codescolaorig', 15, $Ied18_i_codigo, true, 'hidden', 3, '')?>
+           <?phpdb_input('codbaseorig', 15, $Ied31_i_codigo, true, 'hidden', 3, '')?>
+           <?phpdb_input('codcalendarioorig', 15, $Ied52_i_codigo, true, 'hidden', 3, '')?>
+           <?phpdb_input('codturnoorig', 15, $Ied15_i_codigo, true, 'hidden', 3, '')?>
+           <?phpdb_input('codserieorig', 15, $Ied11_i_codigo, true, 'hidden', 3, '')?>
+           <?phpdb_input('codcursoorig', 15, $Ied29_i_codigo, true, 'hidden', 3, '')?>
+           <?phpdb_input('matriculaorig', 15, $Ied60_i_codigo, true, 'text', 3, '')?>
           </td>
          </tr>
          <tr>
@@ -292,7 +292,7 @@ if (isset($incluir)) {
            <b>Situação:</b>
           </td>
           <td>
-           <?db_input('situacaoorig', 40, $Ied60_c_situacao, true, 'text', 3, '')?>
+           <?phpdb_input('situacaoorig', 40, $Ied60_c_situacao, true, 'text', 3, '')?>
           </td>
          </tr>
          <tr>
@@ -300,7 +300,7 @@ if (isset($incluir)) {
            <b>Concluida:</b>
           </td>
           <td>
-           <?db_input('conclusaoorig', 40, $Ied60_c_concluida, true, 'text', 3, '')?>
+           <?phpdb_input('conclusaoorig', 40, $Ied60_c_concluida, true, 'text', 3, '')?>
           </td>
          </tr>
          <tr>
@@ -308,8 +308,8 @@ if (isset($incluir)) {
            <b>Etapa:</b>
           </td>
           <td>
-           <?db_input('codserieorig', 15, $Ied11_i_codigo, true, 'hidden', 3, '')?>
-           <?db_input('descrserieorig', 40, $Ied11_c_descr, true, 'text', 3, '')?>
+           <?phpdb_input('codserieorig', 15, $Ied11_i_codigo, true, 'hidden', 3, '')?>
+           <?phpdb_input('descrserieorig', 40, $Ied11_c_descr, true, 'text', 3, '')?>
           </td>
          </tr>
          <tr>
@@ -317,8 +317,8 @@ if (isset($incluir)) {
            <b>Turma:</b>
           </td>
           <td>
-           <?db_input('codturmaorig', 15, $Ied57_i_codigo, true, 'hidden', 3, '')?>
-           <?db_input('descrturmaorig', 40, $Ied57_c_descr, true, 'text', 3, '')?>
+           <?phpdb_input('codturmaorig', 15, $Ied57_i_codigo, true, 'hidden', 3, '')?>
+           <?phpdb_input('descrturmaorig', 40, $Ied57_c_descr, true, 'text', 3, '')?>
           </td>
          </tr>
         </table>
@@ -332,7 +332,7 @@ if (isset($incluir)) {
            <b>Escola:</b>
           </td>
           <td>
-           <?db_input('descrescoladest', 40, $Ied18_c_nome, true, 'text', 3, '')?>
+           <?phpdb_input('descrescoladest', 40, $Ied18_c_nome, true, 'text', 3, '')?>
           </td>
          </tr>
          <tr>
@@ -340,7 +340,7 @@ if (isset($incluir)) {
            <b>Transferido em:</b>
           </td>
           <td>
-           <?db_inputdata('ed104_d_data', @$ed104_d_data_dia,
+           <?phpdb_inputdata('ed104_d_data', @$ed104_d_data_dia,
                           @$ed104_d_data_mes, @$ed104_d_data_ano, true, 'text', 3, ""
                          )
            ?>
@@ -351,7 +351,7 @@ if (isset($incluir)) {
            <b>Observações:</b>
           </td>
           <td>
-           <?db_textarea('ed104_t_obs', 4, 40, $Ied104_t_obs, true, 'text' , 3, "")?>
+           <?phpdb_textarea('ed104_t_obs', 4, 40, $Ied104_t_obs, true, 'text' , 3, "")?>
           </td>
          </tr>
         </table>
@@ -360,7 +360,7 @@ if (isset($incluir)) {
     </tr>
     <tr>
      <td colspan="2">
-      <?
+      <?php
       $negado = false;
       $sWhere             = "ed56_i_aluno = ".$codigoaluno;
       $sWhere            .= " AND ed56_i_escola = ".$iEscola."AND ed56_c_situacao = 'TRANSFERIDO FORA'";
@@ -403,14 +403,14 @@ if (isset($incluir)) {
              onclick="return js_confirma();" <?=$negado==true?"disabled":""?>>
      </td>
     </tr>
-    <?}?>
+    <?php}?>
    </table>
    </fieldset>
   </td>
  </tr>
 </table>
 </form>
-<?
+<?php
   db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),
           db_getsession("DB_anousu"),db_getsession("DB_instit")
          );

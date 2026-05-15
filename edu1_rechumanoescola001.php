@@ -348,7 +348,7 @@ db_fieldsmemory($sResultRechumano,0);
       <br>
       <center>
        <fieldset style="width:95%"><legend><b>Escolas em que o Recurso Humano trabalha: </b></legend>
-        <?include("forms/db_frmrechumanoescola.php");?>
+        <?phpinclude("forms/db_frmrechumanoescola.php");?>
        </fieldset>
       </center>
      </td>
@@ -359,7 +359,7 @@ db_fieldsmemory($sResultRechumano,0);
 <script>
   js_tabulacaoforms("form1", "ed75_i_escola", true, 1, "ed75_i_escola", true);
 </script>
-<?
+<?php
 if( isset( $incluir ) ) {
 
   if( $clrechumanoescola->erro_status == "0" ) {

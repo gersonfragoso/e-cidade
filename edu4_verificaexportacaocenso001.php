@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -41,7 +41,7 @@ $clrotulo = new rotulocampo;
 <title>DBSeller Inform&aacute;tica Ltda - P&aacute;gina Inicial</title>
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 <meta http-equiv="Expires" CONTENT="0">
-<?
+<?php
   db_app::load("scripts.js, prototype.js, widgets/windowAux.widget.js,strings.js,widgets/dbtextField.widget.js,
                dbmessageBoard.widget.js,dbcomboBox.widget.js,datagrid.widget.js, prototype.maskedinput.js, 
                DBTreeView.widget.js,arrays.js, datagrid.widget.js");
@@ -50,7 +50,7 @@ $clrotulo = new rotulocampo;
 <link href="estilos/grid.style.css" rel="stylesheet" type="text/css">
 </head>
 <body bgcolor=#CCCCCC style='margin-top: 25px' >
-  <?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+  <?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
   <form name="form1" id='form1' method="post" action="" enctype="multipart/form-data">
    <center>
    <div style="display: table;">
@@ -83,7 +83,7 @@ $clrotulo = new rotulocampo;
 <div id='uploadIframeBox' style="display: none;"></div>
 </body>
 </html>
-<?db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
+<?phpdb_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
 <script>
 $('flArquivo').observe('change', function() {
    js_criarIframeBox('flArquivo', 'nomearquivoservidor');

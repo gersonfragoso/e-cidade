@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Público para Gestão Municipal                
  *  Copyright (C) 2014  DBseller Serviços de Informática             
@@ -75,7 +75,7 @@ if (isset($excluir)) {
   <link href="estilos.css" rel="stylesheet" type="text/css">
 </head>
 <body bgcolor="#CCCCCC">
-	<?
+	<?php
 	  include("forms/db_frmalunomatcenso.php");
 	?>
 </body>
@@ -83,7 +83,7 @@ if (isset($excluir)) {
 <script>
 js_tabulacaoforms("form1","ed280_i_turmacenso",true,1,"ed280_i_turmacenso",true);
 </script>
-<?
+<?php
 if (isset($incluir)) {
   
   if ($clalunomatcenso->erro_status == "0") {

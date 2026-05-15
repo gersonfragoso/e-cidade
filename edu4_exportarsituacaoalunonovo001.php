@@ -96,7 +96,7 @@
 </head>
 <body bgcolor=#CCCCCC>
 
-  <?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+  <?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
   <form class="container" name="form1" method="post" action="">
     <fieldset>
       <legend>Gerar Arquivo de Exportação - CENSO ESCOLAR - SITUAÇÃO DO ALUNO</legend>
@@ -104,9 +104,9 @@
       <tr>
         <td colspan="2">
           <b>Data do Censo:</b>
-          <?db_inputdata('data_censo', @$data_censo_dia, @$data_censo_mes, @$data_censo_ano, true, 'text', 3, " onchange=\"js_ano();\"", "", "", "parent.js_ano();")?>
+          <?phpdb_inputdata('data_censo', @$data_censo_dia, @$data_censo_mes, @$data_censo_ano, true, 'text', 3, " onchange=\"js_ano();\"", "", "", "parent.js_ano();")?>
           <b>Ano do Censo:</b>
-          <?db_input('ed52_i_ano', 4, @$Ied52_i_ano, true, 'text', 3, "");?>
+          <?phpdb_input('ed52_i_ano', 4, @$Ied52_i_ano, true, 'text', 3, "");?>
         </td>
       </tr>
       <tr>
@@ -114,7 +114,7 @@
           <table>
             <tr>
               <td title="<?=@$Ted52_d_inicio?>" >
-                <?
+                <?php
                   if ($lVerificaDados) {
                     echo "<font color='red'><b>*Sem informações para o ano informado.<b></font><br>";
                   }
@@ -122,9 +122,9 @@
                 <fieldset class="separator">
                   <legend>Calendário</legend>
                   <b>Data Inicial:</b>
-                  <? db_inputdata('ed52_d_inicio', $ed52_d_inicio_dia, $ed52_d_inicio_mes, $ed52_d_inicio_ano, true, 'text', $db_opcao, "");?>
+                  <?php db_inputdata('ed52_d_inicio', $ed52_d_inicio_dia, $ed52_d_inicio_mes, $ed52_d_inicio_ano, true, 'text', $db_opcao, "");?>
                   <b>Data Final:</b>
-                  <? db_inputdata('ed52_d_fim', $ed52_d_fim_dia, $ed52_d_fim_mes, $ed52_d_fim_ano, true, 'text', $db_opcao, "");?>
+                  <?php db_inputdata('ed52_d_fim', $ed52_d_fim_dia, $ed52_d_fim_mes, $ed52_d_fim_ano, true, 'text', $db_opcao, "");?>
                 </fieldset>
               </td>
             </tr>

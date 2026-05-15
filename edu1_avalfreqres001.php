@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -64,7 +64,7 @@ if(isset($excluir)){
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Períodos para o cálculo de percentual de frequência do Resultado <?=$ed42_c_descr?></b></legend>
-    <?include("forms/db_frmavalfreqres.php");?>
+    <?phpinclude("forms/db_frmavalfreqres.php");?>
    </fieldset>
    </center>
   </td>
@@ -72,7 +72,7 @@ if(isset($excluir)){
 </table>
 </body>
 </html>
-<?
+<?php
 if(isset($incluir)){
  if($clavalfreqres->erro_status=="0"){
   $clavalfreqres->erro(true,false);
@@ -94,7 +94,7 @@ if(isset($incluir)){
    <script>
     parent.iframe_c1.location='edu1_procresultado002.php?chavepesquisa=<?=$ed67_i_procresultado?>&forma=<?=$forma?>';
    </script>
-  <?
+  <?php
   $clavalfreqres->erro(true,true);
  };
 };
@@ -115,7 +115,7 @@ if(isset($excluir)){
      parent.iframe_c1.location='edu1_procresultado002.php?chavepesquisa=<?=$ed67_i_procresultado?>&forma=<?=$forma?>';
      parent.mo_camada('c1');
     </script>
-   <?
+   <?php
   }else{
    $clavalfreqres->erro(true,true);
   }

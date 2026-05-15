@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -64,7 +64,7 @@ if (isset($incluir)) {
      <br>
      <center>
       <fieldset style="width:95%"><legend><b>Inclusão de Níveis de Ensino</b></legend>
-       <?include("forms/db_frmensino.php");?>
+       <?phpinclude("forms/db_frmensino.php");?>
       </fieldset>
      </center>
     </td>
@@ -75,7 +75,7 @@ if (isset($incluir)) {
 <script>
 js_tabulacaoforms("form1","ed10_c_descr",true,1,"ed10_c_descr",true);
 </script>
-<?
+<?php
 if (isset($incluir)) {
 	
   if ($oDaoEnsino->erro_status == "0") {

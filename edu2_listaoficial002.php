@@ -57,7 +57,7 @@ if ($oDaoTurma->numrows == 0) { ?>
     </tr>
   </table>
 
-<?
+<?php
   exit;
 }
 

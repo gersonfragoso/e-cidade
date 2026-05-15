@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica             
@@ -105,7 +105,7 @@ if ( $rsEduParametros && pg_num_rows( $rsEduParametros ) > 0 ) {
  </head>
  <body bgcolor="#CCCCCC" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" onLoad="a=1" >
   
-<?
+<?php
   if (db_getsession("DB_modulo") == 1100747) {
     MsgAviso(db_getsession("DB_coddepto"), "escola");
   }
@@ -122,7 +122,7 @@ if ( $rsEduParametros && pg_num_rows( $rsEduParametros ) > 0 ) {
            <td>
              <table style="display: <?php echo $sDisplayTable;?>;"><!--Inicio tabela selects escola filtro-->
                
-                <?
+                <?php
                   if ($iModulo == 7159) {   
                     	    	     
                     echo '<td align="left" colspan = "3">'; 
@@ -350,7 +350,7 @@ if ( $rsEduParametros && pg_num_rows( $rsEduParametros ) > 0 ) {
    </table>
   </form>
   <div style="display: <?php echo $sDisplayTable;?>;">
-   <?
+   <?php
      db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),
              db_getsession("DB_anousu"),db_getsession("DB_instit")
             );
@@ -368,7 +368,7 @@ $('etapasLancadas').onchange = function() {
   oDBFormCache.save();
 };
 
-<?
+<?php
 if ($iModulo != 7159) { 
 	echo "js_alunoshist($iEscola, 1)";
 }

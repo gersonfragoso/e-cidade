@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -69,7 +69,7 @@ if(isset($excluir)){
    <br>
    <center>
    <fieldset style="width:90%"><legend><b>Telefones do Aluno</b></legend>
-    <?include("forms/db_frmtelefonealuno.php");?>
+    <?phpinclude("forms/db_frmtelefonealuno.php");?>
    </fieldset>
    </center>
   </td>
@@ -77,7 +77,7 @@ if(isset($excluir)){
 </table>
 </body>
 </html>
-<?
+<?php
 if(isset($incluir)){
  if($cltelefonealuno->erro_status=="0"){
   $cltelefonealuno->erro(true,false);

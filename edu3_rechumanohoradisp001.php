@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica             
@@ -103,7 +103,7 @@ if( !isset( $larg_obj ) ) {
     largura   = document.body.clientWidth;
     var sUrl  = "edu3_rechumanohoradisp001.php?<?=$destino?>&larg_obj="+largura;
   </script>
-  <?
+  <?php
   if( isset( $oGet->iHorarioDisponivel ) && !empty( $oGet->iHorarioDisponivel ) ) {
   ?>
     <script>
@@ -141,7 +141,7 @@ if( !isset( $larg_obj ) ) {
       <td align="center" width="<?=$larg_dia?>" style="background:#444444;color:#DEB887">
         <b><?=$ed32_c_descr?></b>
       </td>
-    <?
+    <?php
     }
     ?>
   </tr>
@@ -168,7 +168,7 @@ if( !isset( $larg_obj ) ) {
         &nbsp;
       </td>
     </tr>
-  <?}?>
+  <?php}?>
 </table>
 <?php
 /**
@@ -233,7 +233,7 @@ for( $x = 0; $x < $cldiasemana->numrows + 1; $x++ ) {
       <td width="1" bgcolor="#000000" height="<?=$alt_tab_hora?>"></td>
     </tr>
   </table>
-  <?
+  <?php
   $left_ini += $larg_dia;
 }
 /**
@@ -318,7 +318,7 @@ for( $x = 0; $x < $cldiasemana->numrows + 1; $x++ ) {
                     </td>
                   </tr>
                 </table>
-              <?
+              <?php
               }
             }
           }

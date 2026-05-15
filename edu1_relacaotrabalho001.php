@@ -156,7 +156,7 @@ db_fieldsmemory( $result11, 0 );
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Relações de Trabalho</b></legend>
-    <?include("forms/db_frmrelacaotrabalho.php");?>
+    <?phpinclude("forms/db_frmrelacaotrabalho.php");?>
    </fieldset>
    </center>
   </td>

@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica
@@ -398,7 +398,7 @@ if (isset($incluir)) {
   <td height="430" align="left" valign="top" bgcolor="#CCCCCC">
    <center>
    <fieldset style="width:95%"><legend><b>Inclusão de Aluno</b></legend>
-    <?include("forms/db_frmalunodados.php");?>
+    <?phpinclude("forms/db_frmalunodados.php");?>
    </fieldset>
    </center>
   </td>
@@ -406,7 +406,7 @@ if (isset($incluir)) {
 </table>
 </body>
 </html>
-<?
+<?php
 if(isset($incluir)){
  if($claluno->erro_status=="0"){
   $claluno->erro(true,false);

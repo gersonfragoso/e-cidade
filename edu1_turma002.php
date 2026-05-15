@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica             
@@ -370,7 +370,7 @@ if (isset($alterar)) {
                                        '&ed57_c_descr=<?=$ed57_c_descr?>&ed52_c_descr=<?=$ed52_c_descr?>';
    top.corpo.iframe_a6.location.href = 'edu1_outrosprofissionaisturma001.php?iTurma=<?=$ed57_i_codigo?>' ;
   </script>
- <?
+ <?php
 }
 ?>
 <html>
@@ -390,7 +390,7 @@ if (isset($alterar)) {
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Alteração de Turma</b></legend>
-    <?include("forms/db_frmturma.php");?>
+    <?phpinclude("forms/db_frmturma.php");?>
    </fieldset>
    </center>
   </td>
@@ -401,7 +401,7 @@ if (isset($alterar)) {
 <script>
 js_tabulacaoforms("form1","ed57_c_descr",true,1,"ed57_c_descr",true);
 </script>
-<?
+<?php
 if (isset($alterar)) {
   
   if ($clturma->erro_status == "0") {
@@ -550,7 +550,7 @@ if (isset($alterar)) {
     top.corpo.iframe_a6.location.href = 'edu1_outrosprofissionaisturma001.php?iTurma=<?=$ed57_i_codigo?>' ;
     top.corpo.iframe_a1.location.href = 'edu1_turma002.php?chavepesquisa=<?=$ed57_i_codigo?>';
    </script>
-  <?
+  <?php
  }
 }
 if ($db_opcao == 22) {

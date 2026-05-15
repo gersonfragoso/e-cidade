@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica             
@@ -79,7 +79,7 @@ $oDaoDisciplina = new cl_disciplina();
  </style>
 </head>
 <body bgcolor="#CCCCCC" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" onLoad="a=1" >
- <?
+ <?php
 $campos = "ed65_i_codigo,
            ed232_c_descr,
            ed65_c_situacao,
@@ -115,7 +115,7 @@ if ($clhistmpsdisc->numrows == 0) {
 }
 
 ?>
-<?
+<?php
   if ($rsHistMpsDisc) {
     db_fieldsmemory($rsHistMpsDisc,0);
   ?>
@@ -138,7 +138,7 @@ if ($clhistmpsdisc->numrows == 0) {
       <td>TR</td>
       <td>TF</td>
      </tr>
-    <?
+    <?php
 
       if ($clhistmpsdisc->numrows > 0) {
 
@@ -168,7 +168,7 @@ if ($clhistmpsdisc->numrows == 0) {
            <td class='aluno'><?=$ed232_c_descr?></td>
            <td class='aluno'><?=$ed65_c_situacao?></td>
            <td class='aluno' align="center"><?=$ed65_t_resultobtido?></td>
-           <?
+           <?php
              $sResultadoFinal = '';
              if (!empty($ed11_i_ensino) &&
                  ($ed65_c_resultadofinal == 'A' || $ed65_c_resultadofinal == 'R' || $ed65_c_resultadofinal == 'P')) {
@@ -196,18 +196,18 @@ if ($clhistmpsdisc->numrows == 0) {
            <td class='aluno' align="right"><?=trim($ed65_c_tiporesultado)?></td>
            <td class='aluno' align="right"><?=trim($ed65_c_termofinal)?></td>
           </tr>
-          <?
+          <?php
         }
       } else {
       ?>
         <tr height="18" bgcolor="#f3f3f3">
          <td colspan="6" class="aluno" align="center">Nenhuma disciplina cadastrada para esta etapa.</td>
         </tr>
-      <?
+      <?php
       }
       ?>
     </table>
-<?}?>
+<?php}?>
  </body>
 </html>
 <script>

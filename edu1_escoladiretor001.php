@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica
@@ -144,7 +144,7 @@ if( isset( $excluir ) ) {
   <script language="JavaScript" type="text/javascript" src="scripts/prototype.js"></script>
 </head>
 <body bgcolor=#CCCCCC>
-  <?require_once("forms/db_frmescoladiretor.php");?>
+  <?phprequire_once("forms/db_frmescoladiretor.php");?>
 </body>
 </html>
 <script>

@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Público para Gestão Municipal                
  *  Copyright (C) 2014  DBseller Serviços de Informática             
@@ -142,7 +142,7 @@ if (isset($chavepesquisa)) {
             </select>
           </fieldset>
           <fieldset style="width:95%"><legend><b>Documentação do Aluno</b></legend>
-            <?include("forms/db_frmaluno.php");?>
+            <?phpinclude("forms/db_frmaluno.php");?>
           </fieldset>
         </center>
       </td>
@@ -150,7 +150,7 @@ if (isset($chavepesquisa)) {
   </table>
 </body>
 </html>
-<?
+<?php
 if (isset($alterar)) {
 	
   if ($oDaoAluno->erro_status == "0") {

@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -84,7 +84,7 @@ if(isset($excluir)){
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Vincular Etapa ao Regime de Matrícula</b></legend>
-    <?include("forms/db_frmserieregimemat.php");?>
+    <?phpinclude("forms/db_frmserieregimemat.php");?>
    </fieldset>
    </center>
   </td>
@@ -95,7 +95,7 @@ if(isset($excluir)){
 <script>
 js_tabulacaoforms("form1","ed223_i_regimemat",true,1,"ed223_i_regimemat",true);
 </script>
-<?
+<?php
 if(isset($incluir)){
  if($clserieregimemat->erro_status=="0"){
   $clserieregimemat->erro(true,false);

@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal
  *  Copyright (C) 2014  DBselller Servicos de Informatica
@@ -80,7 +80,7 @@ if($linhas==0){?>
    </td>
   </tr>
  </table>
- <?
+ <?php
  exit;
 }
 $pdf = new PDF();

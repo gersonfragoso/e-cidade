@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBselller Servicos de Informatica             
@@ -80,7 +80,7 @@ if ($cledu_parametros->numrows>0) {
       </td>
      </tr>
     </table>
-    <?
+    <?php
     exit;
   }
   $database     = explode("/",$ed233_c_database);

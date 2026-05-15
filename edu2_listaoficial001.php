@@ -157,7 +157,7 @@ function fillSelectFromArray(selectCtrl, itemArray, goodPrompt, badPrompt, defau
 
   document.form1.procurar.disabled = true;
 
-  <?if (isset($curso)) {?>
+  <?phpif (isset($curso)) {?>
 
     qtd = document.form1.alunosdiario.length;
 
@@ -170,7 +170,7 @@ function fillSelectFromArray(selectCtrl, itemArray, goodPrompt, badPrompt, defau
     for (i = 0; i < qtd; i++) {
       document.form1.alunos.options[0] = null;
     }
-  <?}?>
+  <?php}?>
 }
 
 function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defaultItem) {
@@ -206,21 +206,21 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
         selectCtrl.options[j].value = itemArray[i][1];
       }
 
-      <?if (isset($curso)) {?>
+      <?phpif (isset($curso)) {?>
         if ('<?=trim($curso)?>'==itemArray[i][1]) {
          indice = i;
         }
-      <?}?>
+      <?php}?>
       j++;
     }
 
-    <?if (isset($curso)) {?>
+    <?phpif (isset($curso)) {?>
 
       selectCtrl.options[indice].selected = true;
       document.form1.procurar.disabled    = false;
-    <?} else {?>
+    <?php} else {?>
       selectCtrl.options[0].selected = true;
-    <?}?>
+    <?php}?>
     document.form1.subgrupo.disabled = false;
   }
 }
@@ -228,7 +228,7 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
 </script>
 <body class="body-default">
 <form class="container" name="form1" method="post" action="">
-  <?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+  <?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
   <fieldset>
     <legend>Lista das Turmas (Editável)</legend>
     <table class="form-container">
@@ -240,7 +240,7 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
                 <strong>Selecione o Calendário:</strong><br/>
                 <select name="grupo" onChange="fillSelectFromArray(this.form.subgrupo, ((this.selectedIndex == -1) ? null : team[this.selectedIndex-1]));">
                   <option></option>
-                  <?
+                  <?php
                     #Seleciona todos os grupos para setar os valores no combo
                     $sql = "SELECT ed52_i_codigo, ed52_c_descr
                               FROM calendario
@@ -257,7 +257,7 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
                       $desc_curso = $row["ed52_c_descr"];
                   ?>
                     <option value="<?=$cod_curso;?>" <?=$cod_curso==@$calendario?"selected":""?>><?=$desc_curso;?></option>
-                  <?
+                  <?php
                     }
                     #Popula o segundo combo de acordo com a escolha no primeiro
                   ?>
@@ -276,7 +276,7 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
           </table>
         </td>
       </tr>
-      <?
+      <?php
         if (isset($curso)) {
           if ($curso == "T") {
             $where = " AND ed57_i_calendario = $calendario";
@@ -287,7 +287,7 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
       <script>fillSelectFromArray2(document.form1.subgrupo, ((document.form1.grupo.selectedIndex == -1) ? null : team[document.form1.grupo.selectedIndex-1]));</script>
       <tr>
         <td>
-          <?
+          <?php
             $sql = "SELECT DISTINCT ed220_i_codigo, ed57_c_descr, ed31_i_curso, ed11_c_descr
                       FROM turma
                            inner join matricula           on ed60_i_turma      = ed57_i_codigo
@@ -307,7 +307,7 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
           <fieldset class="separator">
             <legend>Turmas:</legend>
             <select name="alunosdiario" id="alunosdiario" size="10" onclick="js_desabinc()" style="font-size:9px;width:330px;height:155px" multiple>
-              <?
+              <?php
                 for($i=0;$i<$linhas;$i++) {
                   db_fieldsmemory($result,$i);
                   echo "<option value='$ed220_i_codigo'>$ed57_c_descr - $ed11_c_descr</option>\n";
@@ -1120,11 +1120,11 @@ function fillSelectFromArray2(selectCtrl, itemArray, goodPrompt, badPrompt, defa
           <input type="hidden" name="curso" value="<?=isset( $curso ) ? $curso : ""?>">
         </td>
       </tr>
-      <?}?>
+      <?php}?>
     </table>
   </fieldset>
 </form>
-<?db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
+<?phpdb_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
 </body>
 </html>
 <script type="text/javascript">
@@ -1267,7 +1267,7 @@ function js_botao(valor){
     document.form1.procurar.disabled = true;
   }
 
-  <?if (isset($curso)) {?>
+  <?phpif (isset($curso)) {?>
 
       qtd = document.form1.alunosdiario.length;
 
@@ -1280,7 +1280,7 @@ function js_botao(valor){
       for (i = 0; i < qtd; i++) {
         document.form1.alunos.options[0] = null;
       }
-  <?}?>
+  <?php}?>
 }
 
 function js_procurar(calendario,curso) {
@@ -1322,9 +1322,9 @@ function VerificaTamanho(atual){
   }
 }
 
-<?if (isset($curso)) {?>
+<?phpif (isset($curso)) {?>
   VerificaTamanho(0);
-<?}?>
+<?php}?>
 
 function js_pesquisa(turma) {
 
@@ -1439,10 +1439,10 @@ function js_desce() {
   }
 }
 
-<?if (!isset($curso) && pg_num_rows($sql_result) > 0) {?>
+<?phpif (!isset($curso) && pg_num_rows($sql_result) > 0) {?>
   fillSelectFromArray2(document.form1.subgrupo,team[0]);
   document.form1.grupo.options[1].selected = true;
-<?}?>
+<?php}?>
 </script>
 <script>
 

@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -93,7 +93,7 @@ if(isset($excluir)){
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Base Curricular <?=$ed31_c_descr?></b></legend>
-    <?include("forms/db_frmescolabase.php");?>
+    <?phpinclude("forms/db_frmescolabase.php");?>
    </fieldset>
    </center>
   </td>
@@ -101,7 +101,7 @@ if(isset($excluir)){
 </table>
 </body>
 </html>
-<?
+<?php
 if(isset($incluir)){
  if($clescolabase->erro_status=="0"){
   $clescolabase->erro(true,false);
@@ -137,7 +137,7 @@ if(isset($excluir)){
   <script>
    parent.location.href='edu1_baseabas002.php';
   </script>
-  <?
+  <?php
  }
 }
 if(isset($cancelar)){

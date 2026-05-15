@@ -197,7 +197,7 @@ if (isset($classificar)) {
        <td align='center'><strong>Turno</strong></td>
        <td align='center'><strong>Etapa</strong></td>
       </tr>
-      <?
+      <?php
       if ($clmatricula->numrows > 0) {
 
         $cor1 = "#DBDBDB";
@@ -284,7 +284,7 @@ if (isset($classificar)) {
            <td class='aluno' align='center'><?=$sTurnosMatriculados?></td>
            <td class='aluno' align='center'><?=$ed11_c_descr?></td>
           </tr>
-         <?
+         <?php
         }
       } else {
 
@@ -294,7 +294,7 @@ if (isset($classificar)) {
           <td class='aluno'>NENHUM ALUNO MATRICULADO.</td>
          </tr>
         </table>
-        <?
+        <?php
 
       }
       ?>

@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -83,7 +83,7 @@ db_fieldsmemory($result11,0);
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Telefones do Recurso Humano</b></legend>
-    <?include("forms/db_frmtelefonerechumano.php");?>
+    <?phpinclude("forms/db_frmtelefonerechumano.php");?>
    </fieldset>
    </center>
   </td>
@@ -94,7 +94,7 @@ db_fieldsmemory($result11,0);
 <script>
 js_tabulacaoforms("form1","ed30_i_tipotelefone",true,1,"ed30_i_tipotelefone",true);
 </script>
-<?
+<?php
 if(isset($incluir)){
  if($cltelefonerechumano->erro_status=="0"){
   $cltelefonerechumano->erro(true,false);

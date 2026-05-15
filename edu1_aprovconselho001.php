@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2013  DBselller Servicos de Informatica             
@@ -77,7 +77,7 @@ if($clregenteconselho->numrows>0){
  <tr>
   <td height="430" align="left" valign="top" bgcolor="#CCCCCC">
    <center>
-    <?include("forms/db_frmaprovconselho.php");?>
+    <?phpinclude("forms/db_frmaprovconselho.php");?>
    </center>
   </td>
  </tr>
@@ -87,7 +87,7 @@ if($clregenteconselho->numrows>0){
 <script>
 js_tabulacaoforms("form1","ed253_i_diario",true,1,"ed253_i_diario",true);
 </script>
-<?
+<?php
 if(isset($incluir)){
  if($claprovconselho->erro_status=="0"){
   $claprovconselho->erro(true,false);
@@ -104,7 +104,7 @@ if(isset($incluir)){
    parent.parent.location.href = "edu1_diariofinal001.php?regencia=<?=$regencia?>&iTrocaTurma=<?=$iTrocaTurma?>";
    parent.parent.db_iframe_alteraresultado.hide();
   </script>
-  <?
+  <?php
  }
 }
 ?>

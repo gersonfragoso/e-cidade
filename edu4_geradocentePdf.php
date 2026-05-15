@@ -82,7 +82,7 @@ require_once ("libs/db_utils.php");
               </td>
             </tr>
           </table>
-        <?
+        <?php
         exit;
        }
        

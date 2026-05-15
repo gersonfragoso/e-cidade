@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -53,7 +53,7 @@ if(isset($alterar)){
   parent.document.formaba.a2.disabled = false;
   top.corpo.iframe_a2.location.href='edu1_serieregimemat001.php?ed223_i_serie=<?=$ed11_i_codigo?>&ed11_c_descr=<?=$ed11_c_descr?>';
  </script>
- <?
+ <?php
 }
 ?>
 <html>
@@ -71,7 +71,7 @@ if(isset($alterar)){
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Alteração de Etapa</b></legend>
-    <?include("forms/db_frmserie.php");?>
+    <?phpinclude("forms/db_frmserie.php");?>
    </fieldset>
    </center>
   </td>
@@ -82,7 +82,7 @@ if(isset($alterar)){
 <script>
  js_tabulacaoforms("form1","ed11_i_ensino",true,1,"ed11_i_ensino",true);
 </script>
-<?
+<?php
 if(isset($alterar)){
  if($clserie->erro_status=="0"){
   $clserie->erro(true,false);
@@ -100,7 +100,7 @@ if(isset($alterar)){
    top.corpo.iframe_a2.location.href='edu1_serieregimemat001.php?ed223_i_serie=<?=$ed11_i_codigo?>&ed11_c_descr=<?=$ed11_c_descr?>';
    parent.mo_camada("a2");
   </script>
-  <?
+  <?php
  }
 }
 if($db_opcao==22){

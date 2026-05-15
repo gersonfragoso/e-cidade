@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2013  DBselller Servicos de Informatica             
@@ -182,7 +182,7 @@ if (isset($incluir)) {
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Inclusão de Turma com Atividade Complementar / AEE</b></legend>
-    <?include("forms/db_frmturmaac.php");?>
+    <?phpinclude("forms/db_frmturmaac.php");?>
    </fieldset>
    </center>
   </td>
@@ -193,7 +193,7 @@ if (isset($incluir)) {
 <script>
 js_tabulacaoforms("form1","ed268_c_descr",true,1,"ed268_c_descr",true);
 </script>
-<?
+<?php
 if (isset($incluir)) {
 	
   if ($clturmaac->erro_status == "0") {
@@ -217,7 +217,7 @@ if (isset($incluir)) {
      <script>
       parent.location.href = "edu1_turmaacabas002.php?chavepesquisa=<?=$ultimo?>&tipoatendimento=<?=$ed268_i_tipoatend?>";
      </script>
-    <?
+    <?php
     
   }
 }

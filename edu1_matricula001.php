@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Público para Gestão Municipal                
  *  Copyright (C) 2014  DBseller Serviços de Informática             
@@ -322,7 +322,7 @@ if ( isset( $incluir ) ) {
                                                                 +'&ed57_c_descr=<?=$ed57_c_descr?>';
                                                                 +'&ed52_c_descr=<?=$ed52_c_descr?>';
 </script>
-<?
+<?php
 }
 ?>
 <html>
@@ -337,14 +337,14 @@ if ( isset( $incluir ) ) {
 <link href="estilos.css" rel="stylesheet" type="text/css">
 </head>
 <body bgcolor="#CCCCCC">
-   <?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
-    <?include("forms/db_frmmatricula.php");?>
+   <?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
+    <?phpinclude("forms/db_frmmatricula.php");?>
 </body>
 </html>
 <script>
 js_tabulacaoforms("form1","ed60_i_turma",true,1,"ed60_i_turma",true);
 </script>
-<?
+<?php
 if ( isset( $incluir ) ) {
 
   if ( $clmatricula->erro_status == "0" ) {

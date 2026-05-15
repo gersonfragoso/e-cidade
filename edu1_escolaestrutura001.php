@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2013  DBselller Servicos de Informatica             
@@ -135,7 +135,7 @@ if(isset($incluir)){
   <td height="430" align="left" valign="top" bgcolor="#CCCCCC">
    <br>
    <fieldset style="width:98%;padding:1px;"><legend><b>Infraestrutura da Escola</b></legend>
-    <?include("forms/db_frmescolaestrutura.php");?>
+    <?phpinclude("forms/db_frmescolaestrutura.php");?>
    </fieldset>
   </td>
  </tr>

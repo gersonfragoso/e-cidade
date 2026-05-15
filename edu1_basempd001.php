@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -81,7 +81,7 @@ if(isset($excluir)){
    <br>
    <center>
    <fieldset style="width:90%"><legend><b>Disciplinas da Base Curricular <?=@$ed31_c_descr?></b></legend>
-    <?include("forms/db_frmbasempd.php");?>
+    <?phpinclude("forms/db_frmbasempd.php");?>
    </fieldset>
    </center>
   </td>
@@ -89,7 +89,7 @@ if(isset($excluir)){
 </table>
 </body>
 </html>
-<?
+<?php
 if(isset($incluir) || isset($alterar)){
  if($clbasempd->erro_status=="0"){
   $clbasempd->erro(true,false);

@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -58,7 +58,7 @@ $escola = db_getsession("DB_coddepto");
   <td width="140">&nbsp;</td>
  </tr>
 </table>
-<?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+<?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
 <a name="topo"></a>
 <form name="form1" method="post" action="">
 <table width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -72,7 +72,7 @@ $escola = db_getsession("DB_coddepto");
        <b>Selecione o Calendário:</b><br>
        <select name="calendario" style="font-size:9px;width:150px;height:18px;">
         <option></option>
-        <?
+        <?php
         $sql = "SELECT ed52_i_codigo,ed52_i_ano,ed52_c_descr
                 FROM calendario
                  inner join calendarioescola on ed38_i_calendario = ed52_i_codigo
@@ -85,7 +85,7 @@ $escola = db_getsession("DB_coddepto");
          $desc_curso=$row["ed52_c_descr"];
          ?>
          <option value="<?=$cod_curso;?>" <?=$cod_curso==@$calendario?"selected":""?>><?=$desc_curso;?></option>
-         <?
+         <?php
         }
         ?>
        </select>
@@ -118,7 +118,7 @@ $escola = db_getsession("DB_coddepto");
  </tr>
 </table>
 </form>
-<?db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
+<?phpdb_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
 </body>
 </html>
 <script>
@@ -128,7 +128,7 @@ function js_procurar(calendario,mes){
   jan.moveTo(0,0);
  }
 }
-<?if(pg_num_rows($sql_result)>0){?>
+<?phpif(pg_num_rows($sql_result)>0){?>
  document.form1.calendario.options[1].selected = true;
-<?}?>
+<?php}?>
 </script>

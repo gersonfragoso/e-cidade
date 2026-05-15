@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -68,31 +68,31 @@ if (isset($excluir)) {
   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
   <meta http-equiv="Expires" CONTENT="0">
   <script language="JavaScript" type="text/javascript" src="scripts/scripts.js"></script>
-  <?
+  <?php
     db_app::load("prototype.js, prototype.maskedinput.js, strings.js, webseller.js");
   ?>
   <link href="estilos.css" rel="stylesheet" type="text/css">
  </head>
  <body bgcolor="#CCCCCC" style="margin-top: 25px">
-     <?MsgAviso(db_getsession("DB_coddepto"), "escola");?>
+     <?phpMsgAviso(db_getsession("DB_coddepto"), "escola");?>
      <br>
      <center>
        <div style="display: table">
-         <?include("forms/db_frmformaavaliacao.php");?>
+         <?phpinclude("forms/db_frmformaavaliacao.php");?>
        </div>
      </center>
-  <?
+  <?php
     db_menu(db_getsession("DB_id_usuario"), db_getsession("DB_modulo"), 
             db_getsession("DB_anousu"), db_getsession("DB_instit")
            );
   ?>
  </body>
 </html>
-<?
+<?php
 if (isset($ed37_c_tipo) && $ed37_c_tipo == "NIVEL") {
-  ?><script>document.getElementById("conceito").style.visibility = "visible";</script><?
+  ?><script>document.getElementById("conceito").style.visibility = "visible";</script><?php
 } elseif (isset($ed37_c_tipo) && $ed37_c_tipo == "PARECER") {
-  ?><script>document.getElementById("parecer").style.visibility = "visible";</script><?
+  ?><script>document.getElementById("parecer").style.visibility = "visible";</script><?php
 } elseif (isset($ed37_c_tipo) && $ed37_c_tipo == "NOTA") {
 	
  ?>
@@ -102,7 +102,7 @@ if (isset($ed37_c_tipo) && $ed37_c_tipo == "NIVEL") {
    document.form1.ed37_i_maiorvalor.value = "<?=number_format($ed37_i_maiorvalor,2,'.','.')?>";
    document.form1.ed37_i_variacao.value = "<?=number_format($ed37_i_variacao,2,'.','.')?>";
   </script>
- <?
+ <?php
  
 }
 

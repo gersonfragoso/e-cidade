@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2013  DBselller Servicos de Informatica             
@@ -68,7 +68,7 @@ if (isset($alterar)) {
    top.corpo.iframe_a3.location.href      = 'edu1_procescola001.php?ed86_i_procedimento=<?=$ed40_i_codigo?>'+
                                             '&ed40_c_descr=<?=$ed40_c_descr?>';
   </script>
-  <?
+  <?php
 }
 ?>
 <html>
@@ -86,7 +86,7 @@ if (isset($alterar)) {
      <br>
      <center>
       <fieldset style="width:95%"><legend><b>Alteração de Procedimento de Avaliação</b></legend>
-       <?include("forms/db_frmprocedimento.php");?>
+       <?phpinclude("forms/db_frmprocedimento.php");?>
       </fieldset>
      </center>
     </td>
@@ -97,10 +97,10 @@ if (isset($alterar)) {
 <script>
 js_tabulacaoforms("form1","ed40_c_descr",true,1,"ed40_c_descr",true);
 </script>
-<?
+<?php
 
 if (isset($chavepesquisa)) {
-  ?><script>iframe_aval.location.href = "edu1_procedimento004.php?codigo=<?=$ed40_i_formaavaliacao?>";</script><?
+  ?><script>iframe_aval.location.href = "edu1_procedimento004.php?codigo=<?=$ed40_i_formaavaliacao?>";</script><?php
 }
 
 if (isset($alterar)) {
@@ -130,7 +130,7 @@ if (isset($alterar)) {
      top.corpo.iframe_a3.location.href   = 'edu1_procescola001.php?ed86_i_procedimento=<?=$ed40_i_codigo?>'+
                                            '&ed40_c_descr=<?=$ed40_c_descr?>';
     </script>
-    <?
+    <?php
 
   }
 

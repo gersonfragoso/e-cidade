@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Público para Gestão Municipal                
  *  Copyright (C) 2014  DBseller Serviços de Informática             
@@ -255,13 +255,13 @@
   </head>
   <body>
     <div class="container">
-      <?
+      <?php
     	  require_once("forms/db_frmregraarredondamentofaixa.php");
       ?>
     </div>
   </body>
 </html>
-<?
+<?php
   if (isset($alterar) || isset($excluir) || isset($incluir)) {
     
     if ($oDaoRegraArredondamentoFaixa->erro_campo != "") {

@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2013  DBselller Servicos de Informatica             
@@ -119,7 +119,7 @@ if(isset($registrodisc)){
   parent.arvore.location.href = "edu1_historicoarvore.php?ed61_i_aluno=<?=$ed61_i_aluno?>&ed47_v_nome=<?=$ed47_v_nome?>";
   parent.disciplina.location.href = "edu1_historicodisciplinafora.php?ed100_i_historicompsfora=<?=@$ed99_i_codigo?>";
  </script>
- <?
+ <?php
  db_redireciona("edu1_historicompsfora002.php?chavepesquisa=$ed100_i_historicompsfora");
  exit;
 }
@@ -172,7 +172,7 @@ if(isset($ed100_i_historicompsfora)){
   <td align="left" valign="top" bgcolor="#CCCCCC">
    <center>
    <fieldset style="width:95%;"><legend><b>Disciplinas - Etapa cursada fora da Rede Municipal</b></legend>
-    <?include("forms/db_frmhistmpsdiscfora.php");?>
+    <?phpinclude("forms/db_frmhistmpsdiscfora.php");?>
    </fieldset>
    </center>
   </td>

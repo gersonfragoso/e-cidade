@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2013  DBselller Servicos de Informatica             
@@ -125,7 +125,7 @@ if(isset($chavepesquisa) && (!isset($alterar) && !isset($excluir))){
     <legend>
      <b><?=($db_opcao==1?"Inclusão":($db_opcao==2?"Alteração":"Exclusão"))?> da Avaliação Periódica <?=@$ed09_c_descr?></b>
     </legend>
-    <?include("forms/db_frmprocavaliacao.php");?>
+    <?phpinclude("forms/db_frmprocavaliacao.php");?>
    </fieldset>
    </center>
   </td>
@@ -136,9 +136,9 @@ if(isset($chavepesquisa) && (!isset($alterar) && !isset($excluir))){
 <script>
 js_tabulacaoforms("form1","ed41_i_formaavaliacao",true,1,"ed41_i_formaavaliacao",true);
 </script>
-<?
+<?php
 if(isset($chavepesquisa)){
- ?><script>iframe_aval.location.href = "edu1_procedimento004.php?codigo=<?=$ed41_i_formaavaliacao?>";</script><?
+ ?><script>iframe_aval.location.href = "edu1_procedimento004.php?codigo=<?=$ed41_i_formaavaliacao?>";</script><?php
 }
 if(isset($incluir)){
  if($clprocavaliacao->erro_status=="0"){
@@ -153,7 +153,7 @@ if(isset($incluir)){
   $clprocavaliacao->erro(true,false);
   ?>
    <script>parent.location.href='edu1_avaliacoes.php?procedimento=<?=$ed41_i_procedimento?>&ed40_c_descr=<?=$ed40_c_descr?>&forma=<?=$forma?>';</script>
-  <?
+  <?php
  };
 };
 if(isset($alterar)){
@@ -169,7 +169,7 @@ if(isset($alterar)){
   $clprocavaliacao->erro(true,false);
   ?>
    <script>parent.location.href='edu1_avaliacoes.php?procedimento=<?=$ed41_i_procedimento?>&ed40_c_descr=<?=$ed40_c_descr?>&forma=<?=$forma?>';</script>
-  <?
+  <?php
  };
 };
 if(isset($excluir)){
@@ -179,7 +179,7 @@ if(isset($excluir)){
   $clprocavaliacao->erro(true,false);
   ?>
    <script>parent.location.href='edu1_avaliacoes.php?procedimento=<?=$ed41_i_procedimento?>&ed40_c_descr=<?=$ed40_c_descr?>&forma=<?=$forma?>';</script>
-  <?
+  <?php
  };
 };
 if(isset($cancelar)){
@@ -220,7 +220,7 @@ function AvalResultList($nome,$procedimento,$disabled,$sequencia,$avalvinc,$resu
  ?>
     <select name="<?=$nome?>tipo[]" id="<?=$nome?>tipo" size="1" style="width:40px;" listbox onclick="js_selectum('<?=$nome?>')" <?=$disabled!=""?"$disabled":""?>>
      <option value=''></option>
-     <?
+     <?php
      for($i=0;$i<$linhas;$i++){
      $dados = pg_fetch_array($query);
       if($avalvinc==0 && $resultvinc!=0){
@@ -237,7 +237,7 @@ function AvalResultList($nome,$procedimento,$disabled,$sequencia,$avalvinc,$resu
     </select>
     <select name="<?=$nome?>[]" id="<?=$nome?>" size="1" style="width:150px"  onclick="js_selectdois('<?=$nome?>')" <?=$disabled!=""?"$disabled":""?>>
      <option value=''></option>
-     <?
+     <?php
      for($i=0;$i<$linhas;$i++){
      $dados1 = pg_fetch_array($query1);
       if($avalvinc==0 && $resultvinc!=0){
@@ -253,6 +253,6 @@ function AvalResultList($nome,$procedimento,$disabled,$sequencia,$avalvinc,$resu
      }
      ?>
     </select>
- <?
+ <?php
 }
 ?>

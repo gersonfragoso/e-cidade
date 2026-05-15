@@ -174,7 +174,7 @@ top.corpo.iframe_a3.location.href = 'edu1_escolabase001.php?ed77_i_base=<?=$ed31
 top.corpo.iframe_a4.location.href = 'edu1_baseato001.php?ed77_i_base=<?=$ed31_i_codigo?>'
                                                          +'&ed31_c_descr=<?=$ed31_c_descr?>';
 </script>
- <?
+ <?php
 }
 ?>
 <html>
@@ -263,7 +263,7 @@ if( isset( $alterar ) ) {
     top.corpo.iframe_a4.location.href = 'edu1_baseato001.php?ed77_i_base=<?=$ed31_i_codigo?>&ed31_c_descr=<?=$ed31_c_descr?>';
     top.corpo.iframe_a1.location.href = 'edu1_base002.php?chavepesquisa=<?=$ed31_i_codigo?>';
     </script>
-    <?
+    <?php
   }
 };
 

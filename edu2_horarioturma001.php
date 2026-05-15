@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2013  DBselller Servicos de Informatica             
@@ -111,7 +111,7 @@ function js_retornoTurmas(oAjax) {
 </table>
 <form name="form1" method="post" action="">
 <center>
-<?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+<?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
 <br>
 <fieldset style="width:95%"><legend><b>Relatório de Horário das Turmas</b></legend>
 <table border="0" align="left">
@@ -123,7 +123,7 @@ function js_retornoTurmas(oAjax) {
       <b>Calendário:</b><br>
       <select id='calendario' name="grupo" onChange="lista_turmas();" style="font-size:9px;width:150px;height:18px;">
        <option value = '' selected="selected"></option>
-       <?
+       <?php
        #Seleciona todos os grupos para setar os valores no combo
        $sql = "SELECT ed52_i_codigo,ed52_c_descr
                FROM calendario
@@ -137,7 +137,7 @@ function js_retornoTurmas(oAjax) {
         $desc_curso=$row["ed52_c_descr"];
         ?>
         <option value="<?=$cod_curso;?>" ><?=$desc_curso;?></option>
-        <?
+        <?php
        }
        #Popula o segundo combo de acordo com a escolha no primeiro
        ?>
@@ -164,7 +164,7 @@ function js_retornoTurmas(oAjax) {
 <iframe name="dados" id="dados" src="" width="750" height="350" frameborder="0"></iframe>
 </center>
 </form>
-<?db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
+<?phpdb_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
 </body>
 </html>
 <script>

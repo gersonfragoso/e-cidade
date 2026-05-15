@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal
  *  Copyright (C) 2014  DBSeller Servicos de Informatica
@@ -54,7 +54,7 @@ if(isset($ordenar)){
  }
  ?>
  <script>location.href="edu1_avaliacoes.php?procedimento=<?=$procedimento?>&ed40_c_descr=<?=$ed40_c_descr?>&forma=<?=$forma?>";</script>
- <?
+ <?php
 }
 if(isset($opcao) && $opcao=="alterar"){
  $tarefa = "alterar";
@@ -96,7 +96,7 @@ $result_d = $clprocavaliacao->sql_record($clprocavaliacao->sql_query("","ed41_i_
     </tr>
     <tr>
      <td align="center">
-      <?AvalResult("ordenacao",$procedimento,8,"multiple","asc","","no","","");?>
+      <?phpAvalResult("ordenacao",$procedimento,8,"multiple","asc","","no","","");?>
       <input name="ordenar" type="submit" value="Ordenar" onclick="js_selecionar()">
      </td>
      <td>
@@ -110,7 +110,7 @@ $result_d = $clprocavaliacao->sql_record($clprocavaliacao->sql_query("","ed41_i_
  </tr>
  <tr>
   <td style="border:2px outset #d1d1d1;">
-  <?
+  <?php
   $sql = "SELECT ed41_i_codigo,
                 ed09_c_descr,
                 case
@@ -158,28 +158,28 @@ $result_d = $clprocavaliacao->sql_record($clprocavaliacao->sql_query("","ed41_i_
     <script>
      document.form1.ordenar.disabled = true;
     </script>
-    <?
+    <?php
    }
   ?>
   </td>
  </tr>
  <tr>
   <td colspan="2">
-   <?
+   <?php
    if(isset($adicionar)){
     $ed15_c_nome = "";
     if($tipo=="A"){
-     ?><iframe name="iframe_avaliacoes" id="iframe_avaliacoes" src="edu1_procavaliacao001.php?ed41_i_procedimento=<?=$procedimento?>&ed40_c_descr=<?=$ed40_c_descr?>&forma=<?=$forma?>" height="320" width="99%" frameborder="0" scrolling="no" style="border: 3px inset #d1d1d1;background-color:#dbdbdb;"></iframe><?
+     ?><iframe name="iframe_avaliacoes" id="iframe_avaliacoes" src="edu1_procavaliacao001.php?ed41_i_procedimento=<?=$procedimento?>&ed40_c_descr=<?=$ed40_c_descr?>&forma=<?=$forma?>" height="320" width="99%" frameborder="0" scrolling="no" style="border: 3px inset #d1d1d1;background-color:#dbdbdb;"></iframe><?php
     }else{
-     ?><iframe name="iframe_avaliacoes" id="iframe_avaliacoes" src="edu1_procresultadoabas.php?tarefa=incluir&ed43_i_procedimento=<?=$procedimento?>&ed40_c_descr=<?=$ed40_c_descr?>&forma=<?=$forma?>" height="320" width="99%" frameborder="0" scrolling="no" style="border: 3px inset #d1d1d1;background-color:#dbdbdb;"></iframe><?
+     ?><iframe name="iframe_avaliacoes" id="iframe_avaliacoes" src="edu1_procresultadoabas.php?tarefa=incluir&ed43_i_procedimento=<?=$procedimento?>&ed40_c_descr=<?=$ed40_c_descr?>&forma=<?=$forma?>" height="320" width="99%" frameborder="0" scrolling="no" style="border: 3px inset #d1d1d1;background-color:#dbdbdb;"></iframe><?php
     }
    }
    ?>
-   <?if(isset($ed15_c_nome) && trim($ed15_c_nome)=="AVALIAÇÃO PERÍODICA"){?>
+   <?phpif(isset($ed15_c_nome) && trim($ed15_c_nome)=="AVALIAÇÃO PERÍODICA"){?>
     <iframe  name="iframe_avaliacoes" id="iframe_avaliacoes" src="edu1_procavaliacao001.php?chavepesquisa=<?=$ed41_i_codigo?>&tarefa=<?=$tarefa?>&ed41_i_procedimento=<?=$procedimento?>&forma=<?=$forma?>" height="320" width="99%" frameborder="0" scrolling="no" style="border: 3px inset #d1d1d1;background-color:#dbdbdb;"></iframe>
-   <?}elseif(isset($ed15_c_nome) && trim($ed15_c_nome)=="RESULTADO"){?>
+   <?php}elseif(isset($ed15_c_nome) && trim($ed15_c_nome)=="RESULTADO"){?>
     <iframe name="iframe_avaliacoes" id="iframe_avaliacoes"src="edu1_procresultadoabas.php?chavepesquisa=<?=$ed41_i_codigo?>&tarefa=<?=$tarefa?>&ed43_i_procedimento=<?=$procedimento?>&forma=<?=$forma?>" height="320" width="99%" frameborder="0" scrolling="no" style="border: 3px inset #d1d1d1;background-color:#dbdbdb;"></iframe>
-   <?}?>
+   <?php}?>
   </td>
  </tr>
 </table>
@@ -260,7 +260,7 @@ function js_selectdois(nome){
  }
 }
 </script>
-<?
+<?php
 function AvalResult($nome,$procedimento,$tamanho,$tipo,$ordem,$disabled,$linhabranco,$where1,$where2){
  $sql = "SELECT ed41_i_codigo as codigo,
                 ed09_c_descr as avaliacao,
@@ -291,7 +291,7 @@ function AvalResult($nome,$procedimento,$tamanho,$tipo,$ordem,$disabled,$linhabr
   <tr>
    <td>
     <select name="<?=$nome?>tipo[]" id="<?=$nome?>tipo" size="<?=$tamanho?>" style="font-size:9px;width:40px;" <?=$tipo?> onclick="js_selectum('<?=$nome?>')" <?=$disabled!=""?"$disabled":""?>>
-     <?
+     <?php
      if($linhabranco=="yes"){
       echo "<option value=''></option>";
      }
@@ -304,7 +304,7 @@ function AvalResult($nome,$procedimento,$tamanho,$tipo,$ordem,$disabled,$linhabr
    </td>
    <td>
     <select name="<?=$nome?>[]" id="<?=$nome?>" size="<?=$tamanho?>" style="font-size:9px;width:150px" <?=$tipo?> onclick="js_selectdois('<?=$nome?>')" <?=$disabled!=""?"$disabled":""?>>
-     <?
+     <?php
      if($linhabranco=="yes"){
       echo "<option value=''></option>";
      }
@@ -317,6 +317,6 @@ function AvalResult($nome,$procedimento,$tamanho,$tipo,$ordem,$disabled,$linhabr
    </td>
   </tr>
  </table>
- <?
+ <?php
 }
 ?>

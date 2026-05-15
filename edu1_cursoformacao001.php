@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -76,19 +76,19 @@ if(isset($excluir)){
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Cadastro de Cursos de Formação</b></legend>
-    <?include("forms/db_frmcursoformacao.php");?>
+    <?phpinclude("forms/db_frmcursoformacao.php");?>
    </fieldset>
    </center>
   </td>
  </tr>
 </table>
-<?db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
+<?phpdb_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
 </body>
 </html>
 <script>
 js_tabulacaoforms("form1","ed94_c_descr",true,1,"ed94_c_descr",true);
 </script>
-<?
+<?php
 if(isset($incluir)){
  if($clcursoformacao->erro_status=="0"){
   $clcursoformacao->erro(true,false);

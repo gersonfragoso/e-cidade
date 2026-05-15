@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Público para Gestão Municipal                
  *  Copyright (C) 2014  DBseller Serviços de Informática             
@@ -72,13 +72,13 @@
   </head>
   <body bgcolor=#CCCCCC leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" onLoad="a=1" >
     <center>
-      <?
+      <?php
     	  require_once("forms/db_frmregraarredondamento.php");
       ?>
     </center>
   </body>
 </html>
-<?
+<?php
   if (isset($alterar)) {
 
     if ($sqlerro == true) {

@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2013  DBselller Servicos de Informatica             
@@ -88,7 +88,7 @@ if ($clescola->numrows != 0) {
    <br>
 
    <fieldset style="width:95%"><legend><b>Contato da Escola</b></legend>
-    <?include("forms/db_frmtelefoneescola.php");?>
+    <?phpinclude("forms/db_frmtelefoneescola.php");?>
    </fieldset>
 
   </td>
@@ -96,7 +96,7 @@ if ($clescola->numrows != 0) {
 </table>
 </body>
 </html>
-<?
+<?php
 if(isset($incluir)||isset($incluir1)){
 
   /**

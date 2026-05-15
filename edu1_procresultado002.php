@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -83,7 +83,7 @@ if (isset($alterar)) {
                                   '&ed42_c_descr=<?=$ed42_c_descr?>&forma=<?=$forma?>';
       parent.mo_camada('c2');
     </script>
-    <?
+    <?php
     $semelementos = true;
     
   } else {
@@ -162,7 +162,7 @@ if (isset($alterar)) {
                                               '&ed44_i_procresultado=<?=$ed43_i_codigo?>'+
                                               '&ed42_c_descr=<?=$ed42_c_descr?>&forma=<?=$forma?>';
     </script>
-    <?
+    <?php
    
   }
  
@@ -179,7 +179,7 @@ if (isset($alterar)) {
                                                '&ed67_i_procresultado=<?=$ed43_i_codigo?>'+
                                                '&ed42_c_descr=<?=$ed42_c_descr?>&forma=<?=$forma?>';
      </script>
-    <?
+    <?php
    
   }
  
@@ -220,7 +220,7 @@ if (isset($alterar)) {
      <br>
      <center>
       <fieldset style="width:95%;"><legend><b>Alteração do Resultado <?=@$ed42_c_descr?></b></legend>
-        <?include("forms/db_frmprocresultado.php");?>
+        <?phpinclude("forms/db_frmprocresultado.php");?>
       </fieldset>
      </center>
     </td>
@@ -231,7 +231,7 @@ if (isset($alterar)) {
 <script>
 js_tabulacaoforms("form1", "ed43_c_obtencao", true, 1, "ed43_c_obtencao", true);
 </script>
-<?
+<?php
 if (isset($alterar)) {
 	
   if ($oDaoProcResultado->erro_status == "0") {
@@ -257,7 +257,7 @@ if (isset($alterar)) {
        top.corpo.iframe_a2.location.href = "edu1_avaliacoes.php?procedimento=<?=$ed43_i_procedimento?>"+
                                            "&forma=<?=$forma?>&ed40_c_descr=<?=$ed40_c_descr?>"
       </script>
-      <?
+      <?php
       
     }
     
@@ -311,7 +311,7 @@ if (ElementosAprov($chavepesquisa) > 0 && $ed233_c_avalalternativa == "S" && $ed
                                            '&ed281_i_procresultado=<?=$ed43_i_codigo?>'+
                                            '&ed42_c_descr=<?=$ed42_c_descr?>&forma=<?=$forma?>';
   </script>
-  <?
+  <?php
 
 }
 ?>

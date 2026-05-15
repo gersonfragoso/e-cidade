@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -74,7 +74,7 @@ $rsParametros          = $oDaoEduParametros->sql_record($sSql2);
     </td>
    </tr>
   </table>
-  <?
+  <?php
   exit;
 
  }
@@ -96,7 +96,7 @@ $rsParametros          = $oDaoEduParametros->sql_record($sSql2);
     </td>
    </tr>
   </table>
-  <?
+  <?php
   exit;
 
  }
@@ -122,7 +122,7 @@ $rsParametros          = $oDaoEduParametros->sql_record($sSql2);
     </td>
    </tr>
   </table>
-  <?
+  <?php
   exit;
  
  }
@@ -150,7 +150,7 @@ $rsParametros          = $oDaoEduParametros->sql_record($sSql2);
     </td>
    </tr>
   </table>
-  <?
+  <?php
   exit;
  
  }
@@ -234,7 +234,7 @@ if ($iLinhasMatriculado == 0) {
     </td>
    </tr>
   </table>
- <?
+ <?php
  exit;
 
 }

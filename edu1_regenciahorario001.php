@@ -290,7 +290,7 @@ if (empty($iTipoVinculo) || $iTipoVinculo == 2 || $lControleIndividualPeriodo) {
 <title>DBSeller Inform&aacute;tica Ltda - P&aacute;gina Inicial</title>
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 <meta http-equiv="Expires" CONTENT="0">
-<?
+<?php
   db_app::load("scripts.js, prototype.js, strings.js, arrays.js, dbcomboBox.widget.js, datagrid.widget.js");
   db_app::load("estilos.css, grid.style.css");
 ?>
@@ -312,7 +312,7 @@ if (empty($iTipoVinculo) || $iTipoVinculo == 2 || $lControleIndividualPeriodo) {
        </option>
      </select>
    </legend>
-   <?
+   <?php
      if (!isset($excluir)) {
 
        /**
@@ -326,7 +326,7 @@ if (empty($iTipoVinculo) || $iTipoVinculo == 2 || $lControleIndividualPeriodo) {
            $('escolha').style.display         = "gradeHorario";
            $('frmGradeHorario').style.display = "inline";
          </script>
-         <?
+         <?php
        } else {
 
          include("edu1_vinculaprofessordisciplina001.php");
@@ -336,7 +336,7 @@ if (empty($iTipoVinculo) || $iTipoVinculo == 2 || $lControleIndividualPeriodo) {
            $('frmVinculaProfessorDisciplina').style.display = "inline";
            $('divVinculos').style.display                   = "inline";
          </script>
-         <?
+         <?php
        }
      }
    ?>

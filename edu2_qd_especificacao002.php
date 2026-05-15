@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -82,7 +82,7 @@ if ($cledu_parametros->numrows > 0) {
       </td>
      </tr>
     </table>
-    <?
+    <?php
     exit;
     
   }
@@ -112,7 +112,7 @@ if ($cledu_parametros->numrows > 0) {
       </td>
      </tr>
     </table>
-    <?
+    <?php
     exit;
     
   }
@@ -152,7 +152,7 @@ if ($linhas == 0) {?>
     </td>
    </tr>
   </table>
-  <?
+  <?php
   exit;
   
 }

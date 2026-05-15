@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica             
@@ -68,7 +68,7 @@ db_fieldsmemory($result1,0);
 <br>
 <center>
 <table width="100%" cellspacing="0" cellpading="0" border="1" bordercolor="#000000">
-  <?
+  <?php
   $result_add = $clturmaturnoadicional->sql_record($clturmaturnoadicional->sql_query("","ed246_i_turno",""," ed246_i_turma = $turma"));
   if($clturmaturnoadicional->numrows>0){
    db_fieldsmemory($result_add,0);
@@ -93,9 +93,9 @@ db_fieldsmemory($result1,0);
     <tr bgcolor="#444444">
     <td align="center" style="font-weight: bold; color: #DEB887;"><?=pg_result($result1,$z,"ed15_c_nome");?>
     </td>
-    <?
+    <?php
     if($cldiasemana->numrows==0){
-     ?><tr><td><a href="javascript:parent.location.href='edu1_diasemanaabas001.php'"><b>Informe os dias lelivos desta escola</b></a></td></tr><?
+     ?><tr><td><a href="javascript:parent.location.href='edu1_diasemanaabas001.php'"><b>Informe os dias lelivos desta escola</b></a></td></tr><?php
     }
     for($x=0;$x<$cldiasemana->numrows;$x++){
      $contd++;
@@ -109,13 +109,13 @@ db_fieldsmemory($result1,0);
        </tr>
       </table>
      </td>
-    <?}?>
+    <?php}?>
     </tr>
-   <?}
+   <?php}
    $turno = $ed15_c_nome?>
    <td align="center" width="120" height="60" style="font-weight: bold; background-color: #f3f3f3;">
     <?=$ed08_c_descr?> - <?=$ed17_h_inicio?> / <?=$ed17_h_fim?>
-   </td><?
+   </td><?php
    for($x=0;$x<$cldiasemana->numrows;$x++){
     $quadro = "Q".$z.$x;
     db_fieldsmemory($result,$x);
@@ -156,24 +156,24 @@ db_fieldsmemory($result1,0);
     }
     ?>
     <td style="font-size:11px;background:#DBDBDB;" align="center">
-     <?
+     <?php
      if($professor=="" || $professor==$ed20_i_codigo || $linhas2==0){
       ?>
       <b><?=$disci?></b><br>
       <font color="<?=$cor?>"><?=$regente?></font>
-      <?
+      <?php
      }else{
       echo "&nbsp";
      }
      ?>
     </td>
-   <?
+   <?php
    $regente = "";
    $ed20_i_codigo = "";
    }
    ?>
    <tr>
-   <?}?>
+   <?php}?>
  </tr>
 </table>
 </body>

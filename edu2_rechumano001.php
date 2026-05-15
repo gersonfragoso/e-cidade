@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -75,7 +75,7 @@ $iModulo             = db_getsession("DB_modulo");
     <td width="140">&nbsp;</td>
    </tr>
   </table>
-  <?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+  <?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
   <a name="topo"></a>
   <form name="form1" method="post" action="">
    <table width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -85,7 +85,7 @@ $iModulo             = db_getsession("DB_modulo");
        <fieldset style="width:95%"><legend><b>Relatório de Recursos Humanos</b></legend>
         <table border="0">
          <tr>    
-          <?
+          <?php
             if ($iModulo == 7159) {   
             	    	     
               echo ' <td align="left">'; 
@@ -117,18 +117,18 @@ $iModulo             = db_getsession("DB_modulo");
          <tr>
           <td align="left">
            <b>Selecione a atividade:</b><br>
-            <?
+            <?php
               $sSql = $oDaoAtividadeRh->sql_query("","*","ed01_c_descr","");
               $rs   = $oDaoAtividadeRh->sql_record($sSql);?>
             <select id = "atividade" name="atividade" size="15" style="font-size:9px;width:300px;" multiple>
-             <?
+             <?php
               for ($iCont = 0; $iCont < $oDaoAtividadeRh->numrows; $iCont++) {
                 $oDadosRh = db_utils::fieldsmemory($rs, $iCont);
               ?>
                 <option value = "<?= $oDadosRh->ed01_i_codigo?> " <?= @$iAtividade == $oDadosRh->ed01_i_codigo 
                  ? "selected" : ""?> > <?= $oDadosRh->ed01_c_descr ?>
                 </option>
-              <?
+              <?php
               }
               ?>
             </select>
@@ -161,7 +161,7 @@ $iModulo             = db_getsession("DB_modulo");
       </tr>
      </table>
     </form>
-    <?
+    <?php
       db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),
               db_getsession("DB_anousu"),db_getsession("DB_instit")
              );

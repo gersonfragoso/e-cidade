@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBselller Servicos de Informatica             
@@ -47,7 +47,7 @@ require_once("dbforms/db_funcoes.php");
 
 <div class="container">
 
-  <?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+  <?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
 
   <fieldset style="width: 500px;">
     <legend>Relatório Professores por Escola</legend>
@@ -76,7 +76,7 @@ require_once("dbforms/db_funcoes.php");
 </div>
 
 </body>
-<?db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
+<?phpdb_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
 </html>
 
 <script type="text/javascript">

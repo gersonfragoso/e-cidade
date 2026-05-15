@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -70,7 +70,7 @@ if (isset($incluir)) {
      <br>
      <center>
       <fieldset style="width:95%"><legend><b>Inclusão de Procedimento de Avaliação</b></legend>
-        <?include("forms/db_frmprocedimento.php");?>
+        <?phpinclude("forms/db_frmprocedimento.php");?>
       </fieldset>
      </center>
     </td>
@@ -81,7 +81,7 @@ if (isset($incluir)) {
 <script>
 js_tabulacaoforms("form1","ed40_i_formaavaliacao",true,1,"ed40_i_formaavaliacao",true);
 </script>
-<?
+<?php
 if (isset($incluir)) {
 	
   if ($oDaoProcedimento->erro_status == "0") {
@@ -105,7 +105,7 @@ if (isset($incluir)) {
     <script>
      location.href = "edu1_procedimento002.php?chavepesquisa=<?=$oDaoProcedimento->ed40_i_codigo?>";
     </script>
-    <?
+    <?php
 
   }
   

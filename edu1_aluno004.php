@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2013  DBselller Servicos de Informatica             
@@ -73,14 +73,14 @@ if (isset($censouf)) {
     i--;
   }
  </script>
- <?
+ <?php
  if ($censouf == "") {
  	
   ?>
    <script>
     parent.document.form1.elements["<?=$campomunic?>"].options[0] = new Option("Selecione o Estado"," ");
    </script>
-   <?
+   <?php
    
  } else {
  	
@@ -88,7 +88,7 @@ if (isset($censouf)) {
    <script>
    parent.document.form1.elements["<?=$campomunic?>"].options[0] = new Option(""," ");
    </script>
-   <?
+   <?php
    $sSqlMunic     = $clcensomunic->sql_query_file("","ed261_i_codigo,ed261_c_nome",
                                                   "ed261_c_nome","ed261_i_censouf = $censouf"); 
    $rsResultMunic = $clcensomunic->sql_record($sSqlMunic);
@@ -98,7 +98,7 @@ if (isset($censouf)) {
    <script>
    parent.document.form1.elements["<?=$campomunic?>"].options[<?=($x+1)?>] = new Option("<?=$ed261_c_nome?>",<?=$ed261_i_codigo?>);
    </script>
-   <?
+   <?php
    
   }
  }
@@ -122,7 +122,7 @@ if (isset($nacionalidade)) {
    <script>
     parent.document.form1.ed47_i_nacion.value = 1;
    </script>
-   <?
+   <?php
   }
 }
 ?>

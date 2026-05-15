@@ -114,7 +114,7 @@ if (isset($incluir)) {
     <td align="left" valign="top" bgcolor="#CCCCCC">
      <center>
       <fieldset style="width:95%;"><legend><b>Etapa cursada na Rede Municipal</b></legend>
-       <?include("forms/db_frmhistoricomps.php");?>
+       <?phpinclude("forms/db_frmhistoricomps.php");?>
       </fieldset>
      </center>
     </td>
@@ -150,7 +150,7 @@ if (isset($incluir) && $erro == false) {
      location.href               = "edu1_histmpsdisc001.php?ed65_i_historicomps=<?=$ultimo?>&ed62_c_situacao="+document.getElementById('ed62_c_situacao').value;
      parent.arvore.location.href = "edu1_historicoarvore.php?ed61_i_aluno=<?=$ed61_i_aluno?>&ed47_v_nome=<?=$ed47_v_nome?>";
     </script>
-    <?
+    <?php
   }
 }
 ?>

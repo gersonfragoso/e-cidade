@@ -255,7 +255,7 @@ if ( isset($alterar) ) {
    parent.document.formaba.a2.style.color = "black";
    top.corpo.iframe_a2.location.href='edu1_alunoturma001.php?ed60_i_turma=<?=$ed57_i_codigo?>&ed57_c_descr=<?=$ed57_c_descr?>&ed52_c_descr=<?=$ed52_c_descr?>';
   </script>
- <?
+ <?php
 }
 ?>
 <html>
@@ -274,11 +274,11 @@ if ( isset($alterar) ) {
 <link href="estilos.css" rel="stylesheet" type="text/css">
 </head>
 <body class="body-default" >
-  <?MsgAviso(db_getsession("DB_coddepto"), "escola");?>
-     <?include("forms/db_frmmatricula.php");?>
+  <?phpMsgAviso(db_getsession("DB_coddepto"), "escola");?>
+     <?phpinclude("forms/db_frmmatricula.php");?>
 </body>
 </html>
-<?
+<?php
 if ( isset( $alterar ) ) {
 
   if ( $clmatricula->erro_status == "0" ) {

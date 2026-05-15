@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -70,6 +70,6 @@ if($clturma->numrows>0){
    parent.document.form1.restantes.value = "0";
   }
  </script>
- <?
+ <?php
 }
 ?>

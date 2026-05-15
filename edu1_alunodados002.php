@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica             
@@ -502,7 +502,7 @@ if ( isset( $alterar ) ) {
                                                                       +'&ed47_v_nome=<?=$ed47_v_nome?>'
                                                                       +'&iUtilizaTransporte=<?=$ed47_i_transpublico?>';
  </script>
- <?
+ <?php
 }
 if ( isset( $excluirfoto ) ) {
 
@@ -537,7 +537,7 @@ if ( isset( $excluirfoto ) ) {
   <td height="430" align="left" valign="top" bgcolor="#CCCCCC">
    <center>
    <fieldset style="width:95%"><legend><b>Alteração de Aluno</b></legend>
-    <?include("forms/db_frmalunodados.php");?>
+    <?phpinclude("forms/db_frmalunodados.php");?>
    </fieldset>
    </center>
   </td>
@@ -545,7 +545,7 @@ if ( isset( $excluirfoto ) ) {
 </table>
 </body>
 </html>
-<?
+<?php
 if ( isset($alterar) ) {
 
   if ( $claluno->erro_status == "0" ) {

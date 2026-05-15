@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica             
@@ -83,7 +83,7 @@ db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession(
     <link href="estilos.css" rel="stylesheet" type="text/css">
   </head>
   <body bgcolor="#CCCCCC">
-    <?require_once ("forms/db_frmatividaderh.php");?>
+    <?phprequire_once ("forms/db_frmatividaderh.php");?>
   </body>
 </html>
 <script>

@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -77,7 +77,7 @@ if(isset($excluir)){
    <br>
    <center>
    <fieldset style="width:90%"><legend><b>Escola vinculadas ao Ato Legal: <?=@$ed05_c_finalidade?></b></legend>
-    <?include("forms/db_frmatoescola.php");?>
+    <?phpinclude("forms/db_frmatoescola.php");?>
    </fieldset>
    </center>
   </td>
@@ -85,7 +85,7 @@ if(isset($excluir)){
 </table>
 </body>
 </html>
-<?
+<?php
 if(isset($incluir)){
  if($clatoescola->erro_status=="0"){
   $clatoescola->erro(true,false);

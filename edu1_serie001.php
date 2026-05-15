@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -69,7 +69,7 @@ if(isset($incluir)){
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Inclusão de Etapa</b></legend>
-    <?include("forms/db_frmserie.php");?>
+    <?phpinclude("forms/db_frmserie.php");?>
    </fieldset>
    </center>
   </td>
@@ -80,7 +80,7 @@ if(isset($incluir)){
 <script>
  js_tabulacaoforms("form1","ed11_i_ensino",true,1,"ed11_i_ensino",true);
 </script>
-<?
+<?php
 if(isset($incluir)){
  if($clserie->erro_status=="0"){
   $clserie->erro(true,false);
@@ -92,7 +92,7 @@ if(isset($incluir)){
   }
  }else{
   $clserie->erro(true,false);
-  ?><script>parent.mo_camada("a2");</script><? 
+  ?><script>parent.mo_camada("a2");</script><?php 
   db_redireciona("edu1_serie002.php?chavepesquisa=".$clserie->ed11_i_codigo);
  }
 }

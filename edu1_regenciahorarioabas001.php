@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal
  *  Copyright (C) 2014  DBselller Servicos de Informatica
@@ -63,7 +63,7 @@ if($clturmaserieregimemat->numrows==1){
   <tr>
    <td align="center" valign="top" bgcolor="#CCCCCC">
     <fieldset style="width:95%"><legend><b>Etapas da Turma <?=@$ed57_c_descr?></b></legend>
-    <?
+    <?php
     $clcriaabas->identifica    = $ident;
     $clcriaabas->sizecampo     = $tamcampo;
     $clcriaabas->src           = $pagina;
@@ -80,6 +80,6 @@ if($clturmaserieregimemat->numrows==1){
  </form>
  </body>
  </html>
- <?
+ <?php
 }
 ?>

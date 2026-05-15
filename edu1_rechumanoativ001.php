@@ -140,7 +140,7 @@ db_fieldsmemory( $result11, 0 );
         <br>
         <center>
           <fieldset style="width:95%"><legend><b>Atividades</b></legend>
-            <?include("forms/db_frmrechumanoativ.php");?>
+            <?phpinclude("forms/db_frmrechumanoativ.php");?>
           </fieldset>
         </center>
       </td>
@@ -173,7 +173,7 @@ if( isset( $incluir ) ) {
      top.corpo.iframe_a6.location.href = 'edu1_rechumanohoradisp001.php?ed20_i_codigo=<?=$ed20_i_codigo?>';
      top.corpo.iframe_a7.location.href = 'edu1_rechumanohorario001.php?ed20_i_codigo=<?=$ed20_i_codigo?>';
    </script>
-   <?
+   <?php
    db_redireciona("edu1_rechumanoativ001.php?ed22_i_rechumanoescola=$iRecHumanoEscola");
   }
 }
@@ -199,7 +199,7 @@ if( isset( $alterar ) ) {
      top.corpo.iframe_a6.location.href = 'edu1_rechumanohoradisp001.php?ed20_i_codigo=<?=$ed20_i_codigo?>';
      top.corpo.iframe_a7.location.href = 'edu1_rechumanohorario001.php?ed20_i_codigo=<?=$ed20_i_codigo?>';
    </script>
-   <?
+   <?php
    db_redireciona("edu1_rechumanoativ001.php?ed22_i_rechumanoescola=$iRecHumanoEscola");
   }
 }
@@ -216,7 +216,7 @@ if( isset( $excluir ) ) {
      top.corpo.iframe_a6.location.href = 'edu1_rechumanohoradisp001.php?ed20_i_codigo=<?=$ed20_i_codigo?>';
      top.corpo.iframe_a7.location.href = 'edu1_rechumanohorario001.php?ed20_i_codigo=<?=$ed20_i_codigo?>';
    </script>
-   <?
+   <?php
    db_redireciona("edu1_rechumanoativ001.php?ed22_i_rechumanoescola=$iRecHumanoEscola");
   }
 }

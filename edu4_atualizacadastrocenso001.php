@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2013  DBselller Servicos de Informatica             
@@ -212,7 +212,7 @@ if (isset($oPost->importar)) {
        <center>
        <fieldset style="width:95%">
        <legend><b>Importação de informações do CENSO ESCOLAR -> ESCOLA / TURMA / DOCENTE / ALUNO</b></legend>
-        <?
+        <?php
          $sSqlEscola       = $oDaoEscola->sql_query("","ed18_c_codigoinep","","ed18_i_codigo = $iEscola");
          $rsEscola         = $oDaoEscola->sql_record($sSqlEscola);         
          $iCodigoInepBanco = db_utils::fieldsMemory($rsEscola,0)->ed18_c_codigoinep;        
@@ -241,7 +241,7 @@ if (isset($oPost->importar)) {
           <tr>
            <td>
             <b>Arquivo de importação do Censo:</b>
-            <?db_input('arquivo',50,@$Iarquivo,true,'file',3,"");?>          
+            <?phpdb_input('arquivo',50,@$Iarquivo,true,'file',3,"");?>          
            </td>
           </tr>
          </table>
@@ -251,7 +251,7 @@ if (isset($oPost->importar)) {
      </tr>
      <tr>
       <td align="center">
-       <?
+       <?php
         if (trim($iCodigoInepBanco) == "") {
       	
           echo "<font color=red><b>* Código INEP desta escola não informado no sistema. Operação Não Permitida.</b></font>";
@@ -268,7 +268,7 @@ if (isset($oPost->importar)) {
     </table> 	
    </form>
   </center>
-  <?
+  <?php
    db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),
    db_getsession("DB_anousu"),db_getsession("DB_instit"));
   ?>
@@ -283,7 +283,7 @@ if (isset($oPost->importar)) {
  
 </script>
 
-<?
+<?php
 if (isset($oPost->importar)) {
   if ($lErro) {
     db_msgbox(str_replace("\n","\\n",$sMsgErro));	 
@@ -297,7 +297,7 @@ if (isset($oPost->importar)) {
     	                 'width='+(screen.availWidth-5)+',height='+(screen.availHeight-40)+',scrollbars=1,location=0');
        jan.moveTo(0,0);
       </script>
-  <?
+  <?php
   	} else {
   	  db_msgbox("Importação dos Dados Realizada com Sucesso.");
   	}

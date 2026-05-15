@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -132,7 +132,7 @@ if(isset($registrofunc)){
  <tr>
   <td align="left" height="430" valign="top" bgcolor="#CCCCCC">
    <br>
-    <?
+    <?php
     if($ed98_c_tipo=="P"){
      include("forms/db_frmefetividadeprof.php");
     }else{
@@ -144,7 +144,7 @@ if(isset($registrofunc)){
 </table>
 </body>
 </html>
-<?
+<?php
 if(isset($incluir)){
   if($clefetividade->erro_status=="0"){
     $clefetividade->erro(true,false);

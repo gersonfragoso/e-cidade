@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -114,7 +114,7 @@ if(isset($alterar)){
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Definições dos pareceres desta turma</b></legend>
-    <?include("forms/db_frmparecerturma.php");?>
+    <?phpinclude("forms/db_frmparecerturma.php");?>
    </fieldset>
    </center>
   </td>

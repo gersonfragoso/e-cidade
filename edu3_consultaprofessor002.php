@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica             
@@ -105,14 +105,14 @@ if (isset($chavepesquisa)) {
           <b>Matrícula/CGM:</b>
           <select id="cod_matricula" name="cod_matricula" onchange="js_trocaMatricula(this.value,<?=$chavepesquisa?>);">
            <option value="">TODOS</option>
-           <?
+           <?php
            for ($x = 0; $x < $clrechumano->numrows; $x++) {
            	
              db_fieldsmemory($result,$x);
              ?>
              <option value="<?=$ed20_i_codigo?>" <?=$ed20_i_codigo==@$cod_matricula?"selected":""?>>
               <?=$ed20_i_tiposervidor==1?"Matrícula":"CGM"?>-<?=$identificacao?></option>
-             <?
+             <?php
              
            }
            ?>
@@ -136,7 +136,7 @@ if (isset($chavepesquisa)) {
           <table border="0" width="100%" bgcolor="#f3f3f3" cellspacing="0" cellpading="0">
            <tr>
             <td align="center">
-             <?
+             <?php
              db_foto($rh01_numcgm,1,"")
              ?>
             </td>
@@ -183,7 +183,7 @@ if (isset($chavepesquisa)) {
              <?=$Lz01_sexo?> <?=$z01_sexo=="M"?"Masculino":"Feminino"?>
              &nbsp;&nbsp;
              <?=$Lz01_estciv?>
-             <?
+             <?php
              if ($z01_estciv == 1) {
                echo "Solteiro";
              } else if ($z01_estciv == 2) {
@@ -199,7 +199,7 @@ if (isset($chavepesquisa)) {
            <tr>
             <td>
              <?=$Lz01_telef?>
-             <?
+             <?php
              $result = $cltelefonerechumano->sql_record($cltelefonerechumano->sql_query("",
                                                                                         "*",
                                                                                         "",
@@ -232,7 +232,7 @@ if (isset($chavepesquisa)) {
             <td id="menu1" bgcolor="#444444" style="border:2px outset #f3f3f3" 
                 onmouseover="document.getElementById('menu1').style.border='2px inset #f3f3f3'" 
                 onmouseout="document.getElementById('menu1').style.border='2px outset #f3f3f3'">
-             <?
+             <?php
              if (isset($cod_matricula)) {
                $destino = "&cod_matricula=$cod_matricula";
              } else {
@@ -346,7 +346,7 @@ function js_trocaMatricula(matricula,cgm) {
 }
 
 </script>
-<?
+<?php
 $array_cores     = array("#FFCC99","#CCCCFF","#99FFCC","#CCFF66","#CC9933","#FF99FF","#996699","#66CC99","#FFCCCC","#9999FF");
 $sess_corhorario = array();
 $sess_cordisp    = array();
@@ -389,7 +389,7 @@ if ($clrechumanohoradisp->numrows > 0) {
 ?>
 <!--<table style='position:absolute;top:600px'>
  <tr>
- <?
+ <?php
  $array_cores = array("#FFCC99","#CCCCFF","#99FFCC","#CCFF66","#CC9933","#FF99FF","#996699","#66CC99","#FFCCCC","#9999FF");
  for ($y = 0; $y < count($array_cores); $y++) {
    echo "<td width='30' heigth='30' bgcolor='".$array_cores[$y]."'>&nbsp;</td>";

@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -56,7 +56,7 @@ $ed233_c_avalalternativa = ParamAvalAlternativa(db_getsession("DB_coddepto"));
 <table valign="top" marginwidth="0" width="790" border="0" cellspacing="0" cellpadding="0">
   <tr>
    <td height="430" align="left" valign="top" bgcolor="#CCCCCC">
-     <?
+     <?php
      MsgAviso(db_getsession("DB_coddepto"),"escola");
      if ($ed233_c_avalalternativa=="N") {
 

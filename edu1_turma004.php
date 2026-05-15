@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Público para Gestão Municipal                
  *  Copyright (C) 2014  DBseller Serviços de Informática             
@@ -104,6 +104,6 @@ if ( $clturma->numrows > 0 ) {
      parent.document.form1.ed16_i_capacidade.value = "0";
    }
  </script>
- <?
+ <?php
 }
 ?>

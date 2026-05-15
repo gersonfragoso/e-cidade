@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -110,7 +110,7 @@ if(isset($excluir)){
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Elementos para o cálculo de aproveitamento do Resultado <?=@$ed42_c_descr?></b></legend>
-    <?include("forms/db_frmavalcompoeres.php");?>
+    <?phpinclude("forms/db_frmavalcompoeres.php");?>
    </fieldset>
    </center>
   </td>
@@ -118,7 +118,7 @@ if(isset($excluir)){
 </table>
 </body>
 </html>
-<?
+<?php
 if(isset($incluir)){
  if($clavalcompoeres->erro_status=="0"){
   $clavalcompoeres->erro(true,false);
@@ -184,7 +184,7 @@ if(isset($excluir)){
      parent.iframe_c1.location='edu1_procresultado002.php?chavepesquisa=<?=$ed44_i_procresultado?>&forma=<?=$forma?>';
      parent.mo_camada('c1');
     </script>
-   <?
+   <?php
   }else{
    if(trim($ed14_c_descr)=="AVALIAÇÃO PERIÓDICA"){
     $clavalcompoeres->erro(true,true);

@@ -48,7 +48,7 @@ $oRotulo->label("z01_nome");
 <title>DBSeller Inform&aacute;tica Ltda</title>
 <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
 <meta http-equiv="Expires" CONTENT="0">
-<?
+<?php
     db_app::load("scripts.js, prototype.js, strings.js, arrays.js, windowAux.widget.js, datagrid.widget.js,
                   dbmessageBoard.widget.js, dbcomboBox.widget.js, dbtextField.widget.js, webseller.js,
                   DBVisualizadorImpressaoTexto.js, DBFormCache.js, DBFormSelectCache.js, DBFormCheckBoxCache.js");
@@ -124,7 +124,7 @@ $oRotulo->label("z01_nome");
           <tr>
             <td nowrap = "nowrap" style = "width: 150px;"><b>Tipo do Modelo:</b></td>
             <td nowrap = "nowrap" >
-              <?
+              <?php
               $sSqlDadosEduRelModel = $clEduRelatmodel->sql_query("",
                                                                    "ed217_i_codigo, ed217_c_nome, ed217_i_tipomodelo",
                                                                    "ed217_c_nome",
@@ -136,9 +136,9 @@ $oRotulo->label("z01_nome");
               <select name="ed217_i_codigo" id="ed217_i_codigo" style="width: 330px;" >
                 <option value=''></option>
                 <option value='m1'>Modelo Padrão</option>
-                <?if ($clEduRelatmodel->numrows == 0) {?>
+                <?phpif ($clEduRelatmodel->numrows == 0) {?>
                     <option value=''>Nenhum modelo cadastrado</option>
-                <?} else {
+                <?php} else {
                     for ($x = 0; $x < $clEduRelatmodel->numrows; $x++) {
 
                       $oDadosRelatModel  = db_utils::fieldsMemory($rsDadosEduRelModel,$x);
@@ -164,7 +164,7 @@ $oRotulo->label("z01_nome");
           <tr>
             <td nowrap = "nowrap" style = "width: 150px;"><b>Diretor:</b></td>
             <td nowrap = "nowrap" >
-              <?
+              <?php
 
                 $oDaoEscolaDiretor = db_utils::getdao('escoladiretor');
 
@@ -183,7 +183,7 @@ $oRotulo->label("z01_nome");
               ?>
               <select name="diretor" style="width:330px;">
                 <option value="">Selecione o Diretor(a)</option>
-                <?
+                <?php
                   for ($iCont = 0; $iCont < $iLinhasDiretor; $iCont++) {
 
                     $oDadosDiretor = db_utils::fieldsmemory($rsDiretor, $iCont);
@@ -201,7 +201,7 @@ $oRotulo->label("z01_nome");
           <tr>
             <td nowrap = "nowrap" style = "width: 150px;"><b>Secretário:</b></td>
             <td>
-              <?
+              <?php
                 $oDaoRechumanoAtiv = db_utils::getdao('rechumanoativ');
 
                 $sCamposSec        = " DISTINCT ed01_c_descr as funcao, ";
@@ -217,7 +217,7 @@ $oRotulo->label("z01_nome");
               ?>
               <select name="secretario" style="width:330px;">
                 <option value="">Selecione o Secretário(a)</option>
-                <?
+                <?php
                   for ($iCont = 0; $iCont < $iLinhasSecretario; $iCont++) {
 
                     $oDadosSec  = db_utils::fieldsmemory($rsSecretario, $iCont);
@@ -272,12 +272,12 @@ $oRotulo->label("z01_nome");
          </tr>
           <tr>
             <td>
-              <?
+              <?php
                 db_ancora("<b>Assinatura Adicional: </b>", "js_pesquisaRecHumano(true);", 1);
               ?>
             </td>
             <td>
-              <?
+              <?php
                 db_input("ed20_i_codigo", 6, $Ied20_i_codigo, true, "text", 1, "onChange='js_pesquisaRecHumano(false);'");
                 db_input("z01_numcgm", 6, $Iz01_numcgm, true, "hidden", 3);
                 db_input("z01_nome", 34, $Iz01_nome, true, "text", 3);
@@ -303,7 +303,7 @@ $oRotulo->label("z01_nome");
 </form>
 </div>
 </center>
-<?db_menu(db_getsession("DB_id_usuario"),
+<?phpdb_menu(db_getsession("DB_id_usuario"),
           db_getsession("DB_modulo"),
           db_getsession("DB_anousu"),
           db_getsession("DB_instit")

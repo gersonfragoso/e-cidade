@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2013  DBselller Servicos de Informatica             
@@ -137,7 +137,7 @@ if (isset($registrodisc)) {
    parent.arvore.location.href     = "edu1_historicoarvore.php?ed61_i_aluno=<?=$ed61_i_aluno?>&ed47_v_nome=<?=$ed47_v_nome?>";
    parent.disciplina.location.href = "edu1_historicodisciplina.php?ed65_i_historicomps=<?=@$ed65_i_historicomps?>";
   </script>
- <?
+ <?php
   db_redireciona("edu1_historicomps002.php?chavepesquisa=$ed65_i_historicomps");
   exit;
 }
@@ -206,7 +206,7 @@ if (isset($ed65_i_historicomps)) {
     <td align="left" valign="top" bgcolor="#CCCCCC">
      <center>
       <fieldset style="width:95%;"><legend><b>Disciplinas - Etapa cursada na Rede Municipal</b></legend>
-        <?include("forms/db_frmhistmpsdisc.php");?>
+        <?phpinclude("forms/db_frmhistmpsdisc.php");?>
       </fieldset>
      </center>
     </td>

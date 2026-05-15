@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -67,7 +67,7 @@ if(isset($excluir)){
  <tr>
   <td align="left" valign="top" bgcolor="#CCCCCC">
    <center>
-    <?include("forms/db_frmprocdiscfreqindiv.php");?>
+    <?phpinclude("forms/db_frmprocdiscfreqindiv.php");?>
    </center>
   </td>
  </tr>
@@ -77,7 +77,7 @@ if(isset($excluir)){
 <script>
 js_tabulacaoforms("form1","ed45_i_disciplina",true,1,"ed45_i_disciplina",true);
 </script>
-<?
+<?php
 if(isset($incluir)){
  if($clprocdiscfreqindiv->erro_status=="0"){
   $clprocdiscfreqindiv->erro(true,false);

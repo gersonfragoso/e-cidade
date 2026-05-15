@@ -50,7 +50,7 @@ $clrotulo->label("ed61_i_aluno");
     <title>DBSeller Inform&aacute;tica Ltda - P&aacute;gina Inicial</title>
     <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
     <meta http-equiv="Expires" CONTENT="0">
-    <?
+    <?php
       db_app::load('scripts.js, prototype.js, strings.js, datagrid.widget.js, windowAux.widget.js');
       db_app::load('dbmessageBoard.widget.js, dbcomboBox.widget.js, dbtextField.widget.js');
       db_app::load('estilos.css, grid.style.css');
@@ -146,7 +146,7 @@ $clrotulo->label("ed61_i_aluno");
     </form>
   </body>
 </html>
-<?db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
+<?phpdb_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
 <script>
 
   const MENSAGENS_MANUTENCAO_HISTORICO_000 = 'educacao.escola.edu_historico000.';

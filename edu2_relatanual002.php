@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Público para Gestão Municipal                
  *  Copyright (C) 2014  DBseller Serviços de Informática             
@@ -89,7 +89,7 @@ if ($linhas == 0) {?>
     </td>
    </tr>
   </table>
-  <?
+  <?php
   exit;
 
 }

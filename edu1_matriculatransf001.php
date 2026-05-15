@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica             
@@ -106,20 +106,20 @@ if(isset($chavepesquisa)){
 <table width="100%" border="0" cellspacing="0" cellpadding="0">
  <tr>
   <td height="430" align="left" valign="top" bgcolor="#CCCCCC">
-   <?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+   <?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
    <br>
    <form name="form1" method="post" action="">
    <fieldset style="width:95%"><legend><b>Matricular Alunos Transferidos (REDE)</b></legend>
     <table border="0" width="100%">
      <tr>
       <td colspan="2">
-       <?db_input('ed103_i_codigo',15,@$Ied103_i_codigo,true,'hidden',3,"")?>
-       <?db_ancora("<b>Aluno:</b>","js_pesquisatransf();",$db_opcao);?>
-       <?db_input('ed47_i_codigo',15,@$Ied47_i_codigo,true,'text',3,'')?>
-       <?db_input('ed47_v_nome',50,@$Ied47_v_nome,true,'text',3,'')?>
+       <?phpdb_input('ed103_i_codigo',15,@$Ied103_i_codigo,true,'hidden',3,"")?>
+       <?phpdb_ancora("<b>Aluno:</b>","js_pesquisatransf();",$db_opcao);?>
+       <?phpdb_input('ed47_i_codigo',15,@$Ied47_i_codigo,true,'text',3,'')?>
+       <?phpdb_input('ed47_v_nome',50,@$Ied47_v_nome,true,'text',3,'')?>
       </td>
      </tr>
-     <?if(isset($chavepesquisa)){
+     <?phpif(isset($chavepesquisa)){
      $campos = "matricula.ed60_c_concluida,
                 serie.ed11_i_codigo as codserieorig,
                 serie.ed11_c_descr||' - '||ensino.ed10_c_abrev as nomeserieorig,
@@ -158,8 +158,8 @@ if(isset($chavepesquisa)){
            <b>Matrícula:</b>
           </td>
           <td>
-           <?db_input('ed103_i_matricula',10,@$ed103_i_matricula,true,'text',3,'')?>
-           <?db_input('concluida',20,@$concluida,true,'text',3,'')?>
+           <?phpdb_input('ed103_i_matricula',10,@$ed103_i_matricula,true,'text',3,'')?>
+           <?phpdb_input('concluida',20,@$concluida,true,'text',3,'')?>
           </td>
          </tr>
          <tr>
@@ -167,10 +167,10 @@ if(isset($chavepesquisa)){
            <b>Data Matrícula:</b>
           </td>
           <td>
-           <?db_input('datamatriculaorig',10,@$datamatriculaorig,true,'text',3,'')?>
+           <?phpdb_input('datamatriculaorig',10,@$datamatriculaorig,true,'text',3,'')?>
            <b>Data Saída:</b>
-           <?db_input('datasaidaorig',10,@$datasaidaorig,true,'text',3,'')?>
-           <?db_input('ed60_c_concluida',10,@$ed60_c_concluida,true,'hidden',3,'')?>
+           <?phpdb_input('datasaidaorig',10,@$datasaidaorig,true,'text',3,'')?>
+           <?phpdb_input('ed60_c_concluida',10,@$ed60_c_concluida,true,'hidden',3,'')?>
           </td>
          </tr>
          <tr>
@@ -178,8 +178,8 @@ if(isset($chavepesquisa)){
            <b>Escola:</b>
           </td>
           <td>
-           <?db_input('codescolaorig',15,@$codescolaorig,true,'hidden',3,'')?>
-           <?db_input('nomeescolaorig',40,@$nomeescolaorig,true,'text',3,'')?>
+           <?phpdb_input('codescolaorig',15,@$codescolaorig,true,'hidden',3,'')?>
+           <?phpdb_input('nomeescolaorig',40,@$nomeescolaorig,true,'text',3,'')?>
           </td>
          </tr>
          <tr>
@@ -187,9 +187,9 @@ if(isset($chavepesquisa)){
            <b>Situação:</b>
           </td>
           <td>
-           <?db_input('ed56_c_situacao',40,@$ed56_c_situacao,true,'text',3,'')?>
-           <?db_input('codcursoorig',50,@$codcursoorig,true,'hidden',3,'')?>
-           <?db_input('ed56_i_codigo',50,@$ed56_i_codigo,true,'hidden',3,'')?>
+           <?phpdb_input('ed56_c_situacao',40,@$ed56_c_situacao,true,'text',3,'')?>
+           <?phpdb_input('codcursoorig',50,@$codcursoorig,true,'hidden',3,'')?>
+           <?phpdb_input('ed56_i_codigo',50,@$ed56_i_codigo,true,'hidden',3,'')?>
           </td>
          </tr>
          <tr>
@@ -197,11 +197,11 @@ if(isset($chavepesquisa)){
            <b>Etapa:</b>
           </td>
           <td>
-           <?db_input('codserieorig',15,@$codserieorig,true,'hidden',3,'')?>
-           <?db_input('nomeserieorig',20,@$nomeserieorig,true,'text',3,'')?>
+           <?phpdb_input('codserieorig',15,@$codserieorig,true,'hidden',3,'')?>
+           <?phpdb_input('nomeserieorig',20,@$nomeserieorig,true,'text',3,'')?>
            <b>Turma:</b>
-           <?db_input('codturmaorig',15,@$codturmaorig,true,'hidden',3,'')?>
-           <?db_input('nometurmaorig',20,@$nometurmaorig,true,'text',3,'')?>
+           <?phpdb_input('codturmaorig',15,@$codturmaorig,true,'hidden',3,'')?>
+           <?phpdb_input('nometurmaorig',20,@$nometurmaorig,true,'text',3,'')?>
           </td>
          </tr>
         </table>
@@ -215,8 +215,8 @@ if(isset($chavepesquisa)){
            <b>Escola:</b>
           </td>
           <td>
-           <?db_input('codescoladest',15,@$codescoladest,true,'hidden',3,'')?>
-           <?db_input('nomeescoladest',40,@$nomeescoladest,true,'text',3,'')?>
+           <?phpdb_input('codescoladest',15,@$codescoladest,true,'hidden',3,'')?>
+           <?phpdb_input('nomeescoladest',40,@$nomeescoladest,true,'text',3,'')?>
           </td>
          </tr>
          <tr>
@@ -224,8 +224,8 @@ if(isset($chavepesquisa)){
            <b>Etapa:</b>
           </td>
           <td>
-           <?db_input('codseriedest',15,@$codseriedest,true,'hidden',3,'')?>
-           <?db_input('nomeseriedest',40,@$nomeseriedest,true,'text',3,'')?>
+           <?phpdb_input('codseriedest',15,@$codseriedest,true,'hidden',3,'')?>
+           <?phpdb_input('nomeseriedest',40,@$nomeseriedest,true,'text',3,'')?>
           </td>
          </tr>
          <tr>
@@ -233,9 +233,9 @@ if(isset($chavepesquisa)){
            <b>Base:</b>
           </td>
           <td>
-           <?db_input('codbasedest',15,@$codbasedest,true,'hidden',3,'')?>
-           <?db_input('nomebasedest',40,@$nomebasedest,true,'text',3,'')?>
-           <?db_input('ed29_i_avalparcial',1,@$ed29_i_avalparcial,true,'hidden',3,'')?>
+           <?phpdb_input('codbasedest',15,@$codbasedest,true,'hidden',3,'')?>
+           <?phpdb_input('nomebasedest',40,@$nomebasedest,true,'text',3,'')?>
+           <?phpdb_input('ed29_i_avalparcial',1,@$ed29_i_avalparcial,true,'hidden',3,'')?>
           </td>
          </tr>
          <tr>
@@ -243,11 +243,11 @@ if(isset($chavepesquisa)){
            <b>Calendário:</b>
           </td>
           <td>
-           <?db_input('codcaldest',15,@$codcaldest,true,'hidden',3,'')?>
-           <?db_input('nomecaldest',40,@$nomecaldest,true,'text',3,'')?>
-           <?if($ed60_c_concluida=="S"){?>
+           <?phpdb_input('codcaldest',15,@$codcaldest,true,'hidden',3,'')?>
+           <?phpdb_input('nomecaldest',40,@$nomecaldest,true,'text',3,'')?>
+           <?phpif($ed60_c_concluida=="S"){?>
             <input type="button" name="alt_calendario" value="Alterar" onclick="js_destino(<?=$codatestdest?>)">
-           <?}?>
+           <?php}?>
           </td>
          </tr>
          <tr>
@@ -255,15 +255,15 @@ if(isset($chavepesquisa)){
            <b>Turno:</b>
           </td>
           <td>
-           <?db_input('codturnodest',15,@$codturnodest,true,'hidden',3,'')?>
-           <?db_input('nometurnodest',40,@$nometurnodest,true,'text',3,'')?>
+           <?phpdb_input('codturnodest',15,@$codturnodest,true,'hidden',3,'')?>
+           <?phpdb_input('nometurnodest',40,@$nometurnodest,true,'text',3,'')?>
           </td>
          </tr>
         </table>
        </fieldset>
       </td>
      </tr>
-     <?
+     <?php
      $camposant="turma.ed57_i_codigo as codturmadest,
                  turma.ed57_c_descr as nometurmadest,
                  calendario.ed52_d_inicio,
@@ -289,46 +289,46 @@ if(isset($chavepesquisa)){
         <font color="red"><b>Aluno (<?=$ed60_i_aluno?>) já possui matrícula nesta escola na turma abaixo relacionada, com situação de TRANSFERIDO REDE a <?=@$dias?> dia<?=@$dias>1?"(s)":""?>.</b></font>
        </td>
       </tr>
-      <?
+      <?php
      }
      ?>
      </table>
      <table>
      <tr id="linhaTurno">
       <td>
-       <?db_ancora("<b>Turma Destino:</b>","js_pesquisaturmadest(true);",isset($datasaida)?3:1)?>
+       <?phpdb_ancora("<b>Turma Destino:</b>","js_pesquisaturmadest(true);",isset($datasaida)?3:1)?>
       </td>
       <td>
-       <?db_input('codturmadest',15,@$Icodturmadest,true,'text',3,'')?>
-       <?db_input('nometurmadest',50,@$Inometurmadest,true,'text',3,'')?>
-       <?db_input('ed52_d_inicio',10,@$Ied52_d_inicio,true,'hidden',3,'')?>
-       <?db_input('ed52_d_fim',10,@$Ied52_d_fim,true,'hidden',3,'')?>
-       <?if($clmatricula->numrows>0){?>
+       <?phpdb_input('codturmadest',15,@$Icodturmadest,true,'text',3,'')?>
+       <?phpdb_input('nometurmadest',50,@$Inometurmadest,true,'text',3,'')?>
+       <?phpdb_input('ed52_d_inicio',10,@$Ied52_d_inicio,true,'hidden',3,'')?>
+       <?phpdb_input('ed52_d_fim',10,@$Ied52_d_fim,true,'hidden',3,'')?>
+       <?phpif($clmatricula->numrows>0){?>
         <b>Matrícula:</b>
-        <?db_input('matriculaante',10,@$Imatriculaante,true,'text',3,'')?>
+        <?phpdb_input('matriculaante',10,@$Imatriculaante,true,'text',3,'')?>
         <b>Data Sáida:</b>
-        <?db_inputdata('datasaida',@$datasaida_dia,@$datasaida_mes,@$datasaida_ano,true,'text',3,"")?>
-       <?}?>
+        <?phpdb_inputdata('datasaida',@$datasaida_dia,@$datasaida_mes,@$datasaida_ano,true,'text',3,"")?>
+       <?php}?>
       </td>
      </tr>
      </table>
       <div>
        <iframe id="iframe_trocaturma" name="iframe_trocaturma" src="" width="100%" height="800" frameborder="0"></iframe>
       </div>
-    <?}?>
+    <?php}?>
     </table>
    </fieldset>
    </form>
   </td>
  </tr>
 </table>
-<?if($clmatricula->numrows>0){?>
+<?phpif($clmatricula->numrows>0){?>
  <script>
   iframe_trocaturma.location.href = 'edu1_matriculatransf002.php?ed103_i_codigo=<?=$ed103_i_codigo?>&matricula=<?=$ed103_i_matricula?>&turmaorigem=<?=$codturmaorig?>&turmadestino=<?=$codturmadest?>&matriculaante=<?=$matriculaante?>';
   document.getElementById("iframe_trocaturma").style.visibility = "visible";
  </script>
-<?}?>
-<?db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
+<?php}?>
+<?phpdb_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),db_getsession("DB_anousu"),db_getsession("DB_instit"));?>
 </body>
 </html>
 <script>
@@ -382,7 +382,7 @@ if(isset($chavepesquisa)){
   function js_preenchepesquisa(chave) {
     
     db_iframe_transfescolarede.hide();
-    <?
+    <?php
      echo " location.href = '".basename($GLOBALS["HTTP_SERVER_VARS"]["PHP_SELF"])."?chavepesquisa='+chave";
     ?>
   }

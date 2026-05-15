@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -65,13 +65,13 @@ $ed98_i_ano = date("Y");
   <table width="100%" border="0" cellspacing="0" cellpadding="0">
    <tr>
     <td height="430" align="center" valign="top" bgcolor="#CCCCCC">
-     <?MsgAviso(db_getsession("DB_coddepto"), "escola");?>
+     <?phpMsgAviso(db_getsession("DB_coddepto"), "escola");?>
      <br>
      <form name="form1" method="post" action="">
       <fieldset style="width:95%"><legend><b>Relatório de Efetividade RH</b></legend>
        <table width="100%%" border="0" cellspacing="0" cellpadding="2">
         <tr>    
-          <?
+          <?php
             if ($iModulo == 7159) {   
             	    	     
               echo '<td align="left">'; 
@@ -99,7 +99,7 @@ $ed98_i_ano = date("Y");
         <tr colspan = "2">
          <td nowrap title="<?= @$Ted98_i_ano?>" align="left">
           <?= @$Led98_i_ano ?>
-          <?
+          <?php
             $aAnos[""] = "";
             for ($iCont = (date("Y")+1); $iCont > (date("Y")-30); $iCont--) {
               $aAnos[$iCont] = $iCont;
@@ -120,7 +120,7 @@ $ed98_i_ano = date("Y");
     </td>
    </tr>
   </table>
-   <?
+   <?php
      db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),
              db_getsession("DB_anousu"),db_getsession("DB_instit")
             );

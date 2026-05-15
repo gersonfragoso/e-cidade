@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2014  DBSeller Servicos de Informatica             
@@ -167,7 +167,7 @@ if ( isset( $alterar ) ) {
           ?>
 
             <script>parent.location.href = "edu1_matriculatransffora001.php";</script>;
-          <?
+          <?php
           exit;
 
         } else {
@@ -263,7 +263,7 @@ if (isset($incluirmatricula)) {
 
           <script>parent.location.href = "edu1_matriculatransffora001.php";</script>;
 
-        <?
+        <?php
         exit;
 
       } else {
@@ -554,7 +554,7 @@ if (isset($incluirmatricula)) {
   <body bgcolor="#CCCCCC">
   <div class="container">
     <fieldset>
-      <? if ($lLiberaMatricula == true) { ?>
+      <?php if ($lLiberaMatricula == true) { ?>
       
         <legend>
           <select id="escolha" name="escolha" style="font-weight:bold;font-size:9px;" 
@@ -563,27 +563,27 @@ if (isset($incluirmatricula)) {
             <option value="M">Matricular Aluno</option>
           </select>
         </legend>
-        <?include("forms/db_frmalunocursomatr.php");?>
-        <?include("forms/db_frmalunocurso.php");?>
+        <?phpinclude("forms/db_frmalunocursomatr.php");?>
+        <?phpinclude("forms/db_frmalunocurso.php");?>
       
-        <? if ($sitatual == "CANDIDATO" && !isset($opcao) && !isset($incluir)) { ?>
+        <?php if ($sitatual == "CANDIDATO" && !isset($opcao) && !isset($incluir)) { ?>
           <script>
             $('escolha').value                = "M";
             $('alunomatricula').style.display = "";
             $('alunocurso').style.display     = "none";
           </script>
-        <? } else { ?>
+        <?php } else { ?>
           <script>
             $('escolha').value                = "C";
             $('alunomatricula').style.display = "none";
             $('alunocurso').style.display = "";
           </script>
-        <? } ?>
+        <?php } ?>
 
-      <? } else { ?>
+      <?php } else { ?>
         <legend><b>Cursos do Aluno</b></legend>
-        <?include("forms/db_frmalunocurso.php");?>
-      <? } ?>
+        <?phpinclude("forms/db_frmalunocurso.php");?>
+      <?php } ?>
     </fieldset>
     </div>
   </body>
@@ -605,7 +605,7 @@ function js_escolha(valor) {
 }
 </script>
 
-<?
+<?php
 
 if (isset($incluir)) {
 
@@ -701,7 +701,7 @@ if (isset($alterar)) {
     top.corpo.iframe_a5.location.href='edu1_alunonecessidade001.php?ed214_i_aluno=<?=$ed56_i_aluno?>&ed47_v_nome=<?=$ed47_v_nome?>';
     top.corpo.iframe_a6.location.href='edu1_historico000.php?ed61_i_aluno=<?=$ed56_i_aluno?>&ed47_v_nome=<?=$ed47_v_nome?>';
   </script>
-  <?
+  <?php
 
   $oDaoAlunoCurso->erro(true, true);
   }
@@ -739,7 +739,7 @@ if (isset($incluirmatricula)) {
       $('ed11_c_descr').value           = "";
       $('ed15_c_nome').value            = "";
     </script>
-  <?
+  <?php
  }
 }
 
@@ -756,6 +756,6 @@ if (isset($ed60_i_turma) && $ed60_i_turma != "") {
     $('ed11_c_descr').value           = "";
     $('ed15_c_nome').value            = "";
   </script>
- <?
+ <?php
 }
 ?>

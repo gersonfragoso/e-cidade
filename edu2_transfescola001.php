@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -68,7 +68,7 @@ $dDataFimAno = date('Y');
    <table width="100%" border="0" cellspacing="0" cellpadding="0">
     <tr>
      <td valign="top" bgcolor="#CCCCCC">
-      <?MsgAviso(db_getsession("DB_coddepto"),"escola");?>
+      <?phpMsgAviso(db_getsession("DB_coddepto"),"escola");?>
       <br>
       <form name="form1" method="post" action="">
        <fieldset style="width:95%"><legend><b>Relatório de Entradas / Saídas por Transferências</b></legend>
@@ -78,13 +78,13 @@ $dDataFimAno = date('Y');
            <b>Período:</b>
           </td>
           <td>
-           <?db_inputdata('inicio', "$dDataIniDia", "$dDataIniMes", "$dDataIniAno", true, 'text', $lDbOpcao, "")?>
+           <?phpdb_inputdata('inicio', "$dDataIniDia", "$dDataIniMes", "$dDataIniAno", true, 'text', $lDbOpcao, "")?>
            <b>até</b>
-           <?db_inputdata('final', "$dDataFimDia", "$dDataFimMes", "$dDataFimAno", true, 'text', $lDbOpcao,"")?>
+           <?phpdb_inputdata('final', "$dDataFimDia", "$dDataFimMes", "$dDataFimAno", true, 'text', $lDbOpcao,"")?>
           </td>
          </tr>
          <tr>    
-          <?
+          <?php
             if ($iModulo == 7159) {   
             	    	     
               echo '<td align="left">'; 
@@ -145,7 +145,7 @@ $dDataFimAno = date('Y');
      </td>
     </tr>
    </table>
-    <?
+    <?php
       db_menu(db_getsession("DB_id_usuario"),db_getsession("DB_modulo"),
               db_getsession("DB_anousu"),db_getsession("DB_instit")
              );

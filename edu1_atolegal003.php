@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -47,7 +47,7 @@ if (isset($excluir)) {
   $rsAtoJustificativa = $oDaoAtoJustificativa->sql_record($sSqlJustificativa);
   
   if ($oDaoAtoJustificativa->numrows > 0) {
-    ?><script>alert("Ato Legal não pode ser excluído,  pois está relacionado com uma Justificativa");</script><?
+    ?><script>alert("Ato Legal não pode ser excluído,  pois está relacionado com uma Justificativa");</script><?php
   } else {
   	
     db_inicio_transacao();
@@ -76,7 +76,7 @@ if (isset($excluir)) {
     top.corpo.iframe_a2.location.href   = 'edu1_edu_anexoatolegal003.php?chavepesquisa=<?=$ed05_i_codigo?>';
   </script>
 
-<?
+<?php
 }
 ?>
 <html>
@@ -92,11 +92,11 @@ if (isset($excluir)) {
   <table width="100%" border="0" cellspacing="0" cellpadding="0">
    <tr>
     <td height="430" align="left" valign="top" bgcolor="#CCCCCC">
-     <?MsgAviso(db_getsession("DB_coddepto"), "escola");?>
+     <?phpMsgAviso(db_getsession("DB_coddepto"), "escola");?>
      <br>
      <center>
       <fieldset style="width:95%"><legend><b>Exclusão de Ato Legal</b></legend>
-       <?include("forms/db_frmatolegal.php");?>
+       <?phpinclude("forms/db_frmatolegal.php");?>
       </fieldset>
      </center>
     </td>
@@ -104,7 +104,7 @@ if (isset($excluir)) {
   </table>
  </body>
 </html>
-<?
+<?php
 if (isset($excluir)) {
 	
   if ($oDaoAtoLegal->erro_status == "0") {

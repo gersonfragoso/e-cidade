@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2013  DBselller Servicos de Informatica             
@@ -48,7 +48,7 @@ if (isset($incluir)) {
   
   if(strlen($ed52_i_ano)<4) {
     
-    ?><script>alert("Ano deve ser preenchido com 4 dígitos!");</script><?
+    ?><script>alert("Ano deve ser preenchido com 4 dígitos!");</script><?php
     $erro_ano = true;
   } else {
 
@@ -79,7 +79,7 @@ if (isset($incluir)) {
    <br>
    <center>
    <fieldset style="width:95%"><legend><b>Inclusão de Calendário</b></legend>
-    <?include("forms/db_frmcalendario.php");?>
+    <?phpinclude("forms/db_frmcalendario.php");?>
    </fieldset>
    </center>
   </td>
@@ -87,7 +87,7 @@ if (isset($incluir)) {
 </table>
 </body>
 </html>
-<?
+<?php
 if(@$erro_ano==true){
  echo "<script> document.form1.ed52_i_ano.style.backgroundColor='#99A9AE';</script>";
  echo "<script> document.form1.ed52_i_ano.focus();</script>";
@@ -195,7 +195,7 @@ if (isset($incluir)) {
    <script>
     top.corpo.iframe_a1.location.href='edu1_calendario002.php?chavepesquisa=<?=$ultimo?>';
    </script>
-   <?
+   <?php
   };
  }
 };

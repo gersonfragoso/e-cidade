@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2009  DBselller Servicos de Informatica             
@@ -43,16 +43,16 @@ include("dbforms/db_funcoes.php");
 <table align="center" border="0" cellspacing="0" cellpading="0">
 <tr>
  <td>
- <?
+ <?php
  if(isset($GLOBALS["_FILES"]["ed47_o_oid"])){
   db_postmemory($GLOBALS["_FILES"]["ed47_o_oid"]);
   if($error==0){
    if($type!="image/jpeg" and $type!="image/pjpeg"){
     db_msgbox("Imagem não é um formato válido!\\n\\nUtilize somente imagens no formato JPG!");
-    ?><script>parent.frame_file.document.form3.ed47_o_oid.value = "";</script><?
+    ?><script>parent.frame_file.document.form3.ed47_o_oid.value = "";</script><?php
    }elseif($size > 300000){
     db_msgbox("Tamanho da imagem é maior que o permitido!\\n\\nUtilize imagens até 300 kb!");
-    ?><script>parent.frame_file.document.form3.ed47_o_oid.value = "";</script><?
+    ?><script>parent.frame_file.document.form3.ed47_o_oid.value = "";</script><?php
    }else{
     // Pega o tamanho da imagem e proporção de resize
     $img_size = getimagesize($tmp_name);
@@ -83,7 +83,7 @@ include("dbforms/db_funcoes.php");
     echo "<center>";
     ?>
       <img src="<?=$imagem_gerada?>">
-    <?
+    <?php
     if( empty( $scale ) ){
        echo "<p>Visualização não disponível";
        $parentname = "";
@@ -92,21 +92,21 @@ include("dbforms/db_funcoes.php");
      <script>
       parent.document.form1.ed47_o_oid.value = "<?=$parentname?>";
      </script>
-    <?
+    <?php
     echo "</center>";
    }
   }else{?>
    <script>
     alert("Erro na importação da imagem");
    </script>
-  <?
+  <?php
   }
  }
  if(isset($_GET["imagem_gerada"])){?>
   <img src="<?=$imagem_gerada?>">
- <?}else{?>
+ <?php}else{?>
   <img src="imagens/none1.jpeg">
- <?}?>
+ <?php}?>
  </td>
 </tr>
 <table>

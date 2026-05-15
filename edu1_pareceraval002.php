@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Publico para Gestao Municipal                
  *  Copyright (C) 2012  DBselller Servicos de Informatica             
@@ -287,7 +287,7 @@ if (isset($alterar2)) {
     <tr>
      <td colspan="2">
       <center>
-       <?include("forms/db_frmpareceraval002.php");?>
+       <?phpinclude("forms/db_frmpareceraval002.php");?>
       </center>
      </td>
     </tr>
@@ -298,7 +298,7 @@ if (isset($alterar2)) {
 </center>
 </body>
 </html>
-<?
+<?php
 if (isset($alterar2)) {
 	
   ?>
@@ -307,7 +307,7 @@ if (isset($alterar2)) {
     parent.db_iframe_parecerindiv.hide();
     alert("Alteração efetuada com Sucesso");
   </script>
-  <?
+  <?php
   
 }
 ?>

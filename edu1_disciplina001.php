@@ -1,4 +1,4 @@
-<?
+<?php
 /*
  *     E-cidade Software Público para Gestão Municipal                
  *  Copyright (C) 2014  DBseller Serviços de Informática             
@@ -155,7 +155,7 @@ if ( isset( $incluir ) ) {
           <center>
           <fieldset style="width:95%">
             <legend><b>Disciplinas de <?=$ed10_c_descr?></b></legend>
-            <?
+            <?php
               include("forms/db_frmdisciplina.php");
             ?>
           </fieldset>
@@ -165,7 +165,7 @@ if ( isset( $incluir ) ) {
     </table>
   </body>
 </html>
-<?
+<?php
 if ( isset( $incluir ) ) {
 
   if ( $cldisciplina->erro_status == "0" ) {
